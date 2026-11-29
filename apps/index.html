@@ -236,6 +236,10 @@ body.dark{--line-soft:rgba(255,255,255,.07)}
 .pf .pst.live{background:color-mix(in srgb,#30A46C 16%,transparent);color:#1F7A4D}
 .pf .pst.soon{background:var(--sel);color:var(--ink3)}
 .pfd{margin:6px 0 0;font:400 12.5px/1.5 var(--font);color:var(--ink3)}
+/* 2026-11-29 Harry：平台说明行、卡片副标题统一固定两行高度，切换标签/卡片时下方不再跳动 */
+.pfd{min-height:3em}
+#cg .csub{min-height:2.7em}
+@media(max-width:1100px){.pfd{min-height:6em}.pf{min-height:96px;align-content:flex-start}}
 /* 版本区标题行：标题右侧紧跟「全网累计下载 … 人次」——字体完全以「选择版本」为准：同族/同字号/同字重/同颜色，仅数字放大强调（2026-11-23 按 Harry 指示） */
 .dlcnt{display:inline;margin-left:.55em;font-weight:700;font-size:1em;color:var(--ink);white-space:nowrap;letter-spacing:0;vertical-align:baseline}
 .dlcnt b{font-weight:800;font-size:1.3em;color:var(--ink);margin:0 .06em;letter-spacing:-.01em}
@@ -977,8 +981,8 @@ const ICO={
  tf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13.6 12a1 1 0 0 1-.9 1.5H3.3a1 1 0 0 1-.9-1.5L8 1.8Z"/><path d="M8 6.2v3.1M8 11.3h.01"/></svg>'};
 
 const VER_AND={
-  beta:[{n:'官网',u:'downloads.ariamagicvoice.com/releases/aria/android/10.601/AriaInputMethod-Android-v10.601.apk',i:'official'},{n:'GitHub',u:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-android-v10.601-free/AriaInputMethod-Android-v10.601.apk',i:'gh'}],
-  free:'downloads.ariamagicvoice.com/releases/aria/android/10.601/AriaInputMethod-Android-v10.601.apk', pro:'ariamagicvoice.com/aria/pay-android.html', price:'$19.99'};
+  beta:[{n:'官网',u:'downloads.ariamagicvoice.com/releases/aria/android/10.602/AriaInputMethod-Android-v10.602.apk',i:'official'},{n:'GitHub',u:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-android-v10.602-free/AriaInputMethod-Android-v10.602.apk',i:'gh'}],
+  free:'downloads.ariamagicvoice.com/releases/aria/android/10.602/AriaInputMethod-Android-v10.602.apk', pro:'ariamagicvoice.com/aria/pay-android.html', price:'$19.99'};
 const VER_WIN={
   beta:[{n:'官网',u:'downloads.ariamagicvoice.com/releases/aria/windows/20.121/Aria.Magic.Voice.v20.121.exe',i:'official'},{n:'Microsoft Store',u:'apps.microsoft.com/detail/9NMW7BL4V6N3',i:'ms'},{n:'GitHub',u:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-windows-v20.121-free/Aria.Magic.Voice.v20.121.exe',i:'gh'}],
   free:'downloads.ariamagicvoice.com/releases/aria/windows/20.121/Aria.Magic.Voice.v20.121.exe', pro:'buy.paddle.com', price:'$19.99'};
@@ -1270,7 +1274,7 @@ function renderCompare(){
 
   const VX  = WIN ? VER_WIN : (AND ? VER_AND : VER[cur]);
   const directSource={n:lang==='zh'?'官网':'Website',
-    u:({win:'downloads.ariamagicvoice.com/releases/aria/windows/20.121/Aria.Magic.Voice.v20.121.exe',and:'downloads.ariamagicvoice.com/releases/aria/android/10.601/AriaInputMethod-Android-v10.601.apk',mac:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-magic-voice-mac-v90.926-free/AriaMagicVoice_Free_Website_v90.926.dmg'})[curPlat]||'',
+    u:({win:'downloads.ariamagicvoice.com/releases/aria/windows/20.121/Aria.Magic.Voice.v20.121.exe',and:'downloads.ariamagicvoice.com/releases/aria/android/10.602/AriaInputMethod-Android-v10.602.apk',mac:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-magic-voice-mac-v90.926-free/AriaMagicVoice_Free_Website_v90.926.dmg'})[curPlat]||'',
     i:'official',fast:true};
   const hasDirect=cur==='aria'&&!!directSource.u;
   const betaSources=hasDirect?[directSource,...(VX.beta||[]).filter(b=>b.i!=='official'&&b.n!=='官网'&&b.n!=='Website')]:VX.beta;
@@ -1352,7 +1356,7 @@ function renderCompare(){
       return `<div class="ccard${k===(HM?0:1)?' on':''}">
       <div class="cname"><span>${E(d[0])}</span><span class="cbadge">${E(d[1])}</span></div>
       <div class="csub">${E(d[2])}</div>
-      <div class="cprice"><span>${zh?(d[3]?'免费':'免费下载'):(d[3]?'Free':'Free download')}</span>${d[3]?'':`<u>${zh?'Max ¥100 / $19.99':'Max US$19.99 · ¥100 in China'}</u>`}</div>
+      <div class="cprice"><span>${zh?'免费':'Free'}</span></div>
       ${btn}
       <div class="clist">${RR.map(r=>`<div class="li y"><i>✓</i><span>${E(r[0])}</span></div>`).join('')}</div></div>`;}).join('');
     const pg=HM?'/aria/harmonyos.html':'/aria/ios.html';
