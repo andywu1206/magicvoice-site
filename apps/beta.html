@@ -1509,20 +1509,20 @@ function renderPlatforms(){
 const COLS6={
  zh:[{n:'内测版',b:'Beta',s:'优先体验最新功能',price:'免费',pu:'',btn:'下载',src:''},
      {n:'免费版',b:'Free',s:'免费下载',price:'免费',pu:'',btn:'下载',src:''},
-     {n:'Max 版',b:'一次买断',s:'一次购买 · 无订阅',price:'$19.99',pu:'¥38',btn:'购买',src:''}],
+     {n:'Max 版',b:'一次买断',s:'一次购买 · 无订阅',price:'$19.99',pu:'¥100',btn:'购买',src:''}],
  en:[{n:'Early Access',b:'Beta',s:'Get new features first',price:'Free',pu:'',btn:'Download',src:''},
      {n:'Free',b:'Free',s:'Free to download',price:'Free',pu:'',btn:'Download',src:''},
-     {n:'Max',b:'One-time',s:'Buy once · no subscription',price:'US$19.99',pu:'',btn:'Buy It',src:''}]};
+     {n:'Max',b:'One-time',s:'Buy once · no subscription',price:'US$19.99',pu:'¥100 in China',btn:'Buy It',src:''}]};
 /* 安卓档自己的三张卡（内测版 / 免费版 / Max 版），价格取自价格中心（data/price_registry.json）。
    2026-10-14：跟 Mac 一样三张卡，中间那张是免费版（Pro 档已取消）。
    Max 暂为「即将开放」：VER_AND.pro 留空 = 渲染成不可点的占位态，跟 Mac 那边占位符同一条规矩（公网不放坏链接）。 */
 const COLS6_AND={
  zh:[{n:'内测版',b:'Beta',s:'优先体验最新功能',price:'免费',pu:'',btn:'下载',src:''},
      {n:'免费版',b:'Free',s:'免费下载',price:'免费',pu:'',btn:'下载',src:''},
-     {n:'Max 版',b:'即将开放',s:'解锁全部能力',price:'$9.99',pu:'¥60',btn:'购买',src:''}],
+     {n:'Max 版',b:'即将开放',s:'解锁全部能力',price:'$19.99',pu:'¥100',btn:'购买',src:''}],
  en:[{n:'Early Access',b:'Beta',s:'Get new features first',price:'Free',pu:'',btn:'Download',src:''},
      {n:'Free',b:'Free',s:'Free to download',price:'Free',pu:'',btn:'Download',src:''},
-     {n:'Max',b:'Coming soon',s:'Everything unlocked',price:'US$9.99',pu:'',btn:'Buy It',src:''}]};
+     {n:'Max',b:'Coming soon',s:'Everything unlocked',price:'US$19.99',pu:'¥100 in China',btn:'Buy It',src:''}]};
 const COLS6_IOS={
  zh:[{n:'内测版',b:'TestFlight',s:'优先体验最新功能',price:'免费',pu:'',btn:'申请内测',src:''},
      {n:'免费版',b:'App Store',s:'App Store 免费下载 · 含 7 天试用',price:'免费',pu:'',btn:'App Store 下载',src:''},
@@ -2561,7 +2561,7 @@ if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-a
 <script>
 (function () {
   "use strict";
-  var CFG = { usd: "19.99", cny: "38", wx: "AriaMagicVoice", qr: "/apps/img/qr/wechat_personal_ariamagicvoice.png" };
+  var CFG = { usd: "19.99", cny: "100", wx: "AriaMagicVoice", qr: "/apps/img/qr/wechat_personal_ariamagicvoice.png" };
   var S = {
     zh: {
       h: "购买 Aria Max · Mac 版",
@@ -2748,7 +2748,7 @@ if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-a
 
   var PLAT = {
     mac: { cny: "100", usd: "19.99", price: "pri_01kmx0x2kg7dckq4j2q5nhwj6c", qr: "/apps/img/qr/paddle_pay_mac.svg" },
-    and: { cny: "60",  usd: "19.99",  price: "pri_01m4vxn2pt7zbwvrc5edr2hp24", qr: "/apps/img/qr/paddle_pay_android.svg" },
+    and: { cny: "100", usd: "19.99",  price: "pri_01m4vxn2pt7zbwvrc5edr2hp24", qr: "/apps/img/qr/paddle_pay_android.svg" },
     win: { cny: "100", usd: "19.99", price: "pri_01m7kw9j63rz2rdseebqr8jsp3", qr: "/apps/img/qr/paddle_pay_win.svg" }
   };
   var B3 = {
