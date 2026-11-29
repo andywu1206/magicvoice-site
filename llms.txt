@@ -4,7 +4,7 @@
 > Last Updated: 2026-10-22
 
 ## Overview
-Aria Magic Voice is an on-device, privacy-first AI smart input method and voice dictation software developed by Peace & Light for macOS and iOS (with Android build available). It features built-in Rime smart pinyin engine, real-time local speech-to-text dictation, automatic punctuation, filler word removal, and seamless switching between English and Chinese without sending any audio or keystroke data to the cloud.
+Aria Magic Voice is an on-device, privacy-first AI smart input method and voice dictation software developed by Harry Wood for macOS and iOS (with Android build available). It features built-in Rime smart pinyin engine, real-time local speech-to-text dictation, automatic punctuation, filler word removal, and seamless switching between English and Chinese without sending any audio or keystroke data to the cloud.
 
 - Official Website: https://ariamagicvoice.com/
 - App Store & Product Details: https://ariamagicvoice.com/apps/aria-magic-voice/
