@@ -261,12 +261,17 @@ body.dark{--line-soft:rgba(255,255,255,.07)}
 .mqs b{display:block;font:600 19px/1.35 var(--font);color:var(--ink);letter-spacing:-.01em}
 
 .mqs p{margin:6px 0 0;font:400 14px/1.6 var(--font);color:var(--ink2);max-width:104ch}
+/* 2026-11-29 Harry：三条轮播叠在同一格，高度固定取最高那条（桌面即两行），下方「选择版本」不再跳动，且不截断文字 */
+.mqv{display:grid;min-height:0}
+.mqs,.mqs.on{position:relative;inset:auto;grid-area:1/1}
+.mqs p{min-height:3.2em}
 .mqd{display:flex;gap:7px;margin-top:11px}
 .mqd i{width:22px;height:4px;border-radius:3px;background:var(--line);cursor:pointer;
   transition:background .25s,width .25s}
 .mqd i.on{width:34px;background:var(--ink)}
 @media(prefers-reduced-motion:reduce){.mqs{transition:none}}
 @media(max-width:720px){.mq{padding:18px 18px 14px}.mqs b{font-size:17px}.mqv{min-height:104px}}
+@media(max-width:720px){.mqv{min-height:0}}
 
 .ccard{border:1px solid var(--line-soft);border-radius:16px;background:var(--card);padding:24px 22px;
   display:grid;grid-template-rows:32px 34px 52px 44px 20px auto;transition:.2s}
