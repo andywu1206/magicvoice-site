@@ -1353,7 +1353,7 @@ function renderCompare(){
       <div class="cname"><span>${E(d[0])}</span><span class="cbadge">${E(d[1])}</span></div>
       <div class="csub">${E(d[2])}</div>
       <div class="cprice"><span>${zh?(d[3]?'免费':'免费下载'):(d[3]?'Free':'Free download')}</span>${d[3]?'':`<u>${zh?'Max ¥100 / $19.99':'Max US$19.99 · ¥100 in China'}</u>`}</div>
-      ${btn}<div class="csrc">${d[3]?(zh?'通过 TestFlight 安装测试版':'Installed via TestFlight'):(zh?'免费下载含 7 天全功能试用 · 试用后可在'+store+'内购 Max':'Free download with 7-day full trial · unlock Max in-app on '+store)}</div>
+      ${btn}
       <div class="clist">${RR.map(r=>`<div class="li y"><i>✓</i><span>${E(r[0])}</span></div>`).join('')}</div></div>`;}).join('');
     const pg=HM?'/aria/harmonyos.html':'/aria/ios.html';
     $('#cn').innerHTML=(zh?(HM?'需要 HarmonyOS 5.0 或更新（鸿蒙手机 · 平板 · 鸿蒙电脑）· ':'需要 iOS 17 或更新 · ')+'<a href="'+pg+'">了解更多 →</a>'
