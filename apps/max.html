@@ -17,6 +17,7 @@
   var q = location.search || "";
   if (/[?&](_ptxn|ptxn|txn)=/.test(q)) { location.replace("/apps/" + q + location.hash); return; }
   if (/Android/i.test(ua)) { location.replace("/apps/?buy=and#aria"); return; }
+  if (/Windows/i.test(ua)) { location.replace("/apps/?buy=win#aria"); return; }
   var ambiguous = (navigator.maxTouchPoints || 0) > 0 && !/iPhone|iPad|iPod|Macintosh|Mac OS X|Windows|CrOS/i.test(ua);
   if (ambiguous) return;
   location.replace("/apps/?buy=mac#aria");
@@ -30,6 +31,7 @@
 <body>
 <p>请选择你的设备 · Choose your device</p>
 <p><a href="/apps/?buy=mac#aria">购买 Aria Max · Mac 版 / Buy Aria Max for Mac</a></p>
+<p><a href="/apps/?buy=win#aria">购买 Aria Max · Windows 版 / Buy Aria Max for Windows</a></p>
 <p><a href="/apps/?buy=and#aria">购买 Aria Max · Android 版 / Buy Aria Max for Android</a></p>
 </body>
 </html>
