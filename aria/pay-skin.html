@@ -53,33 +53,40 @@
   var platform = (qs.get("platform") || "android").toLowerCase();
   document.getElementById("skinTitle").textContent = skinName + " · #" + skinId;
   document.getElementById("skinId").textContent = "#" + skinId;
-  document.getElementById("platLabel").textContent = platform === "ios" ? "iOS" : (platform === "harmony" ? "HarmonyOS" : "Android（官网 / 国内商店版）");
+  var platMap = { android: "Android（官网 / 国内商店版）", mac: "macOS（官网版）", win: "Windows（官网版）", windows: "Windows（官网版）" };
+  document.getElementById("platLabel").textContent = platMap[platform] || "Android（官网 / 国内商店版）";
 
   // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（pro_01m955j8r128kcvm416e4aa9yt · $2.99 USD / 中国区 CNY 20）
   var ARIA_SKIN_SINGLE_PADDLE_PRICE_ID = "pri_01m95vyr7353e59r942g2yy5yv";
   var CHECKOUT_SUCCESS_URL = "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId);
   var btn = document.getElementById("payPaddleBtn");
+  var paddleReady = false;
+  if (window.Paddle && typeof window.Paddle.Initialize === "function") {
+    try {
+      window.Paddle.Initialize({
+        token: "live_d7beb0bd4a366dacc86dcdc998f",
+        eventCallback: function(ev){
+          if (ev && ev.name === "checkout.completed") window.location.assign(CHECKOUT_SUCCESS_URL);
+        }
+      });
+      paddleReady = true;
+    } catch (e) { paddleReady = false; }
+  }
   if (ARIA_SKIN_SINGLE_PADDLE_PRICE_ID) {
     btn.style.display = "block";
-    if (window.Paddle && typeof window.Paddle.Initialize === "function") {
-      try {
-        window.Paddle.Initialize({
-          token: "live_d7beb0bd4a366dacc86dcdc998f",
-          eventCallback: function(ev){
-            if (ev && ev.name === "checkout.completed") window.location.assign(CHECKOUT_SUCCESS_URL);
-          }
-        });
-      } catch (e) {}
-    }
     btn.addEventListener("click", function(){
-      if (window.Paddle && window.Paddle.Checkout) {
-        try {
-          window.Paddle.Checkout.open({
-            items: [{ priceId: ARIA_SKIN_SINGLE_PADDLE_PRICE_ID, quantity: 1 }],
-            customData: { skin_id: skinId, skin_name: skinName, platform: platform },
-            settings: { successUrl: CHECKOUT_SUCCESS_URL, theme: "light" }
-          });
-        } catch (e) {}
+      if (!paddleReady || !window.Paddle || !window.Paddle.Checkout) {
+        btn.textContent = "Paddle 结账组件暂不可用，请使用下方微信付款或刷新重试";
+        return;
+      }
+      try {
+        window.Paddle.Checkout.open({
+          items: [{ priceId: ARIA_SKIN_SINGLE_PADDLE_PRICE_ID, quantity: 1 }],
+          customData: { skin_id: skinId, skin_name: skinName, platform: platform },
+          settings: { successUrl: CHECKOUT_SUCCESS_URL, theme: "light" }
+        });
+      } catch (e) {
+        btn.textContent = "Paddle 弹窗打开失败，请刷新或使用下方微信付款";
       }
     });
   }
