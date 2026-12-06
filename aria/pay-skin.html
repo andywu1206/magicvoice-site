@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aria 皮肤单套购买 · ¥20 / US$2.99</title>
 <meta name="robots" content="noindex">
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js" async></script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <style>
   :root{--bg:#F4F3EF;--card:#FFFFFF;--ink:#1A1D24;--sub:#6E7585;--acc:#1A6DFF;--line:rgba(0,0,0,.08);}
   *{box-sizing:border-box}
@@ -57,17 +57,27 @@
 
   // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（pro_01m955j8r128kcvm416e4aa9yt · $2.99 USD / 中国区 CNY 20）
   var ARIA_SKIN_SINGLE_PADDLE_PRICE_ID = "pri_01m95vyr7353e59r942g2yy5yv";
+  var CHECKOUT_SUCCESS_URL = "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId);
   var btn = document.getElementById("payPaddleBtn");
   if (ARIA_SKIN_SINGLE_PADDLE_PRICE_ID) {
     btn.style.display = "block";
+    if (window.Paddle && typeof window.Paddle.Initialize === "function") {
+      try {
+        window.Paddle.Initialize({
+          token: "live_d7beb0bd4a366dacc86dcdc998f",
+          eventCallback: function(ev){
+            if (ev && ev.name === "checkout.completed") window.location.assign(CHECKOUT_SUCCESS_URL);
+          }
+        });
+      } catch (e) {}
+    }
     btn.addEventListener("click", function(){
       if (window.Paddle && window.Paddle.Checkout) {
         try {
-          window.Paddle.Initialize({ token: "live_d7beb0bd4a366dacc86dcdc998f" });
           window.Paddle.Checkout.open({
             items: [{ priceId: ARIA_SKIN_SINGLE_PADDLE_PRICE_ID, quantity: 1 }],
             customData: { skin_id: skinId, skin_name: skinName, platform: platform },
-            settings: { successUrl: "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId), theme: "light" }
+            settings: { successUrl: CHECKOUT_SUCCESS_URL, theme: "light" }
           });
         } catch (e) {}
       }
