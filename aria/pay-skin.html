@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aria 皮肤单套购买 · ¥20 / US$2.99</title>
+<meta name="robots" content="noindex">
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js" async></script>
+<style>
+  :root{--bg:#F4F3EF;--card:#FFFFFF;--ink:#1A1D24;--sub:#6E7585;--acc:#1A6DFF;--line:rgba(0,0,0,.08);}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.08);text-align:center}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#EEF4FF;color:var(--acc);font-size:12px;font-weight:600}
+  h1{margin:10px 0 4px;font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .sub{margin:0 0 18px;color:var(--sub);font-size:13.5px}
+  .price{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:4px 0 6px}
+  .price small{font-size:14px;font-weight:500;color:var(--sub);margin-left:6px}
+  .meta{background:#F7F8FA;border-radius:14px;padding:12px 14px;margin:14px 0 18px;text-align:left;font-size:13px;color:var(--sub)}
+  .meta b{color:var(--ink)}
+  .btn{width:100%;height:46px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .btn:hover{filter:brightness(.94)}
+  .btn-sub{margin-top:10px;background:#F1F3F8;color:var(--ink)}
+  .qr-box{margin:16px auto 8px;width:210px;padding:10px;border-radius:16px;border:1px solid var(--line);background:#fff}
+  .qr-box img{width:100%;display:block;border-radius:10px}
+  .note{font-size:12.5px;color:var(--sub);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="badge" id="badge">Aria 单套付费皮肤 · 永久拥有</span>
+  <h1 id="skinTitle">曜石 · #00001004</h1>
+  <p class="sub" id="skinSub">含浅色/深色双色盘与皮肤调色台全部微调权限，无订阅</p>
+  <div class="price">¥20 <small>/ US$2.99</small></div>
+  <div class="meta">
+    <div>皮肤编号：<b id="skinId">#00001004</b></div>
+    <div>适用平台：<b id="platLabel">Android（官网 / 国内商店版）</b></div>
+    <div>交付方式：付款后凭皮肤激活码在 App「皮肤调色台」内一键永久解锁</div>
+  </div>
+  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 在线付款（¥20 / US$2.99）</button>
+  <div id="wechatBox">
+    <div class="qr-box"><img src="/apps/img/qr/wechat_personal_ariamagicvoice.png" alt="微信二维码 AriaMagicVoice"></div>
+    <button type="button" class="btn btn-sub" id="copyNoteBtn">复制购买备注并添加微信 AriaMagicVoice</button>
+    <p class="note">备注皮肤编号后转账 ¥20，确认后发送该皮肤专属永久激活码。</p>
+  </div>
+</div>
+<script>
+(function(){
+  var qs = new URLSearchParams(location.search);
+  var skinId = (qs.get("skin") || "00001004").replace(/[^0-9A-Za-z_-]/g, "");
+  var NAMES = { "00001004":"曜石", "00001005":"霁蓝", "00001006":"绯石" };
+  var skinName = qs.get("name") || NAMES[skinId] || ("皮肤 #" + skinId);
+  var platform = (qs.get("platform") || "android").toLowerCase();
+  document.getElementById("skinTitle").textContent = skinName + " · #" + skinId;
+  document.getElementById("skinId").textContent = "#" + skinId;
+  document.getElementById("platLabel").textContent = platform === "ios" ? "iOS" : (platform === "harmony" ? "HarmonyOS" : "Android（官网 / 国内商店版）");
+
+  // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（待 Harry 在 Paddle 后台点保存生效后填入）
+  var ARIA_SKIN_SINGLE_PADDLE_PRICE_ID = "";
+  var btn = document.getElementById("payPaddleBtn");
+  if (ARIA_SKIN_SINGLE_PADDLE_PRICE_ID) {
+    btn.style.display = "block";
+    btn.addEventListener("click", function(){
+      if (window.Paddle && window.Paddle.Checkout) {
+        try {
+          window.Paddle.Initialize({ token: "live_d7beb0bd4a366dacc86dcdc998f" });
+          window.Paddle.Checkout.open({
+            items: [{ priceId: ARIA_SKIN_SINGLE_PADDLE_PRICE_ID, quantity: 1 }],
+            customData: { skin_id: skinId, skin_name: skinName, platform: platform },
+            settings: { successUrl: "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId), theme: "light" }
+          });
+        } catch (e) {}
+      }
+    });
+  }
+  var copyBtn = document.getElementById("copyNoteBtn");
+  copyBtn.addEventListener("click", function(){
+    var txt = "购买 Aria 单套皮肤：" + skinName + " (#" + skinId + ") ¥20 [微信号: AriaMagicVoice]";
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function(){
+        copyBtn.textContent = "已复制购买备注（微信号 AriaMagicVoice）";
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
