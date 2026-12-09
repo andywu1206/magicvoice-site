@@ -29,11 +29,11 @@
 <body>
 <div class="card">
   <span class="badge" id="badge">Aria 单套付费皮肤 · 永久拥有</span>
-  <h1 id="skinTitle">曜石 · #00001004</h1>
+  <h1 id="skinTitle">瓷白 · #00001007</h1>
   <p class="sub" id="skinSub">含浅色/深色双色盘与皮肤调色台全部微调权限，无订阅</p>
   <div class="price">¥20 <small>/ US$2.99</small></div>
   <div class="meta">
-    <div>皮肤编号：<b id="skinId">#00001004</b></div>
+    <div>皮肤编号：<b id="skinId">#00001007</b></div>
     <div>适用平台：<b id="platLabel">Android（官网 / 国内商店版）</b></div>
     <div>交付方式：付款后凭皮肤激活码在 App「皮肤调色台」内一键永久解锁</div>
   </div>
@@ -47,12 +47,23 @@
 <script>
 (function(){
   var qs = new URLSearchParams(location.search);
-  var skinId = (qs.get("skin") || "00001004").replace(/[^0-9A-Za-z_-]/g, "");
-  var NAMES = { "00001004":"曜石", "00001005":"霁蓝", "00001006":"绯石" };
-  var skinName = qs.get("name") || NAMES[skinId] || ("皮肤 #" + skinId);
+  var skinId = (qs.get("skin") || "00001007").replace(/[^0-9A-Za-z_-]/g, "");
+  var NAMES = { "00001007":"瓷白" };
+  var FREE_SKINS = { "00001001":"系统经典", "00001002":"Aria秋日暖", "00001003":"Aria玻璃皮肤", "00001004":"曜石", "00001005":"霁蓝", "00001006":"绯石" };
+  var skinName = qs.get("name") || NAMES[skinId] || FREE_SKINS[skinId] || ("皮肤 #" + skinId);
   var platform = (qs.get("platform") || "android").toLowerCase();
   document.getElementById("skinTitle").textContent = skinName + " · #" + skinId;
   document.getElementById("skinId").textContent = "#" + skinId;
+  if (FREE_SKINS[skinId]) {
+    document.getElementById("badge").textContent = "Aria 官方皮肤 · 现已免费开放";
+    document.getElementById("skinId").textContent = "#" + skinId + "（免费皮肤，无需付费）";
+    var subEl = document.getElementById("skinSub");
+    if (subEl) subEl.textContent = "该皮肤已设为永久免费，直接在 App「皮肤商城」或「皮肤调色台」内免费使用";
+    var priceEl = document.querySelector(".price");
+    if (priceEl) priceEl.innerHTML = "¥0 <small>/ Free 免费</small>";
+    var wxBox = document.getElementById("wechatBox");
+    if (wxBox) wxBox.style.display = "none";
+  }
   var platMap = { android: "Android（官网 / 国内商店版）", mac: "macOS（官网版）", win: "Windows（官网版）", windows: "Windows（官网版）" };
   document.getElementById("platLabel").textContent = platMap[platform] || "Android（官网 / 国内商店版）";
 
@@ -61,7 +72,7 @@
   var CHECKOUT_SUCCESS_URL = "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId);
   var btn = document.getElementById("payPaddleBtn");
   var paddleReady = false;
-  if (window.Paddle && typeof window.Paddle.Initialize === "function") {
+  if (!FREE_SKINS[skinId] && window.Paddle && typeof window.Paddle.Initialize === "function") {
     try {
       window.Paddle.Initialize({
         token: "live_d7beb0bd4a366dacc86dcdc998f",
@@ -72,7 +83,7 @@
       paddleReady = true;
     } catch (e) { paddleReady = false; }
   }
-  if (ARIA_SKIN_SINGLE_PADDLE_PRICE_ID) {
+  if (!FREE_SKINS[skinId] && ARIA_SKIN_SINGLE_PADDLE_PRICE_ID) {
     btn.style.display = "block";
     btn.addEventListener("click", function(){
       if (!paddleReady || !window.Paddle || !window.Paddle.Checkout) {
