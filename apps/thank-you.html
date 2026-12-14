@@ -1,7 +1,7 @@
 <!doctype html>
-<!-- Payment success page · v1.0.0 · 2026-10-14 · claude-sonnet-5-5 (115 topic)
-     Where buyers land after paying in the purchase window at /apps/. Static page, no external requests, no scripts besides the language picker.
-     It makes no promise beyond what exists: the activation code is emailed to the payment address; contact details for when it does not arrive. No delivery-time claims (delivery is not fully automatic yet). -->
+<!-- Payment success page · v1.1.0 · 2026-12-14 15:08:00 周一 CST · 1号主脑 (Antigravity / Gemini 4)
+     v1.1.0: Put Official Account「Aria输入法」QR (img/qr/01_wechat_mp.svg) + direct DM CTA FIRST in Step 2 (zh/tw/en), ahead of personal WeChat & email.
+     Where buyers land after paying in the purchase window at /apps/. Static page, no external requests, no scripts besides the language picker. -->
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -12,7 +12,7 @@
   *{box-sizing:border-box}
   html,body{margin:0}
   body{min-height:100vh;background:#fbfbfd;color:#1d1d1f;font:400 16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;display:flex;align-items:center;justify-content:center;padding:24px 16px}
-  .card{width:min(520px,100%);background:#fff;border-radius:24px;box-shadow:0 12px 48px rgba(0,0,0,.10);padding:36px 28px 26px;position:relative}
+  .card{width:min(540px,100%);background:#fff;border-radius:24px;box-shadow:0 12px 48px rgba(0,0,0,.10);padding:36px 28px 26px;position:relative}
   .lang{position:absolute;right:18px;top:16px;font-size:12px;color:#6e6e73}
   .lang button{border:0;background:none;color:#6e6e73;font:inherit;cursor:pointer;padding:6px 7px}
   .lang button[aria-pressed="true"]{color:#1d1d1f;font-weight:600}
@@ -20,16 +20,24 @@
   h1{margin:0;text-align:center;font-size:26px;font-weight:650;letter-spacing:-.01em}
   .sub{margin:6px 0 22px;text-align:center;color:#6e6e73;font-size:15px}
   ol{margin:0;padding:0;list-style:none;counter-reset:s}
-  li{counter-increment:s;position:relative;padding:0 0 16px 40px}
+  li{counter-increment:s;position:relative;padding:0 0 18px 40px}
   li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:#f2f2f4;color:#1d1d1f;font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center}
   li b{display:block;font-weight:600}
   li span{color:#515154;font-size:15px}
+  .mp-box{margin:10px 0 8px;padding:12px;border-radius:14px;background:#f5f5f7;border:1px solid #e8e8ed;display:flex;align-items:center;gap:14px}
+  .mp-qr{width:88px;height:88px;flex:0 0 88px;background:#fff;border-radius:10px;padding:4px;border:1px solid #e5e5ea;display:block}
+  .mp-info{font-size:14px;line-height:1.5;color:#1d1d1f}
+  .mp-title{font-weight:650;font-size:14.5px;color:#1d1d1f;margin-bottom:2px}
+  .mp-note{color:#515154;font-size:13.5px;margin-bottom:6px}
+  .mp-link{display:inline-block;padding:4px 10px;border-radius:999px;background:#07c160;color:#fff !important;font-size:12.5px;font-weight:600;text-decoration:none !important}
+  .mp-link:hover{opacity:.9}
+  .alt-contact{display:block;margin-top:6px;font-size:13.5px;color:#6e6e73}
   a{color:#0a6cff;text-decoration:none;font-weight:600}
   a:hover{text-decoration:underline}
   .back{display:block;text-align:center;margin-top:8px;padding-top:16px;border-top:1px solid #f0f0f2;font-size:14px}
   [data-l]{display:none}
   html[lang="zh-CN"] [data-l="zh"],html[lang="zh-TW"] [data-l="tw"],html[lang="en"] [data-l="en"]{display:block}
-  @media (max-width:420px){.card{padding:32px 20px 22px}h1{font-size:23px}.lang{right:12px;top:12px}}
+  @media (max-width:420px){.card{padding:32px 20px 22px}h1{font-size:23px}.lang{right:12px;top:12px}.mp-box{gap:10px;padding:10px}.mp-qr{width:76px;height:76px;flex-basis:76px}}
 </style>
 <noscript><style>[data-l="zh"],[data-l="en"]{display:block}.lang{display:none}</style></noscript>
 </head>
@@ -45,7 +53,19 @@
     <p class="sub">谢谢你购买 Aria Max。</p>
     <ol>
       <li><b>查收邮件</b><span>激活码会发到你付款时填写的邮箱。</span></li>
-      <li><b>过一阵还没收到？</b><span>先看一下垃圾邮件箱；还是没有，请联系我们：微信 AriaMagicVoice，或邮件 <a href="mailto:magicvoice.team@outlook.com">magicvoice.team@outlook.com</a>。</span></li>
+      <li>
+        <b>过一阵还没收到？</b>
+        <span>先看一下垃圾邮件箱（并核对付款邮箱拼写）；还是没有，请优先通过微信公众号私信工作人员，第一时间回复：</span>
+        <div class="mp-box">
+          <img class="mp-qr" src="img/qr/01_wechat_mp.svg" alt="微信公众号 Aria输入法 二维码">
+          <div class="mp-info">
+            <div class="mp-title">微信公众号：Aria输入法</div>
+            <div class="mp-note">扫码或点下方按钮关注，直接发私信给工作人员，第一时间回复处理。</div>
+            <a class="mp-link" href="https://mp.weixin.qq.com/s/RpLKSG6YTcXIFCXK0yzA6w" target="_blank" rel="noopener">打开公众号「Aria输入法」</a>
+          </div>
+        </div>
+        <span class="alt-contact">其他联系途径：微信 AriaMagicVoice，或邮件 <a href="mailto:magicvoice.team@outlook.com">magicvoice.team@outlook.com</a>。</span>
+      </li>
       <li><b>还没安装？</b><span>去 <a href="/apps/">Harry App Store</a> 下载 Aria。</span></li>
     </ol>
     <a class="back" href="/apps/">返回 Harry App Store</a>
@@ -56,7 +76,19 @@
     <p class="sub">謝謝你購買 Aria Max。</p>
     <ol>
       <li><b>查收郵件</b><span>啟用碼會寄到你付款時填寫的信箱。</span></li>
-      <li><b>過一陣還沒收到？</b><span>先看一下垃圾郵件匣；還是沒有，請聯絡我們：微信 AriaMagicVoice，或郵件 <a href="mailto:magicvoice.team@outlook.com">magicvoice.team@outlook.com</a>。</span></li>
+      <li>
+        <b>過一陣還沒收到？</b>
+        <span>先看一下垃圾郵件匣（並核對付款信箱拼寫）；還是沒有，請優先透過微信公眾號私訊工作人員，第一時間回覆：</span>
+        <div class="mp-box">
+          <img class="mp-qr" src="img/qr/01_wechat_mp.svg" alt="微信公眾號 Aria输入法 二維碼">
+          <div class="mp-info">
+            <div class="mp-title">微信公眾號：Aria输入法</div>
+            <div class="mp-note">掃碼或點下方按鈕關注，直接發私訊給工作人員，第一時間回覆處理。</div>
+            <a class="mp-link" href="https://mp.weixin.qq.com/s/RpLKSG6YTcXIFCXK0yzA6w" target="_blank" rel="noopener">打開公眾號「Aria输入法」</a>
+          </div>
+        </div>
+        <span class="alt-contact">其他聯絡方式：微信 AriaMagicVoice，或郵件 <a href="mailto:magicvoice.team@outlook.com">magicvoice.team@outlook.com</a>。</span>
+      </li>
       <li><b>還沒安裝？</b><span>前往 <a href="/apps/">Harry App Store</a> 下載 Aria。</span></li>
     </ol>
     <a class="back" href="/apps/">返回 Harry App Store</a>
@@ -67,7 +99,19 @@
     <p class="sub">Thank you for buying Aria Max.</p>
     <ol>
       <li><b>Check your email</b><span>Your activation code will be emailed to the address you used when paying.</span></li>
-      <li><b>Still nothing after a while?</b><span>Check your spam folder first. If it is still missing, contact us: WeChat AriaMagicVoice, or email <a href="mailto:magicvoice.team@outlook.com">magicvoice.team@outlook.com</a>.</span></li>
+      <li>
+        <b>Still nothing after a while?</b>
+        <span>Check your spam folder first (and double-check your payment email spelling). If it is still missing, message our staff via our WeChat Official Account first for the fastest response:</span>
+        <div class="mp-box">
+          <img class="mp-qr" src="img/qr/01_wechat_mp.svg" alt="WeChat Official Account Aria输入法 QR Code">
+          <div class="mp-info">
+            <div class="mp-title">WeChat Official Account: Aria输入法</div>
+            <div class="mp-note">Scan the QR code or tap below to follow and DM our staff — we reply right away.</div>
+            <a class="mp-link" href="https://mp.weixin.qq.com/s/RpLKSG6YTcXIFCXK0yzA6w" target="_blank" rel="noopener">Open Official Account</a>
+          </div>
+        </div>
+        <span class="alt-contact">Other options: WeChat AriaMagicVoice, or email <a href="mailto:magicvoice.team@outlook.com">magicvoice.team@outlook.com</a>.</span>
+      </li>
       <li><b>Not installed yet?</b><span>Get Aria from <a href="/apps/">Harry App Store</a>.</span></li>
     </ol>
     <a class="back" href="/apps/">Back to Harry App Store</a>
