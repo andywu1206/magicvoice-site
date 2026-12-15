@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Aria 皮肤单套购买 · ¥20 / US$2.99</title>
+<title>Aria 皮肤单套购买 · ¥20 / US$4.99</title>
 <meta name="robots" content="noindex">
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <style>
@@ -31,13 +31,13 @@
   <span class="badge" id="badge">Aria 单套付费皮肤 · 永久拥有</span>
   <h1 id="skinTitle">瓷白 · #00001007</h1>
   <p class="sub" id="skinSub">含浅色/深色双色盘与皮肤调色台全部微调权限，无订阅</p>
-  <div class="price">¥20 <small>/ US$2.99</small></div>
+  <div class="price">¥20 <small>/ US$4.99</small></div>
   <div class="meta">
     <div>皮肤编号：<b id="skinId">#00001007</b></div>
     <div>适用平台：<b id="platLabel">Android（官网 / 国内商店版）</b></div>
     <div>交付方式：付款后凭皮肤激活码在 App「皮肤调色台」内一键永久解锁</div>
   </div>
-  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 在线付款（¥20 / US$2.99）</button>
+  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 在线付款（¥20 / US$4.99）</button>
   <div id="wechatBox">
     <div class="qr-box"><img src="/apps/img/qr/wechat_personal_ariamagicvoice.png" alt="微信二维码 AriaMagicVoice"></div>
     <button type="button" class="btn btn-sub" id="copyNoteBtn">复制购买备注并添加微信 AriaMagicVoice</button>
@@ -67,7 +67,7 @@
   var platMap = { android: "Android（官网 / 国内商店版）", mac: "macOS（官网版）", win: "Windows（官网版）", windows: "Windows（官网版）" };
   document.getElementById("platLabel").textContent = platMap[platform] || "Android（官网 / 国内商店版）";
 
-  // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（pro_01m955j8r128kcvm416e4aa9yt · $2.99 USD / 中国区 CNY 20）
+  // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（pri_01m95vyr7353e59r942g2yy5yv · 目标 $4.99 USD / 中国区 CNY 20；2026-12-15 Harry 拍板海外 $2.99→$4.99，Paddle 后台改价待保存回读）
   var ARIA_SKIN_SINGLE_PADDLE_PRICE_ID = "pri_01m95vyr7353e59r942g2yy5yv";
   var CHECKOUT_SUCCESS_URL = "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId);
   var btn = document.getElementById("payPaddleBtn");
