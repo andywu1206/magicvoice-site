@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Aria Magic Voice — Refund Policy
+  Aria Magic Voice — Refund Policy (Bilingual: English + 简体中文)
   Style: matches Landing Page v1.5
-  Content version: v1.0.3
-  Date: 2026-07-13
+  Content version: v1.0.5
+  Date: 2026-12-15
+  Author: 1号主脑 (Antigravity)
 -->
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Refund Policy — Aria Magic Voice</title>
-<meta name="description" content="Aria Magic Voice refund routing for Free, future Pro website licensing and Apple IAP, and legacy Paddle purchases.">
+<title>Refund Policy — Aria Magic Voice / 退款政策</title>
+<meta name="description" content="Official Refund Policy for Aria Magic Voice: 14-day unconditional refund with no exceptions or conditions for official website purchases paid via Paddle. Purchases through other app stores follow each store's own refund terms.">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script>
@@ -24,18 +25,19 @@
             textMuted: '#6e6e73',
           },
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', 'Arial', 'sans-serif'],
           }
         }
       }
     }
   </script>
 <style data-purpose="custom-utilities">
+    html { scroll-behavior: smooth; }
     .glass-nav {
-      background: rgba(251, 251, 253, 0.8);
+      background: rgba(251, 251, 253, 0.85);
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
     .mobile-menu-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 60;
@@ -49,7 +51,7 @@
     }
     .mobile-menu-panel.open { transform: translateX(0); }
   </style>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <script src="https://unpkg.com/@phosphor-icons/web"></script>
 </head>
 <body class="bg-bgLight text-textMain font-sans antialiased">
@@ -59,19 +61,21 @@
 <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
 <div class="flex items-center gap-2.5">
 <i class="ph ph-sparkle text-primary text-xl"></i>
-<a href="./index.html" class="font-semibold text-[18px] tracking-tight text-textMain no-underline">
+<a href="/apps/" class="font-semibold text-[18px] tracking-tight text-textMain no-underline">
   Aria <span class="text-primary">Magic</span> Voice
 </a>
 </div>
-<div class="flex items-center gap-8">
-<nav class="hidden md:flex items-center gap-8 text-sm font-medium text-textMuted">
-<a class="hover:text-textMain transition-colors" href="./index.html#features">Features</a>
-<a class="hover:text-textMain transition-colors" href="./index.html#how">How It Works</a>
-<a class="hover:text-textMain transition-colors" href="./index.html#pricing">Pricing</a>
-<a class="hover:text-textMain transition-colors" href="./index.html#faq">FAQ</a>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex items-center gap-7 text-sm font-medium text-textMuted">
+<a class="hover:text-textMain transition-colors" href="/apps/#aria">Product</a>
+<a class="hover:text-textMain transition-colors" href="/apps/aria-magic-voice/">Overview</a>
+<a class="hover:text-textMain transition-colors" href="./terms.html">Terms</a>
+<a class="hover:text-textMain transition-colors" href="./privacy.html">Privacy</a>
+<a class="hover:text-textMain transition-colors" href="#en">English</a>
+<a class="hover:text-textMain transition-colors" href="#zh">简体中文</a>
 </nav>
-<a href="./index.html#pricing" class="hidden md:inline-flex bg-primary text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-primary-hover active:scale-[0.97] active:brightness-90 transition-all no-underline">
-  Download Now
+<a href="/apps/#aria" class="hidden md:inline-flex bg-primary text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-primary-hover active:scale-[0.97] active:brightness-90 transition-all no-underline">
+  Download &amp; Pricing
 </a>
 <button class="md:hidden text-textMain text-2xl p-1" onclick="toggleMobileMenu()" aria-label="Open menu">
   <i class="ph ph-list"></i>
@@ -86,121 +90,191 @@
     <span class="font-semibold text-[18px] tracking-tight text-textMain">Aria <span class="text-primary">Magic</span> Voice</span>
     <button class="text-textMain text-2xl p-1" onclick="toggleMobileMenu()" aria-label="Close menu"><i class="ph ph-x"></i></button>
   </div>
-  <nav class="flex flex-col px-6 py-6 gap-6 text-base font-medium text-textMuted">
-    <a class="hover:text-textMain transition-colors" href="./index.html#features" onclick="toggleMobileMenu()">Features</a>
-    <a class="hover:text-textMain transition-colors" href="./index.html#how" onclick="toggleMobileMenu()">How It Works</a>
-    <a class="hover:text-textMain transition-colors" href="./index.html#pricing" onclick="toggleMobileMenu()">Pricing</a>
-    <a class="hover:text-textMain transition-colors" href="./index.html#faq" onclick="toggleMobileMenu()">FAQ</a>
+  <nav class="flex flex-col px-6 py-6 gap-5 text-base font-medium text-textMuted">
+    <a class="hover:text-textMain transition-colors" href="#en" onclick="toggleMobileMenu()">English Policy</a>
+    <a class="hover:text-textMain transition-colors" href="#zh" onclick="toggleMobileMenu()">简体中文政策</a>
+    <a class="hover:text-textMain transition-colors" href="/apps/#aria" onclick="toggleMobileMenu()">Product &amp; Pricing</a>
+    <a class="hover:text-textMain transition-colors" href="./terms.html" onclick="toggleMobileMenu()">Terms of Service</a>
+    <a class="hover:text-textMain transition-colors" href="./privacy.html" onclick="toggleMobileMenu()">Privacy Policy</a>
   </nav>
   <div class="px-6">
-    <a href="./index.html#pricing" onclick="toggleMobileMenu()" class="block text-center bg-primary text-white py-3 rounded-full text-sm font-medium hover:bg-primary-hover active:scale-[0.97] active:brightness-90 transition-all no-underline">Available now</a>
+    <a href="/apps/#aria" onclick="toggleMobileMenu()" class="block text-center bg-primary text-white py-3 rounded-full text-sm font-medium hover:bg-primary-hover transition-all no-underline">Download &amp; Pricing</a>
   </div>
 </div>
 
 <!-- ==================== CONTENT ==================== -->
 <main class="pt-28 pb-20">
-<div class="max-w-[680px] mx-auto px-6">
+<div class="max-w-[720px] mx-auto px-6">
 
-<h1 class="text-4xl font-bold tracking-tight mb-2">Refund Policy</h1>
-<p class="text-textMuted text-sm mb-12">Candidate updated: July 13, 2026</p>
-
-<div class="space-y-10 text-[15px] leading-7 text-textMain/90">
-
-<!-- Current Plans -->
-<section>
-<h2 class="text-xl font-semibold mb-3">Current Plan Billing</h2>
-<ul class="list-disc pl-5 space-y-2">
-<li><strong>Free</strong> is free of charge, so there is no charge to refund.</li>
-<li><strong>Max</strong> is planned at US$19.99 one-time and is not purchasable yet. Website licensing and Apple IAP are separate candidate purchase paths.</li>
-</ul>
-</section>
-
-<!-- Future Pro Refunds -->
-<section>
-<h2 class="text-xl font-semibold mb-3">Future Pro Refund Requests</h2>
-<p>Pro is not purchasable yet, so there are no current new-Pro refunds. If website licensing launches, its checkout terms will control website refund requests. If Apple IAP launches, Apple will process Apple-channel refund requests under Apple's applicable rules.</p>
-<p class="mt-3">For routing help, contact <a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline font-medium">magicvoice.team@outlook.com</a> without sending passwords or full payment credentials.</p>
-</section>
-
-<!-- Legacy Purchases -->
-<section>
-<h2 class="text-xl font-semibold mb-3">Legacy Paddle Purchases</h2>
-<p>Earlier standalone purchases processed by Paddle remain governed by the refund terms shown when they were purchased. To ask for support, include:</p>
-<ul class="list-disc pl-5 space-y-2 mt-3">
-<li>The <strong>email address</strong> used for the purchase</li>
-<li>Your <strong>Paddle transaction ID</strong> or legacy license key, if available</li>
-<li>A brief reason for the refund (optional, but helps us improve)</li>
-</ul>
-</section>
-
-<!-- Processing -->
-<section>
-<h2 class="text-xl font-semibold mb-3">Refund Processing</h2>
-<ul class="list-disc pl-5 space-y-2">
-<li>There are no current new-Pro refunds because the new Pro purchase paths are not live.</li>
-<li>Future website-license and Apple-IAP refunds will follow their respective checkout terms.</li>
-<li>Legacy standalone refunds, when eligible under the original purchase terms, are processed through <strong>Paddle</strong>.</li>
-<li>Timing and the destination payment method are controlled by the payment provider.</li>
-</ul>
-</section>
-
-<!-- Free Trial -->
-<section>
-<h2 class="text-xl font-semibold mb-3">Try Before You Subscribe</h2>
-<p>The Free version is available as a direct download. Max is a one-time purchase (US$19.99); website licensing and Apple IAP are being prepared separately, and neither path is purchasable yet.</p>
-</section>
-
-<!-- Contact -->
-<section>
-<h2 class="text-xl font-semibold mb-3">Questions?</h2>
-<p>If you have any questions about our refund policy or need assistance, please don't hesitate to contact us:</p>
-<p class="mt-3">
-<a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline">magicvoice.team@outlook.com</a>
-</p>
-</section>
-
+<div class="flex flex-wrap items-center justify-between gap-4 mb-2">
+  <h1 class="text-4xl font-bold tracking-tight">Refund Policy / 退款政策</h1>
+  <div class="inline-flex rounded-full bg-black/5 p-1 text-xs font-medium">
+    <a href="#en" class="px-3 py-1 rounded-full bg-white text-textMain shadow-sm no-underline">English</a>
+    <a href="#zh" class="px-3 py-1 rounded-full text-textMuted hover:text-textMain no-underline">简体中文</a>
+  </div>
 </div>
+<p class="text-textMuted text-sm mb-8">Last updated: December 15, 2026 · Version 1.0.5</p>
+
+<!-- ==================== ENGLISH VERSION ==================== -->
+<article id="en" lang="en" class="space-y-8 text-[15px] leading-7 text-textMain/90">
+
+<div class="rounded-2xl bg-white border border-black/10 p-6 shadow-sm">
+  <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-2">14-Day Unconditional Refund Guarantee (Website Orders Paid via Paddle)</p>
+  <p class="text-textMain font-medium">
+    All orders purchased directly on our official website (<strong>https://ariamagicvoice.com</strong>) and paid through <strong>Paddle</strong> are eligible for a full <strong>14-day</strong> refund from the date of purchase with <strong>no exceptions or conditions</strong>.
+  </p>
+  <p class="text-sm text-textMuted mt-3">
+    Purchases made through third-party app stores (such as the Apple App Store, Google Play Store, or Microsoft Store) are governed exclusively by those respective app stores' own refund policies.
+  </p>
+</div>
+
+<section>
+<h2 class="text-xl font-semibold mb-3">1. Scope: Official Website (Paddle) vs. Other App Stores</h2>
+<ul class="list-disc pl-5 space-y-2.5">
+  <li><strong>Official Website Purchases Paid via Paddle (14-Day Unconditional Refund):</strong> This <strong>14-day</strong> refund policy applies strictly to one-time digital licenses for <strong>Aria Magic Voice (Aria Max)</strong>—including Mac, Windows, and Android website editions and website add-ons—purchased directly on <strong>ariamagicvoice.com</strong> and processed by <strong>Paddle</strong> (our Merchant of Record). Full refunds are granted within <strong>14 days</strong> of the purchase date with <strong>no exceptions or conditions</strong>.</li>
+  <li><strong>Free Edition:</strong> The Free edition of Aria Magic Voice is free of charge (US$0), so there is no payment to refund.</li>
+  <li><strong>Third-Party App Store Purchases:</strong> Purchases completed through external app marketplaces—including <strong>Apple App Store</strong> (iOS / macOS in-app purchases), <strong>Google Play Store</strong>, <strong>Microsoft Store</strong>, or any other third-party app store—are handled directly by that platform, not by Paddle. Their refunds are governed strictly by the refund terms, rules, and procedures of the respective app store where you made the payment.</li>
+</ul>
+</section>
+
+<section>
+<h2 class="text-xl font-semibold mb-3">2. How to Request a Paddle Website Refund</h2>
+<p>To request a full refund within 14 days of your official website purchase paid via Paddle, you may either:</p>
+<ul class="list-disc pl-5 space-y-2 mt-3">
+  <li>Use the buyer support / refund link included in your official <strong>Paddle</strong> receipt email, or</li>
+  <li>Email our support team at <a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline font-medium">magicvoice.team@outlook.com</a> with:
+    <ul class="list-circle pl-5 mt-1.5 space-y-1 text-textMuted">
+      <li>The <strong>email address</strong> used at checkout</li>
+      <li>Your <strong>Paddle order / transaction ID</strong> (e.g., <code>txn_...</code>) if available</li>
+    </ul>
+  </li>
+</ul>
+<p class="mt-3 text-sm text-textMuted">For your security, please do not send passwords or full payment card numbers by email.</p>
+</section>
+
+<section>
+<h2 class="text-xl font-semibold mb-3">3. Refund Processing &amp; License Status</h2>
+<ul class="list-disc pl-5 space-y-2">
+  <li><strong>Processor:</strong> All eligible website refunds are processed directly through <strong>Paddle</strong> back to your original payment method.</li>
+  <li><strong>Timeline:</strong> Refunds typically appear on your statement within <strong>5–10 business days</strong> after processing, depending on your bank, card issuer, or payment provider.</li>
+  <li><strong>License Deactivation:</strong> Once a website license order is refunded, the corresponding Aria Max activation code / license key is deactivated.</li>
+  <li><strong>Legacy Paddle Purchases:</strong> Earlier standalone licenses purchased on our website and processed by Paddle remain supported and eligible for support via <a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline">magicvoice.team@outlook.com</a>.</li>
+</ul>
+</section>
+
+<section>
+<h2 class="text-xl font-semibold mb-3">4. Questions &amp; Support</h2>
+<p>If you have any questions about your Paddle website order or this refund policy, please contact us at <a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline font-medium">magicvoice.team@outlook.com</a>.</p>
+</section>
+
+</article>
+
+<!-- ==================== DIVIDER ==================== -->
+<hr class="my-12 border-black/10"/>
+
+<!-- ==================== CHINESE VERSION ==================== -->
+<article id="zh" lang="zh-CN" class="space-y-8 text-[15px] leading-7 text-textMain/90">
+
+<div>
+  <h2 class="text-2xl font-bold tracking-tight mb-1">退款政策（简体中文版）</h2>
+  <p class="text-textMuted text-sm">最后更新：2026 年 12 月 15 日</p>
+</div>
+
+<div class="rounded-2xl bg-white border border-black/10 p-6 shadow-sm">
+  <p class="text-xs font-semibold uppercase tracking-wider text-primary mb-2">14 天无条件全额退款保障（仅限官网购买 · Paddle 支付订单）</p>
+  <p class="text-textMain font-medium">
+    凡通过 Aria Magic Voice 官方网站（<strong>https://ariamagicvoice.com</strong>）直接购买，且由 <strong>Paddle</strong> 处理付款的数字授权订单，自购买之日起 <strong>14 天内</strong> 可申请全额退款，<strong>无任何例外或附加条件（no exceptions or conditions）</strong>。
+  </p>
+  <p class="text-sm text-textMuted mt-3">
+    若您的订单通过 Apple App Store、Google Play、Microsoft Store 等第三方应用商店完成付款，则不适用本官网政策，退款事宜统一以对应应用商店各自的退款条款与规则为准。
+  </p>
+</div>
+
+<section>
+<h3 class="text-xl font-semibold mb-3">一、适用范围：官网（Paddle 支付）与其他应用商店</h3>
+<ul class="list-disc pl-5 space-y-2.5">
+  <li><strong>官网购买（由 Paddle 处理付款，14 天无条件退款）：</strong>本条款仅适用于通过官方网站（<strong>ariamagicvoice.com</strong>）购买并由 <strong>Paddle</strong> 收款结算的 <strong>Aria Magic Voice（Aria Max）</strong> 官网一次性授权及配套商品（含 Mac、Windows、Android 官网版本）。自购买日起 <strong>14 天内</strong> 可随时申请全额退款，<strong>无任何例外或附加条件</strong>。</li>
+  <li><strong>免费版（Free）：</strong>Aria Magic Voice 免费版不收取任何费用，因此不涉及退款。</li>
+  <li><strong>其他应用商店购买渠道：</strong>凡通过第三方应用商店或平台购买并完成扣款的订单——包括但不限于 <strong>Apple App Store</strong>（iOS / macOS 应用内购买）、<strong>Google Play 商店</strong>、<strong>Microsoft Store（微软商店）</strong> 及其他移动应用商店——均不由 Paddle 收款或处理，<strong>统一按照对应应用商店官方公布的退款政策、时限及申诉流程执行</strong>，请直接在相应商店提交退款请求。</li>
+</ul>
+</section>
+
+<section>
+<h3 class="text-xl font-semibold mb-3">二、如何申请官网 Paddle 订单退款</h3>
+<p>如需为您在官网通过 Paddle 支付的订单申请 14 天内无条件退款，请任选以下方式之一：</p>
+<ul class="list-disc pl-5 space-y-2 mt-3">
+  <li>直接点击 <strong>Paddle</strong> 交易回执邮件中的买家支持 / 退款入口提交申请；或</li>
+  <li>发送邮件至 <a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline font-medium">magicvoice.team@outlook.com</a>，附上：
+    <ul class="list-circle pl-5 mt-1.5 space-y-1 text-textMuted">
+      <li>付款时填写的<strong>电子邮箱地址</strong></li>
+      <li>您的 <strong>Paddle 订单号 / 交易 ID</strong>（如 <code>txn_...</code>，如有）</li>
+    </ul>
+  </li>
+</ul>
+<p class="mt-3 text-sm text-textMuted">请注意：为保护您的账户与资金安全，请勿在邮件中发送密码或完整银行卡信息。</p>
+</section>
+
+<section>
+<h3 class="text-xl font-semibold mb-3">三、退款处理与授权状态说明</h3>
+<ul class="list-disc pl-5 space-y-2">
+  <li><strong>原路退回：</strong>所有符合条件的官网订单退款均通过 <strong>Paddle</strong> 原路退回至您下单时使用的原支付方式。</li>
+  <li><strong>到账时间：</strong>退款发起后通常在 <strong>5–10 个工作日</strong>内到账，具体到账时间由发卡银行或支付机构处理速度决定。</li>
+  <li><strong>授权停用：</strong>官网订单完成全额退款后，该笔订单对应的 Aria Max 官网激活码与授权将同步停用。</li>
+  <li><strong>早期 Paddle 独立订单：</strong>此前在官网通过 Paddle 购买的历史订单同样可联系 <a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline">magicvoice.team@outlook.com</a> 获取支持。</li>
+</ul>
+</section>
+
+<section>
+<h3 class="text-xl font-semibold mb-3">四、联系我们</h3>
+<p>如对官网 Paddle 订单退款或本政策有任何疑问，请联系：<a href="mailto:magicvoice.team@outlook.com" class="text-primary hover:underline font-medium">magicvoice.team@outlook.com</a></p>
+</section>
+
+</article>
+
 </div>
 </main>
 
 <!-- ==================== FOOTER ==================== -->
 <footer class="bg-[#f5f5f7] border-t border-black/5">
 <div class="max-w-[980px] mx-auto px-6 pt-4 pb-10">
-<div class="space-y-3 text-[11px] leading-5 text-[#6e6e73] border-b border-black/10 pb-4">
-<p>Aria Magic Voice is a macOS AI input method. The Free download candidate is preparing; Pro website licensing and Apple IAP are separate candidate purchase paths.</p>
+<div class="space-y-2 text-[11px] leading-5 text-[#6e6e73] border-b border-black/10 pb-4">
+<p>Aria Magic Voice is a privacy-first offline AI voice &amp; typing input method. Official website licenses on ariamagicvoice.com are sold and refunded via Paddle (14-day unconditional refund); app store editions follow each store's own terms.</p>
+<p>Aria Magic Voice（Aria输入法）是一款注重隐私的离线语音与拼音输入法。官网通过 Paddle 付款的订单享受 14 天无条件退款；通过其他应用商店付款的订单以对应商城条款为准。</p>
 </div>
 
 <div class="grid grid-cols-2 md:grid-cols-5 gap-x-8 gap-y-8 py-6 text-xs border-b border-black/10">
 <div class="space-y-3">
 <h4 class="font-semibold text-textMain">Explore Aria Magic Voice</h4>
 <div class="space-y-2 text-[#6e6e73]">
-<a class="block hover:underline" href="./index.html">Home</a>
-<a class="block hover:underline" href="./index.html#features">Features</a>
-<a class="block hover:underline" href="./index.html#how">How It Works</a>
-<a class="block hover:underline" href="./index.html#pricing">Pricing</a>
+<a class="block hover:underline" href="/apps/">Home</a>
+<a class="block hover:underline" href="/apps/aria-magic-voice/">Product Overview</a>
+<a class="block hover:underline" href="/apps/#aria">Download &amp; Pricing</a>
+<a class="block hover:underline" href="./guide.html">User Guide</a>
 </div>
 </div>
 <div class="space-y-3">
 <h4 class="font-semibold text-textMain">Product</h4>
 <div class="space-y-2 text-[#6e6e73]">
-<a class="block hover:underline" href="./index.html#pricing">Free · No charge</a>
-<a class="block hover:underline" href="./index.html#pricing">Pro · Website license / Apple IAP preparing</a>
+<a class="block hover:underline" href="/apps/#aria">Free · No charge</a>
+<a class="block hover:underline" href="/apps/#aria">Aria Max · Website License (Paddle)</a>
+<a class="block hover:underline" href="./ios.html">iOS App Store Edition</a>
+<a class="block hover:underline" href="./harmonyos.html">HarmonyOS Edition</a>
 </div>
 </div>
 <div class="space-y-3">
 <h4 class="font-semibold text-textMain">Support</h4>
 <div class="space-y-2 text-[#6e6e73]">
-<a class="block hover:underline" href="./index.html#faq">FAQ</a>
 <a class="block hover:underline" href="mailto:magicvoice.team@outlook.com">Contact Support</a>
 <a class="block hover:underline" href="./compatibility.html">Compatibility</a>
+<a class="block hover:underline" href="./recovery.html">Device Recovery</a>
 </div>
 </div>
 <div class="space-y-3">
 <h4 class="font-semibold text-textMain">Account &amp; Purchase</h4>
 <div class="space-y-2 text-[#6e6e73]">
-<a class="block hover:underline" href="./index.html#pricing">Purchase Guide</a>
-<a class="block hover:underline" href="./refund.html">Refund Policy</a>
-<a class="block hover:underline" href="./terms.html">Subscription Terms</a>
+<a class="block hover:underline" href="/apps/#aria">Purchase &amp; Licensing</a>
+<a class="block hover:underline font-semibold text-textMain" href="./refund.html">Refund Policy</a>
+<a class="block hover:underline" href="./terms.html">Terms of Service</a>
 </div>
 </div>
 <div class="space-y-3">
