@@ -120,10 +120,10 @@
   }
 
   const HANT = {
-    'Harrywood，Aria 输入法创始人，资深用户体验设计师与 AI 产品 Builder。深耕 IT 行业 20 余载，曾就职于 Salesforce、HSBC 汇丰银行、Accenture 埃森哲、Avanade 埃维诺、Tencent 腾讯、Huawei 华为、XPeng 小鹏汽车、Biostime 合生元等世界 500 强与科技领军企业，担任设计总监与 Design Lead，拥有成熟的设计团队管理视野与一线全链路产品设计经验。':
-      'Harrywood，Aria 輸入法創始人，資深用戶體驗設計師與 AI 產品 Builder。深耕 IT 行業 20 餘載，曾就職於 Salesforce、HSBC 匯豐銀行、Accenture 埃森哲、Avanade 埃維諾、Tencent 騰訊、Huawei 華為、XPeng 小鵬汽車、Biostime 合生元等世界 500 強與科技領軍企業，擔任設計總監與 Design Lead，擁有成熟的設計團隊管理視野與一線全鏈路產品設計經驗。',
-    '目前，由 Harrywood 独立打造的 Aria 输入法（Aria Magic Voice）、i人洞府（Every Thing about Me）、记住我（Remember Me）、哈哈新闻资讯、暗影卫士等多款 App 均已通过苹果 App Store 严格审核并正式上线。从产品构想、体验架构、视觉设计，到全栈代码、测试上架与宣发推广，均由其一人独立闭环完成，拥有 100% 独立知识产权。':
-      '目前，由 Harrywood 獨立打造的 Aria 輸入法（Aria Magic Voice）、i人洞府（Every Thing about Me）、記住我（Remember Me）、哈哈新聞資訊、暗影衛士等多款 App 均已通過蘋果 App Store 嚴格審核並正式上線。從產品構想、體驗架構、視覺設計，到全棧代碼、測試上架與宣發推廣，均由其一人獨立閉環完成，擁有 100% 獨立知識產權。',
+    'Harry Wood，Aria 输入法创始人，资深用户体验设计师与 AI 产品 Builder。深耕 IT 行业 20 余载，曾就职于 Salesforce、HSBC 汇丰银行、Accenture 埃森哲、Avanade 埃维诺、Tencent 腾讯、Huawei 华为、XPeng 小鹏汽车、Biostime 合生元等世界 500 强与科技领军企业，担任设计总监与 Design Lead，拥有成熟的设计团队管理视野与一线全链路产品设计经验。':
+      'Harry Wood，Aria 輸入法創始人，資深用戶體驗設計師與 AI 產品 Builder。深耕 IT 行業 20 餘載，曾就職於 Salesforce、HSBC 匯豐銀行、Accenture 埃森哲、Avanade 埃維諾、Tencent 騰訊、Huawei 華為、XPeng 小鵬汽車、Biostime 合生元等世界 500 強與科技領軍企業，擔任設計總監與 Design Lead，擁有成熟的設計團隊管理視野與一線全鏈路產品設計經驗。',
+    '目前，由 Harry Wood 独立打造的 Aria 输入法（Aria Magic Voice）、i人洞府（Every Thing about Me）、记住我（Remember Me）、哈哈新闻资讯、暗影卫士等多款 App 均已通过苹果 App Store 严格审核并正式上线。从产品构想、体验架构、视觉设计，到全栈代码、测试上架与宣发推广，均由其一人独立闭环完成，拥有 100% 独立知识产权。':
+      '目前，由 Harry Wood 獨立打造的 Aria 輸入法（Aria Magic Voice）、i人洞府（Every Thing about Me）、記住我（Remember Me）、哈哈新聞資訊、暗影衛士等多款 App 均已通過蘋果 App Store 嚴格審核並正式上線。從產品構想、體驗架構、視覺設計，到全棧代碼、測試上架與宣發推廣，均由其一人獨立閉環完成，擁有 100% 獨立知識產權。',
     '如果您的企业或团队有业务咨询、项目顾问或深度合作意向，欢迎联系：':
       '如果您的企業或團隊有業務諮詢、項目顧問或深度合作意向，歡迎聯繫：',
     '电脑前扫码，手机上直接点按钮。': '電腦前掃碼，手機上直接點按鈕。',

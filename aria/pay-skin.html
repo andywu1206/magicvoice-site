@@ -48,7 +48,7 @@
 (function(){
   var qs = new URLSearchParams(location.search);
   var skinId = (qs.get("skin") || "00001007").replace(/[^0-9A-Za-z_-]/g, "");
-  var NAMES = { "00001007":"瓷白" };
+  var NAMES = { "00001007":"瓷白", "00001008":"90年代SONY" };
   var FREE_SKINS = { "00001001":"系统经典", "00001002":"Aria秋日暖", "00001003":"Aria玻璃皮肤", "00001004":"曜石", "00001005":"霁蓝", "00001006":"绯石" };
   var skinName = qs.get("name") || NAMES[skinId] || FREE_SKINS[skinId] || ("皮肤 #" + skinId);
   var platform = (qs.get("platform") || "android").toLowerCase();
@@ -67,7 +67,7 @@
   var platMap = { android: "Android（官网 / 国内商店版）", mac: "macOS（官网版）", win: "Windows（官网版）", windows: "Windows（官网版）" };
   document.getElementById("platLabel").textContent = platMap[platform] || "Android（官网 / 国内商店版）";
 
-  // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（pri_01m95vyr7353e59r942g2yy5yv · 目标 $4.99 USD / 中国区 CNY 20；2026-12-15 Harry 拍板海外 $2.99→$4.99，Paddle 后台改价待保存回读）
+  // 100+ 套皮肤共用 1 个通用 Paddle 单套皮肤 Price ID（pri_01m95vyr7353e59r942g2yy5yv · US$4.99 / 中国区 CNY 20）
   var ARIA_SKIN_SINGLE_PADDLE_PRICE_ID = "pri_01m95vyr7353e59r942g2yy5yv";
   var CHECKOUT_SUCCESS_URL = "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId);
   var btn = document.getElementById("payPaddleBtn");
