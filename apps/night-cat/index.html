@@ -2308,10 +2308,13 @@ if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-a
   var logo=document.querySelector('.nc-scope .p8-logo');
   if(logo) document.querySelectorAll('.nc-pn-hd img').forEach(function(i){ i.src=logo.src; });
   try{ if(typeof APPS!=='undefined'&&APPS.rm&&APPS.rm.logo) document.querySelectorAll('.nc-pn-ad img').forEach(function(i){ i.src=APPS.rm.logo; }); }catch(e){}
+  window.__ariaPagePaint = paint;
   paint();
-  var mn=document.getElementById('mnuLang'); if(mn) mn.addEventListener('click',function(){ setTimeout(paint,80); });
-  var last=L(); setInterval(function(){ var c=L(); if(c!==last){ last=c; paint(); } },600);
+  var mn=document.getElementById('mnuLang'); if(mn) mn.addEventListener('click',function(){ setTimeout(function(){ paint(); if(window.__ariaApplyLocale22) window.__ariaApplyLocale22(); },80); });
+  var last=L(); setInterval(function(){ var c=L(); if(c!==last){ last=c; paint(); if(window.__ariaApplyLocale22) window.__ariaApplyLocale22(); } },600);
 })();
 </script>
+<script src="/apps/i18n_extra.js?v=22lang_20261203"></script>
+<script src="/apps/site_locale_22.js?v=22lang_20261203"></script>
 </body>
 </html>

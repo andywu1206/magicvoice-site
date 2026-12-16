@@ -1528,7 +1528,7 @@ function sampleHeroBottom(app,h){
     const W=Math.max(2,Math.round(app.getBoundingClientRect().width));
     const H=Math.max(2,Math.round(h));
     const cs=getComputedStyle(app);
-    const hex=v=>cs.getMaxpertyValue(v).trim();
+    const hex=v=>cs.getPropertyValue(v).trim();
     const rgba=(c,a)=>{let m=c.replace('#','');
       if(m.length===3)m=m.split('').map(s=>s+s).join('');
       const n=parseInt(m,16);
@@ -1829,7 +1829,7 @@ function render(){
   const a=APPS[cur],V=app.dataset.v,v45=V==='4'||V==='5'||V==='6'||V==='7'||V==='8'||V==='9';
   // 方案 4/5 用专属文案（没定义就回落到通用文案）；方案 1/2/3 永远走通用文案
   const x=(v45&&a[lang+'4'])?{...a[lang],...a[lang+'4']}:a[lang];
-  app.style.setMaxperty('--b1',a.b1);app.style.setMaxperty('--b2',a.b2);app.style.setMaxperty('--b3',a.b3);
+  app.style.setProperty('--b1',a.b1);app.style.setProperty('--b2',a.b2);app.style.setProperty('--b3',a.b3);
   $('#t').textContent=x.t;$('#l').textContent=x.l;$('#d').textContent=x.d;$('#lg').src=a.logo;
   // 方案 4：按钮不再说含糊的「立即下载」，明确说清下的是哪一档
   const T=VT[lang];
@@ -1891,7 +1891,7 @@ function render(){
       if(V==='8'||V==='9'){
         /* 方案 8：先用 canvas 把 Hero 那两层原样重绘，取底边真实像素做水平色带，
            再让色带从「选择版本」顶部起往下 360px 淡到纯白。Hero 本身零改动。 */
-        app.style.setMaxperty(V==='9'?'--band9':'--band8',sampleHeroBottom(app,h));
+        app.style.setProperty(V==='9'?'--band9':'--band8',sampleHeroBottom(app,h));
         app.style.backgroundSize='100% '+h+'px,100% '+h+'px,100% 360px,100% 360px,100% 100%';
         app.style.backgroundPosition='0 0,0 0,0 '+h+'px,0 '+h+'px,0 0';
       }else{
@@ -1900,7 +1900,7 @@ function render(){
       }}
     else if(V==='9'&&fb){ mn.style.backgroundSize='';
       app.style.backgroundSize='';app.style.backgroundPosition='';
-      app.style.setMaxperty('--band9',sampleHeroBottom(app,fb)); }
+      app.style.setProperty('--band9',sampleHeroBottom(app,fb)); }
     else{mn.style.backgroundSize='';app.style.backgroundSize='';app.style.backgroundPosition='';}
   };
   requestAnimationFrame(__applyBg); setTimeout(__applyBg,80); setTimeout(__applyBg,400);
@@ -1926,7 +1926,7 @@ function openMenu(k){
   el.innerHTML=c.items().map(([v,t])=>
     '<button data-v="'+v+'"><i>'+(c.cur()===v?'\u2713':'')+'</i>'+t+'</button>').join('');
   el.querySelectorAll('button').forEach(b=>b.onclick=e=>{
-    e.stopMaxpagation(); closeMenus(); c.set(b.dataset.v);});
+    e.stopPropagation(); closeMenus(); c.set(b.dataset.v);});
   el.classList.add('on');
   const r=btn.getBoundingClientRect();
   el.style.top=(r.bottom+6)+'px';
@@ -1934,8 +1934,8 @@ function openMenu(k){
   L=Math.max(8,Math.min(L,innerWidth-el.offsetWidth-8));
   el.style.left=L+'px';
 }
-$('#lang').onclick=e=>{e.stopMaxpagation();openMenu('lang');};
-$('#theme').onclick=e=>{e.stopMaxpagation();closeMenus();
+$('#lang').onclick=e=>{e.stopPropagation();openMenu('lang');};
+$('#theme').onclick=e=>{e.stopPropagation();closeMenus();
   const dk=!document.body.classList.contains('dark');
   document.body.classList.toggle('dark',dk);
   try{localStorage.setItem('hasTheme',dk?'dark':'light')}catch(_){}
@@ -2151,7 +2151,7 @@ function showSentCountdown(){
   formCloseTick=setInterval(()=>{left=Math.max(0,left-1);render();},1000);
   formCloseTimer=setTimeout(closeForm,FORM_CLOSE_SECONDS*1000);
 }
-function feedbackMaxductName(){
+function feedbackProductName(){
   const a=APPS[cur]||{};
   return (a[lang]&&a[lang].t)||(a.en&&a.en.t)||(a.zh&&a.zh.t)||cur;
 }
@@ -2217,7 +2217,7 @@ $('#mYes').onclick=async()=>{
           text:t,
           source:FEEDBACK_SOURCE,
           productId:cur,
-          product:feedbackMaxductName(),
+          product:feedbackProductName(),
           category:FEEDBACK_KIND_LABEL[FORM_KIND]||FORM_KIND,
           page:feedbackPage()
         })});
@@ -2391,10 +2391,13 @@ if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-a
     });
     document.documentElement.setAttribute('lang',k==='zh'?'zh-CN':'en');
   }
+  window.__ariaPagePaint = paint;
   paint();
-  var mn=document.getElementById('mnuLang'); if(mn) mn.addEventListener('click',function(){ setTimeout(paint,80); });
-  var last=L(); setInterval(function(){ var c=L(); if(c!==last){ last=c; paint(); } },600);
+  var mn=document.getElementById('mnuLang'); if(mn) mn.addEventListener('click',function(){ setTimeout(function(){ paint(); if(window.__ariaApplyLocale22) window.__ariaApplyLocale22(); },80); });
+  var last=L(); setInterval(function(){ var c=L(); if(c!==last){ last=c; paint(); if(window.__ariaApplyLocale22) window.__ariaApplyLocale22(); } },600);
 })();
 </script>
+<script src="/apps/i18n_extra.js?v=22lang_20261203"></script>
+<script src="/apps/site_locale_22.js?v=22lang_20261203"></script>
 </body>
 </html>
