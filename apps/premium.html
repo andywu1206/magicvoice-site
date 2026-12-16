@@ -22,7 +22,7 @@
   --dot:#4a3b1c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--ink);color:var(--g1);min-height:100%}
+html,body{background:var(--ink);color:var(--g1);min-height:100%;overflow-x:hidden}
 body{
   font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   -webkit-font-smoothing:antialiased;
@@ -264,32 +264,36 @@ body{
   .foot .cta{padding:20px 48px;font-size:23px}
 }
 @media (max-width:1023px){
-  .topbar{padding:20px 28px 0}
-  .page{padding:40px 28px 80px;grid-template-columns:1fr;row-gap:48px}
+  .topbar{padding:20px 24px 0}
+  .page{padding:40px 24px 80px;grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .left,.right,.foot{min-width:0;max-width:100%}
   .left{padding-right:0;border-right:0;padding-bottom:36px;border-bottom:1px solid var(--line1)}
-  .wm{width:320px}
+  .wm{width:320px;max-width:100%}
   .left .lead{margin-top:44px;font-size:28px}
   .left ul{margin-top:36px}
   .foot{flex-direction:column;align-items:flex-start;margin-top:12px;padding-top:40px;gap:28px}
   .foot .cta{width:100%;max-width:420px;text-align:center}
 }
 @media (max-width:640px){
-  .topbar{padding:16px 20px 0}
-  .page{padding:28px 20px 64px;row-gap:36px}
-  .wm{width:240px}
-  .left .sub{font-size:15px;letter-spacing:.22em;margin-top:18px}
-  .left .lead{font-size:24px;margin-top:32px}
-  .left .sublead{font-size:17px}
-  .left li{font-size:16px;padding:14px 0}
-  .blk{padding-bottom:32px;margin-bottom:32px}
-  .blk h2{font-size:21px}
-  .blk h2 small{font-size:14px}
-  .tier{font-size:18px;padding:16px 0}
-  .tier em{font-size:14px}
-  .tier .p{font-size:26px}
-  .foot .t{font-size:19px}
-  .foot .n{font-size:15px}
-  .foot .cta{padding:18px 28px;font-size:20px}
+  .topbar{padding:16px 18px 0;gap:10px}
+  .backlink{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+  .lang-sw button{padding:4px 8px;font-size:11.5px}
+  .page{padding:28px 18px 64px;row-gap:32px}
+  .wm{width:220px}
+  .left .sub{font-size:13.5px;letter-spacing:.18em;margin-top:16px}
+  .left .lead{font-size:22px;margin-top:28px}
+  .left .sublead{font-size:16px}
+  .left li{font-size:15.5px;padding:13px 0}
+  .blk{padding-bottom:28px;margin-bottom:28px}
+  .blk h2{font-size:19px;letter-spacing:.06em}
+  .blk h2 small{font-size:13px;letter-spacing:.04em}
+  .tier{font-size:16.5px;padding:15px 0;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+  .tier em{font-size:13px;letter-spacing:.04em}
+  .tier .p{font-size:22px}
+  .tier .p span{font-size:12px;margin-left:4px;letter-spacing:.08em}
+  .foot .t{font-size:17px;letter-spacing:.04em}
+  .foot .n{font-size:14px;letter-spacing:.03em}
+  .foot .cta{padding:16px 20px;font-size:18px;letter-spacing:.22em;text-indent:.22em}
 }
 </style>
 <style id="aria-global-press-state">button:not(:disabled):not([aria-disabled="true"]):active,a:active,[role="button"]:not([aria-disabled="true"]):active,.btn:not(:disabled):not([aria-disabled="true"]):active{scale:0.97;filter:brightness(.86)}button,a,[role="button"],.btn{transition:scale .06s ease,filter .06s ease}</style>
