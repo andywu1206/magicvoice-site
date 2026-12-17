@@ -929,6 +929,21 @@ body.dark #betaNav.item.beta .bm{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12
   [data-v="9"].sbmin #betaNav.item.beta{width:32px;height:32px;margin:0 auto 8px;border-radius:9px}
   [data-v="9"].sbmin #betaNav.item.beta .bm{width:28px;height:28px;border-radius:7px;font-size:16px}
 }
+
+/* ══ 赞助页 V4 定稿（Harry 2026-12-17 拍板直接上架：巨引号水印 + 两段同大字号同字体 + 今日因明日果随喜单行同字号） ══ */
+.spv4-note{width:100%;max-width:840px;margin:22px auto 0;padding:12px 12px 0;text-align:center;position:relative}
+.spv4-note .wm-q{font:700 64px/.6 Georgia,"New York",serif;color:rgba(20,20,28,.11);user-select:none;margin-bottom:10px}
+body.dark .spv4-note .wm-q{color:rgba(255,255,255,.14)}
+.spv4-note .p-copy{margin:0;font:500 clamp(19px,2.05vw,24px)/1.65 var(--font);letter-spacing:.01em;color:var(--ink)}
+.spv4-note .p-copy+.p-copy{margin-top:18px}
+.spv4-note .p-karma-line{margin:22px auto 0;font:500 clamp(16px,2.05vw,24px)/1.65 var(--font);letter-spacing:.01em;color:var(--ink);white-space:nowrap}
+.spv4-br{display:inline}
+@media(max-width:680px){
+  .spv4-br{display:none}
+  .spv4-note{max-width:100%;padding:10px 4px 0}
+  .spv4-note .p-copy{font-size:18px;line-height:1.62}
+  .spv4-note .p-karma-line{font-size:clamp(14.5px,4.2vw,18px)}
+}
 </style>
 
 <div class="app" data-v="9">
@@ -1023,6 +1038,12 @@ body.dark #betaNav.item.beta .bm{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12
         <!-- 英文副标题「Life is not Easy, Buy me a Coffee」暂时隐藏（Harry 2026-08-22：只保留上面那行黑色 Buy me a Coffee）。
              元素与 #spEn 一律保留（U25 不删），恢复只需删掉本行的 style="display:none" 并填回文案。 -->
         <p class="lead sp-en" id="spEn" style="display:none">Life is not Easy, Buy me a Coffee</p>
+        <div class="spv4-note" data-noloc>
+          <div class="wm-q" aria-hidden="true">&ldquo;</div>
+          <p class="p-copy"><span data-sp="l1a">Harry 想用好设计、好产品，</span><br class="spv4-br"><span data-sp="l1b">让人们心情更加愉快，世界变得更加美好。</span></p>
+          <p class="p-copy"><span data-sp="l2a">如果你也有同样的想法，</span><br class="spv4-br"><span data-sp="l2b">或者你有花不完的钱又不知道花在哪里，可以赞助 Harry。</span></p>
+          <p class="p-karma-line"><span data-sp="karma">今日因，明日果</span> &middot; <span data-sp="suixi">随喜</span></p>
+        </div>
         <div class="sp-card">
           <div class="sp-seg">
             <button class="on" id="bwx" onclick="spSw('wx')">微信支付</button>
@@ -2023,6 +2044,27 @@ function spChk(){var v=parseFloat(document.getElementById('spAmt').value);
  for(var i=0;i<p.length;i++)p[i].classList.remove('on');}spUpd();}
 function spUpd(){document.getElementById('spPay').textContent='Support · $'+SP_AMT;}
 function spSoon(){document.getElementById('spSoon').classList.add('on');}
+var SP_I18N={"zh-Hans": {"l1a": "Harry 想用好设计、好产品，", "l1b": "让人们心情更加愉快，世界变得更加美好。", "l2a": "如果你也有同样的想法，", "l2b": "或者你有花不完的钱又不知道花在哪里，可以赞助 Harry。", "karma": "今日因，明日果", "suixi": "随喜"}, "zh-Hant": {"l1a": "Harry 想用好設計、好產品，", "l1b": "讓人們心情更加愉快，世界變得更加美好。", "l2a": "如果你也有同樣的想法，", "l2b": "或者你有花不完的錢又不知道花在哪裡，可以贊助 Harry。", "karma": "今日因，明日果", "suixi": "隨喜"}, "en-US": {"l1a": "Harry hopes to use thoughtful design and great products", "l1b": "to make people happier and the world a better place.", "l2a": "If you feel the same way—or happen to have more money", "l2b": "than you know what to do with—feel free to sponsor Harry.", "karma": "Today’s seed, tomorrow’s fruit", "suixi": "Give freely, with joy"}, "en-GB": {"l1a": "Harry hopes to use thoughtful design and great products", "l1b": "to make people happier and the world a better place.", "l2a": "If you feel the same way — or happen to have more money", "l2b": "than you know what to do with — feel free to sponsor Harry.", "karma": "Today’s seed, tomorrow’s fruit", "suixi": "Give freely, with joy"}, "ja": {"l1a": "Harry は良いデザインと良いプロダクトを通じて、", "l1b": "人々の心をより晴れやかにし、世界をより良くしたいと願っています。", "l2a": "もし同じ想いに共感していただけるなら、", "l2b": "あるいは使い切れないお金の行き先に困っているなら、ぜひ Harry を支援してください。", "karma": "今日の因、明日の果", "suixi": "随喜"}, "ko": {"l1a": "Harry는 좋은 디자인과 좋은 제품으로", "l1b": "사람들의 마음을 더 즐겁게, 세상을 더 아름답게 만들고자 합니다.", "l2a": "같은 생각을 가지고 계시거나,", "l2b": "써도 남는 돈을 어디에 쓸지 고민 중이시라면 Harry를 후원해 주세요.", "karma": "오늘의 인연, 내일의 결실", "suixi": "수희(隨喜)"}, "de": {"l1a": "Harry möchte mit gutem Design und durchdachten Produkten", "l1b": "Menschen froher und die Welt schöner machen.", "l2a": "Wenn du genauso denkst – oder einfach mehr Geld hast,", "l2b": "als du ausgeben kannst – unterstütze Harry gern.", "karma": "Saat von heute, Frucht von morgen", "suixi": "Mit Freude"}, "fr": {"l1a": "Harry souhaite, par le bon design et de beaux produits,", "l1b": "rendre les gens plus joyeux et le monde meilleur.", "l2a": "Si vous partagez cet esprit — ou avez plus d’argent", "l2b": "que vous ne savez qu’en faire — n’hésitez pas à soutenir Harry.", "karma": "Cause d’aujourd’hui, fruit de demain", "suixi": "Don libre"}, "es": {"l1a": "Harry quiere usar el buen diseño y los buenos productos", "l1b": "para alegrar a las personas y hacer un mundo mejor.", "l2a": "Si compartes esta idea — o te sobra dinero", "l2b": "y no sabes dónde gastarlo — puedes patrocinar a Harry.", "karma": "Causa de hoy, fruto de mañana", "suixi": "Con alegría"}, "it": {"l1a": "Harry desidera usare il buon design e ottimi prodotti", "l1b": "per rendere le persone più felici e il mondo migliore.", "l2a": "Se condividi lo stesso pensiero — o hai più denaro", "l2b": "di quanto tu sappia spendere — puoi sostenere Harry.", "karma": "Causa di oggi, frutto di domani", "suixi": "Con gioia"}, "pt": {"l1a": "Harry quer usar o bom design e bons produtos", "l1b": "para tornar as pessoas mais felizes e o mundo melhor.", "l2a": "Se você pensa igual — ou tem dinheiro sobrando", "l2b": "sem saber onde gastar — pode patrocinar o Harry.", "karma": "Causa de hoje, fruto de amanhã", "suixi": "Com alegria"}, "nl": {"l1a": "Harry wil met goed ontwerp en mooie producten", "l1b": "mensen vrolijker en de wereld mooier maken.", "l2a": "Deel je dezelfde gedachte — of heb je geld over", "l2b": "en weet je niet waarheen — steun dan gerust Harry.", "karma": "Zaad van vandaag, vrucht van morgen", "suixi": "Met vreugde"}, "sv": {"l1a": "Harry vill med god design och bra produkter", "l1b": "göra människor gladare och världen vackrare.", "l2a": "Om du delar samma tanke — eller har mer pengar", "l2b": "än du vet vad du ska göra av — sponsra gärna Harry.", "karma": "Dagens sådd, morgondagens skörd", "suixi": "Med glädje"}, "fi": {"l1a": "Harry haluaa hyvällä muotoilulla ja hyvillä tuotteilla", "l1b": "tehdä ihmisistä iloisempia ja maailmasta paremman.", "l2a": "Jos ajattelet samoin — tai sinulla on enemmän rahaa", "l2b": "kuin osaat käyttää — voit tukea Harrya.", "karma": "Päivän syy, huomisen hedelmä", "suixi": "Ilolla"}, "no": {"l1a": "Harry ønsker med god design og gode produkter", "l1b": "å gjøre folk gladere og verden bedre.", "l2a": "Hvis du deler tanken — eller har mer penger", "l2b": "enn du vet å bruke — kan du gjerne sponse Harry.", "karma": "Dagens årsak, morgendagens frukt", "suixi": "Med glede"}, "da": {"l1a": "Harry ønsker med godt design og gode produkter", "l1b": "at gøre mennesker gladere og verden smukkere.", "l2a": "Deler du samme tanke — eller har du flere penge,", "l2b": "end du ved, hvad du skal bruge til — støt gerne Harry.", "karma": "Dagens årsag, morgendagens frugt", "suixi": "Med glæde"}, "is": {"l1a": "Harry vill með góðri hönnun og góðum vörum", "l1b": "gera fólk glaðara og heiminn fegurri.", "l2a": "Ef þú deilir sömu hugsjón — eða átt meiri peninga", "l2b": "en þú veist hvað á að gera við — styrktu Harry.", "karma": "Orsök í dag, ávöxtur á morgun", "suixi": "Af fúsum vilja"}, "pl": {"l1a": "Harry pragnie poprzez dobry design i dobre produkty", "l1b": "czynić ludzi radośniejszymi, a świat piękniejszym.", "l2a": "Jeśli myślisz podobnie — lub masz więcej pieniędzy,", "l2b": "niż wiesz, na co wydać — wesprzyj Harry’ego.", "karma": "Dzisiejszy siew, jutrzejszy owoc", "suixi": "Z radością"}, "cs": {"l1a": "Harry chce dobrým designem a skvělými produkty", "l1b": "dělat lidi radostnějšími a svět krásnějším.", "l2a": "Pokud to cítíte stejně — nebo máte víc peněz,", "l2b": "než víte, za co utratit — podpořte Harryho.", "karma": "Dnešní příčina, zítřejší plod", "suixi": "S radostí"}, "el": {"l1a": "Ο Harry θέλει με καλό σχεδιασμό και όμορφα προϊόντα", "l1b": "να κάνει τους ανθρώπους πιο χαρούμενους και τον κόσμο καλύτερο.", "l2a": "Αν μοιράζεστε την ίδια σκέψη — ή έχετε χρήματα", "l2b": "που δεν ξέρετε πού να διαθέσετε — στηρίξτε τον Harry.", "karma": "Σημερινή αιτία, αυριανός καρπός", "suixi": "Με χαρά"}, "ru": {"l1a": "Harry хочет через хороший дизайн и продуманные продукты", "l1b": "делать людей радостнее, а мир — прекраснее.", "l2a": "Если вам близка эта мысль — или у вас больше денег,", "l2b": "чем вы знаете, куда потратить — поддержите Harry.", "karma": "Сегодняшнее семя — завтрашний плод", "suixi": "От души"}, "ar": {"l1a": "يسعى Harry من خلال التصميم الجميل والمنتجات المتقنة", "l1b": "إلى إسعاد الناس وجعل العالم مكاناً أجمل.", "l2a": "إن كنت تشاركه هذه الرؤية — أو لديك مالٌ فائض", "l2b": "لا تدري أين تنفقه — فيسعده دعمك.", "karma": "بذرة اليوم، ثمرة الغد", "suixi": "عطاءٌ بفرح"}};
+function spResolveLocale(){
+  if(typeof window.__ariaGetLocale22==='function'){var l22=window.__ariaGetLocale22();if(l22&&SP_I18N[l22])return l22;}
+  if(typeof lang!=='undefined')return lang==='zh'?'zh-Hans':'en-US';
+  return 'zh-Hans';
+}
+function spPaintV4(){
+  var loc=spResolveLocale();
+  var d=SP_I18N[loc]||SP_I18N[loc.split('-')[0]]||SP_I18N['en-US'];
+  var nodes=document.querySelectorAll('[data-sp]');
+  for(var i=0;i<nodes.length;i++){var k=nodes[i].getAttribute('data-sp');if(d[k]!==undefined)nodes[i].textContent=d[k];}
+  var note=document.querySelector('.spv4-note');
+  if(note)note.setAttribute('dir',loc==='ar'?'rtl':'ltr');
+}
+(function(){
+  var orig=(typeof render==='function')?render:null;
+  if(orig)render=function(){orig();spPaintV4();};
+  var prev=window.__ariaPagePaint;
+  window.__ariaPagePaint=function(){if(typeof prev==='function')prev();spPaintV4();};
+})();
+spPaintV4();
 </script>
 <script src="/apps/i18n_extra.js?v=22lang_20261203"></script>
 <script src="/apps/site_locale_22.js?v=22lang_20261203"></script>
