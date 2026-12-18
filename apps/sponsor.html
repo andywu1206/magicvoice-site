@@ -944,6 +944,64 @@ body.dark .spv4-note .wm-q{color:rgba(255,255,255,.14)}
   .spv4-note .p-copy{font-size:18px;line-height:1.62}
   .spv4-note .p-karma-line{font-size:clamp(14.5px,4.2vw,18px)}
 }
+
+/* ══ SPONSOR_V7_LAUNCH · 赞助页 V7「署名信」定稿（Harry 2026-12-18 17:46 拍板直接上线）══
+   只增不改：以下全部写在 V4 块之后、黄金锁区间之外，同选择器后写的赢。
+   - 标题：Buy me a Coffee ☕ → 赞助 / Sponsor（#spH1Tx 与左栏「赞助」标签同步，22 语言一致；咖啡杯 .sp-em 保留但不显示 · U25 不删）
+   - 文案区：固定字号（无 vw / 无 JS 缩放，侧栏折叠不跳动）+ 窄栏 440px + 署名信版式（A NOTE FROM HARRY · — Harry）
+   - 侧栏折叠箭头：由底部小圆钮 → 侧栏右缘垂直居中的「Dashboard 式」小箭头（JS 把 #sbToggle 搬出 .side 固定定位）
+   设计 MD：项目0_HarryDesignGuide/DesignGuide_Addendum_赞助页V7署名信与侧栏边缘折叠箭头_v1.0.0.md */
+.sp-em{display:none!important}
+.sponsor-hero{padding-top:56px!important}
+@media(max-width:760px){.sponsor-hero{padding-top:28px!important}}
+.sp-h1{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","New York",Georgia,serif!important;font-size:52px!important;font-weight:500!important;letter-spacing:.14em!important;line-height:1.1!important}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .sp-h1{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif!important;letter-spacing:.04em!important}
+@media(max-width:520px){.sp-h1{font-size:40px!important}}
+.spv4-note{max-width:none!important;width:min(440px,100%)!important;margin:26px auto 0!important;padding:0!important;position:relative;text-align:center}
+.spv4-note:before{content:"A NOTE FROM HARRY";display:block;font:600 11px/1 -apple-system,"SF Pro Text",sans-serif;letter-spacing:.5em;text-indent:.5em;color:var(--ink2);margin-bottom:30px}
+.spv4-note .wm-q{display:none!important}
+.spv4-br{display:none!important}
+.spv4-note .p-copy{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","New York",Georgia,serif!important;font-size:26px!important;font-weight:400!important;line-height:1.95!important;letter-spacing:0!important;color:var(--ink)!important;margin:0!important}
+.spv4-note .p-copy+.p-copy{margin-top:22px!important}
+.spv4-note .p-copy span{display:block}
+.spv4-note .nbr{display:block}
+.spv4-note .p-karma-line{font-family:"Songti SC","Noto Serif SC","Source Han Serif SC","New York",Georgia,serif!important;position:relative;margin:70px auto 0!important;padding-top:28px;font-size:18px!important;font-weight:500!important;letter-spacing:.3em!important;color:var(--ink2)!important;white-space:nowrap}
+.spv4-note .p-karma-line:before{content:"— Harry";position:absolute;left:0;right:0;top:-4px;transform:translateY(-100%);margin-top:-8px;font:italic 400 30px/1 "Snell Roundhand","Apple Chancery",cursive;letter-spacing:0;color:var(--ink)}
+.spv4-note.lat .p-copy{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif!important;font-size:22px!important;line-height:1.7!important}
+.spv4-note .p-copy{text-wrap:balance}
+.spv4-note.lat .p-copy span{display:inline}
+.spv4-note.lat .p-copy span:not(:first-of-type){margin-inline-start:.3em}
+html:lang(ja) .spv4-note .p-copy{word-break:auto-phrase}
+.spv4-note:not(.lat) .p-copy{line-break:strict}
+.spv4-note.lat .p-karma-line{font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif!important;font-size:14px!important;letter-spacing:.06em!important;width:max-content;min-width:100%;max-width:none;left:50%;transform:translateX(-50%);margin-left:0!important;margin-right:0!important}
+.sp-card{margin-top:48px!important}
+/* 侧栏折叠箭头：Dashboard 式，侧栏右缘垂直居中（JS 定位，见页尾脚本） */
+.sbtoggle.sbedge{position:fixed!important;z-index:70;margin:0!important;bottom:auto!important;width:24px!important;height:24px!important;border-radius:50%!important;
+  display:grid!important;place-items:center;padding:0;font:600 15px/1 var(--font)!important;color:var(--ink2);
+  background:rgba(255,255,255,.88)!important;border:1px solid var(--line)!important;box-shadow:0 2px 8px rgba(0,0,0,.16);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+.sbtoggle.sbedge:hover{background:#fff!important;color:var(--ink);box-shadow:0 3px 12px rgba(0,0,0,.22)}
+body.dark .sbtoggle.sbedge{background:rgba(48,48,54,.92)!important;border-color:rgba(255,255,255,.18)!important;color:#ddd}
+body.dark .sbtoggle.sbedge:hover{background:rgba(70,70,78,.96)!important;color:#fff}
+@media(max-width:680px){
+  .spv4-note.lat .p-karma-line{width:auto;min-width:0;left:0;transform:none;white-space:normal;text-wrap:balance;font-size:13px!important}
+}
+@media(max-width:520px){
+  .spv4-note .p-copy{font-size:22px!important}
+  .spv4-note.lat .p-copy{font-size:19px!important}
+  .spv4-note .p-karma-line{font-size:16px!important;letter-spacing:.22em!important;margin-top:62px!important}
+}
+@media(max-width:420px){.spv4-note:not(.lat) .p-copy{font-size:21px!important}}
+@media(max-width:520px){.sbtoggle.sbedge{width:22px!important;height:22px!important;font-size:14px!important}}
+/* 收起态竖条原先固定 456~536px 高，15 个入口放不下，「商务合作 / 用户反馈 / 赞助 / 关于我」被裁掉（Harry 2026-12-18 点出「折叠面板变成这样」）。
+   折叠按钮已搬到侧栏右缘，底部不再占位：高度改为随内容，窗口矮时竖条内部可滚动（隐藏滚动条）。 */
+@media(min-width:761px){
+  [data-v="9"].sbmin .side{height:auto!important;min-height:456px!important;max-height:calc(100svh - 132px)!important;overflow-y:auto!important;scrollbar-width:none}
+  [data-v="9"].sbmin .side::-webkit-scrollbar{display:none}
+}
+@media(min-width:761px) and (max-height:960px){
+  [data-v="9"].sbmin .item,[data-v="9"].sbmin #betaNav.item.beta{width:42px!important;height:42px!important;margin:0 auto 4px!important}
+  [data-v="9"].sbmin .item img{width:36px;height:36px}
+}
 </style>
 
 <div class="app" data-v="9">
@@ -1034,7 +1092,7 @@ body.dark .spv4-note .wm-q{color:rgba(255,255,255,.14)}
     <!-- 赞助卡片（本页主体）· 壳/渐变/左栏/footer 全部沿用母版 index.html -->
     <section class="hero sponsor-hero">
       <div class="sp-wrap">
-        <h1 class="h1 sp-h1" id="spH1">Buy me a Coffee<span class="sp-em">&#9749;</span></h1>
+        <h1 class="h1 sp-h1" id="spH1"><span id="spH1Tx">Sponsor</span><span class="sp-em">&#9749;</span></h1>
         <!-- 英文副标题「Life is not Easy, Buy me a Coffee」暂时隐藏（Harry 2026-08-22：只保留上面那行黑色 Buy me a Coffee）。
              元素与 #spEn 一律保留（U25 不删），恢复只需删掉本行的 style="display:none" 并填回文案。 -->
         <p class="lead sp-en" id="spEn" style="display:none">Life is not Easy, Buy me a Coffee</p>
@@ -2068,3 +2126,49 @@ spPaintV4();
 </script>
 <script src="/apps/i18n_extra.js?v=22lang_20261203"></script>
 <script src="/apps/site_locale_22.js?v=22lang_20261203"></script>
+
+<script>
+/* SPONSOR_V7_LAUNCH · 页尾脚本（只增不改）：① 标题与侧栏「赞助」同步 ② 中文按语义换行 ③ 侧栏折叠箭头搬到侧栏右缘中点 */
+(function(){
+  var note=document.querySelector('.spv4-note'),busy=false;
+  function title(){
+    var t=document.getElementById('spH1Tx'),n=document.getElementById('spNavTx');
+    if(t&&n&&n.textContent.trim()&&t.textContent!==n.textContent.trim())t.textContent=n.textContent.trim();
+  }
+  function brk(){
+    if(busy||!note)return;busy=true;
+    var txt=note.textContent||'';
+    note.classList.toggle('lat',!/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/.test(txt));
+    note.querySelectorAll('[data-sp]').forEach(function(sp){
+      if(sp.querySelector('.nbr'))return;
+      var k=sp.dataset.sp,x=sp.textContent;
+      if(k==='l1b'&&/，/.test(x))sp.innerHTML=x.replace(/，/,'，<i class="nbr"></i>');
+      if(k==='l2b'&&/[钱錢]又/.test(x))sp.innerHTML=x.replace(/([钱錢])又/,'$1<i class="nbr"></i>又').replace(/，/,'，<i class="nbr"></i>');
+    });
+    busy=false;
+  }
+  var navTx=document.getElementById('spNavTx');
+  if(navTx)new MutationObserver(title).observe(navTx,{childList:true,characterData:true,subtree:true});
+  if(note)new MutationObserver(function(){if(!busy)setTimeout(brk,0)}).observe(note,{childList:true,subtree:true,characterData:true});
+  /* 折叠箭头：搬出 .side（它 overflow:hidden 会裁掉边缘按钮），fixed 定位到侧栏右缘垂直中点 */
+  var btn=document.getElementById('sbToggle'),side=document.querySelector('aside.side');
+  function place(){
+    if(!btn||!side)return;
+    var r=side.getBoundingClientRect();
+    btn.style.left=Math.round(r.right-12)+'px';
+    btn.style.top=Math.round(r.top+r.height/2-12)+'px';
+  }
+  function burst(){var t0=Date.now();(function f(){place();if(Date.now()-t0<600)requestAnimationFrame(f)})()}
+  if(btn&&side){
+    document.body.appendChild(btn);btn.classList.add('sbedge');
+    place();
+    addEventListener('resize',place);addEventListener('scroll',place,true);
+    if(window.ResizeObserver)new ResizeObserver(place).observe(side);
+    btn.addEventListener('click',burst);
+    side.addEventListener('transitionend',place);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+    setTimeout(place,300);setTimeout(place,1200);
+  }
+  title();brk();setTimeout(function(){title();brk()},400);setTimeout(function(){title();brk()},1200);
+})();
+</script>
