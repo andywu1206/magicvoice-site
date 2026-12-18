@@ -920,6 +920,11 @@ body:not(.dark) .p8-scope .p8-card{border-color:var(--p8-line)}
    与文字的 10px 间距由 .p8-toast 的 gap:10px 提供，这里不再加 margin，否则变 20px。 */
 .p8-scope .p8-toast-ad{flex:0 0 auto;font-size:11px;line-height:1.45;color:#9C9A92;border:1px solid #D9D7CC;border-radius:4px;padding:1px 6px;letter-spacing:.02em}
 .p8-scope .p8-toast-t{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
+/* 2026-12-18 手机 390px 防横向溢出修复：补齐 Grid/Flex 链路 min-width:0，避免 .p8-toast 单行长文案按 min-content 把整页 <main> 撑宽至 575px；桌面端零视觉变化 */
+main{grid-template-columns:minmax(0,1fr)}
+main,.p8-hero,.p8-scope,.p8-scope .p8-wrap,.p8-scope .p8-toast,.p8-scope .p8-toast-t{min-width:0}
+.p8-scope,.p8-scope .p8-wrap{max-width:100%}
+@media(max-width:520px){.p8-scope .p8-toolbar,.p8-scope .p8-seg{max-width:100%;flex-wrap:wrap;justify-content:center}.p8-scope .p8-seg button{white-space:normal;text-align:center}}
 .p8-scope .p8-toast.sw .p8-toast-t{opacity:0}
 .p8-scope .p8-toast-go{flex:0 0 28px;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:600;text-decoration:none;
   color:var(--p8-onT);background:var(--p8-on);border:1px solid color-mix(in srgb,var(--p8-on) 70%,#000 0%);transition:filter .15s}
@@ -3277,7 +3282,7 @@ window.__p8Lang=function(){ try{ if(typeof lang==='string') return lang==='zh'?'
   syncFrameTheme();
 })();
 </script>
-<script src="/apps/i18n_extra.js?v=22lang_20261218"></script>
+<script src="/apps/i18n_extra.js?v=22lang_20261218b"></script>
 <script src="/apps/site_locale_22.js?v=22lang_20261218"></script>
 <script src="/apps/site_chrome_edge.js?v=20261218"></script>
 </body>
