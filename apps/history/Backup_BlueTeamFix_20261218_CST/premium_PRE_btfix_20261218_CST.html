@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aria Premium · Aria输入法高端私人定制 — Harry App Store</title>
+<meta name="description" content="Aria输入法高端私人定制（Aria Magic Voice · Private Bespoke）— 专属美学定制、极致日常手感、绝对隐私守护、专属秘钥启封。支持 iOS、Android、鸿蒙、Windows、Mac。">
+<link rel="canonical" href="https://ariamagicvoice.com/apps/premium.html">
+<link rel="icon" href="/apps/assets/premium/aria_premium_icon_p_128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#f3deaa;
+  --g2:#d4a954;
+  --g3:#9a7230;
+  --ink:#0a0a0b;
+  --dim:#b9a47a;
+  --line1:#3b2f17;
+  --line2:#2a2212;
+  --dot:#4a3b1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--g1);min-height:100%;overflow-x:hidden}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 600px at 50% -10%,#1b160c 0%,#0a0a0b 60%) no-repeat,#0a0a0b;
+}
+.topbar{
+  max-width:1440px;
+  margin:0 auto;
+  padding:28px 96px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.backlink{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--dim);
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:.12em;
+  opacity:.78;
+  transition:opacity .18s ease,color .18s ease;
+}
+.backlink:hover{opacity:1;color:var(--g1)}
+.gbtn{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:84px;
+  height:28px;
+  padding:0 12px;
+  background:transparent;
+  border:1px solid var(--line2);
+  border-radius:999px;
+  color:var(--dim);
+  font-family:inherit;
+  font-size:12.5px;
+  letter-spacing:.08em;
+  cursor:pointer;
+  transition:border-color .16s ease,color .16s ease,background .16s ease;
+}
+.gbtn:hover,.gbtn.on{border-color:var(--g2);color:var(--g1);background:rgba(212,169,84,.10)}
+.gbtn::after{content:"";width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4px solid currentColor;opacity:.65}
+/* PREMIUM_LANG22 · 与全站一致的语言下拉（22 语种 + 跟随浏览器语言），黑金配色 */
+.mnu{display:none;position:fixed;z-index:80;min-width:176px;max-height:min(72vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:6px;border-radius:12px;
+  background:rgba(22,18,10,.94);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid rgba(201,164,90,.34);box-shadow:0 16px 40px rgba(0,0,0,.6)}
+.mnu.on{display:block}
+.mnu button{display:flex;align-items:center;width:100%;height:30px;padding:0 12px 0 8px;gap:8px;border:0;border-radius:6px;background:transparent;cursor:pointer;
+  font:400 13px/1 -apple-system,"PingFang SC","Helvetica Neue",sans-serif;color:var(--g1);text-align:start;white-space:nowrap}
+.mnu button:hover{background:var(--g2);color:#1b1406}
+.mnu button i{font-style:normal;width:12px;flex:0 0 12px;font-size:11px}
+.mnu button.sep{border-bottom:1px solid rgba(201,164,90,.18);border-radius:0;margin-bottom:4px;height:32px}
+.page{
+  max-width:1440px;
+  width:100%;
+  margin:0 auto;
+  padding:64px 96px 120px;
+  display:grid;
+  grid-template-columns:520px 1fr;
+  column-gap:96px;
+}
+.left{
+  position:relative;
+  padding-inline-end:64px;
+  border-inline-end:1px solid var(--line1);
+}
+.wm{
+  display:block;
+  width:440px;
+  max-width:100%;
+  height:auto;
+  margin-inline-start:-6px;
+}
+.left .sub{
+  font-size:21px;
+  letter-spacing:.26em;
+  color:var(--dim);
+  margin-top:30px;
+}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .left .sub{letter-spacing:.08em}
+.left .lead{
+  font-size:34px;
+  line-height:1.75;
+  font-weight:600;
+  letter-spacing:.06em;
+  margin-top:84px;
+}
+.left .sublead{
+  font-size:22px;
+  color:var(--dim);
+  margin-top:22px;
+  letter-spacing:.08em;
+  line-height:1.8;
+}
+.left ul{
+  list-style:none;
+  margin-top:56px;
+}
+.left li{
+  font-size:20px;
+  letter-spacing:.14em;
+  color:var(--dim);
+  padding:18px 0;
+  border-top:1px solid var(--line2);
+  display:flex;
+  gap:18px;
+  align-items:baseline;
+}
+.left li:last-child{border-bottom:1px solid var(--line2)}
+.left li b{
+  color:var(--g2);
+  font-weight:400;
+  font-size:14px;
+  letter-spacing:.1em;
+  min-width:22px;
+}
+.right{padding-top:14px}
+.blk{
+  padding:0 0 44px;
+  margin-bottom:44px;
+  border-bottom:1px solid var(--line2);
+}
+.blk:last-child{
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:0;
+}
+.blk h2{
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:.1em;
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px 16px;
+}
+.blk h2 small{
+  font-size:17px;
+  font-weight:400;
+  color:var(--dim);
+  letter-spacing:.1em;
+}
+.tiers{margin-top:18px}
+.tier{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:baseline;
+  gap:16px;
+  padding:20px 0;
+  border-bottom:1px dotted var(--dot);
+  font-size:22px;
+  letter-spacing:.06em;
+}
+.tier:last-child{border-bottom:0;padding-bottom:0}
+.tier em{
+  font-style:normal;
+  display:block;
+  font-size:17px;
+  color:var(--dim);
+  margin-top:6px;
+  letter-spacing:.1em;
+}
+.tier .p{
+  font-size:34px;
+  font-weight:600;
+  font-feature-settings:"lnum","tnum";
+  white-space:nowrap;
+}
+.tier .p span{
+  font-size:15px;
+  color:var(--dim);
+  margin-inline-start:8px;
+  letter-spacing:.14em;
+}
+.foot{
+  grid-column:1 / -1;
+  margin-top:56px;
+  border-top:1px solid var(--line1);
+  padding-top:56px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+}
+.foot .t{
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:.08em;
+}
+.foot .n{
+  max-width:760px;
+  font-size:17px;
+  color:var(--dim);
+  letter-spacing:.06em;
+  margin-top:14px;
+  line-height:1.8;
+}
+.foot .cta{
+  display:inline-block;
+  text-decoration:none;
+  white-space:nowrap;
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:.3em;
+  text-indent:.3em;
+  color:#1b1406;
+  padding:24px 64px;
+  border-radius:4px;
+  background:#c9a352;
+  border:0;
+  box-shadow:none;
+  cursor:pointer;
+  transition:filter .18s ease,scale .08s ease;
+}
+.foot .cta:hover{filter:brightness(1.06)}
+.foot .cta:focus-visible{outline:2px solid #f3deaa;outline-offset:4px}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:32px;
+  transform:translateX(-50%) translateY(16px);
+  background:#1c170d;
+  border:1px solid #c9a45a;
+  color:#f3deaa;
+  padding:12px 22px;
+  border-radius:6px;
+  font-size:14px;
+  letter-spacing:.06em;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  z-index:99;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1279px){
+  .topbar{padding:24px 48px 0}
+  .page{padding:48px 48px 96px;grid-template-columns:420px 1fr;column-gap:64px}
+  .left{padding-inline-end:44px}
+  .wm{width:360px}
+  .left .lead{font-size:29px;margin-top:64px}
+  .tier .p{font-size:30px}
+  .foot .cta{padding:20px 48px;font-size:23px}
+}
+@media (max-width:1023px){
+  .topbar{padding:20px 24px 0}
+  .page{padding:40px 24px 80px;grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .left,.right,.foot{min-width:0;max-width:100%}
+  .left{padding-inline-end:0;border-inline-end:0;padding-bottom:36px;border-bottom:1px solid var(--line1)}
+  .wm{width:320px;max-width:100%}
+  .left .lead{margin-top:44px;font-size:28px}
+  .left ul{margin-top:36px}
+  .foot{flex-direction:column;align-items:flex-start;margin-top:12px;padding-top:40px;gap:28px}
+  .foot .cta{width:100%;max-width:420px;text-align:center}
+}
+@media (max-width:640px){
+  .topbar{padding:16px 18px 0;gap:10px}
+  .backlink{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+  .gbtn{min-width:70px;height:26px;padding:0 10px;font-size:11.5px}
+  .page{padding:28px 18px 64px;row-gap:32px}
+  .wm{width:220px}
+  .left .sub{font-size:13.5px;letter-spacing:.18em;margin-top:16px}
+  .left .lead{font-size:22px;margin-top:28px}
+  .left .sublead{font-size:16px}
+  .left li{font-size:15.5px;padding:13px 0}
+  .blk{padding-bottom:28px;margin-bottom:28px}
+  .blk h2{font-size:19px;letter-spacing:.06em}
+  .blk h2 small{font-size:13px;letter-spacing:.04em}
+  .tier{font-size:16.5px;padding:15px 0;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+  .tier em{font-size:13px;letter-spacing:.04em}
+  .tier .p{font-size:22px}
+  .tier .p span{font-size:12px;margin-left:4px;letter-spacing:.08em}
+  .foot .t{font-size:17px;letter-spacing:.04em}
+  .foot .n{font-size:14px;letter-spacing:.03em}
+  .foot .cta{padding:16px 20px;font-size:18px;letter-spacing:.22em;text-indent:.22em}
+}
+
+/* PREMIUM_LANG22 · 非 CJK 语种：字距收紧、长词可断行；栏宽 / 字号 / 间距 / 栅格不变 */
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) body{overflow-wrap:break-word}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .left .lead{letter-spacing:.01em;font-size:30px;line-height:1.6;hyphens:auto}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .left .sublead{letter-spacing:.02em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .left li{letter-spacing:.04em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .blk h2{letter-spacing:.03em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .blk h2 small{letter-spacing:.03em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .tier{letter-spacing:.02em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .tier em{letter-spacing:.03em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .foot .t{letter-spacing:.02em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .foot .n{letter-spacing:.01em}
+html:not(:lang(zh)):not(:lang(ja)):not(:lang(ko)) .foot .cta{letter-spacing:.14em;text-indent:.14em;white-space:normal;text-align:center}
+html:lang(ja) .left .sub,html:lang(ko) .left .sub{letter-spacing:.1em}
+html:lang(ja) .left .sub,html:lang(ja) .left .lead,html:lang(ja) .left .sublead{word-break:auto-phrase}
+html:lang(ar) .left .sub,html:lang(ar) .left li,html:lang(ar) .blk h2,html:lang(ar) .tier,html:lang(ar) .tier em,html:lang(ar) .foot .cta{letter-spacing:0;text-indent:0}
+</style>
+<style id="aria-global-press-state">button:not(:disabled):not([aria-disabled="true"]):active,a:active,[role="button"]:not([aria-disabled="true"]):active,.btn:not(:disabled):not([aria-disabled="true"]):active{scale:0.97;filter:brightness(.86)}button,a,[role="button"],.btn{transition:scale .06s ease,filter .06s ease}</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Aria Premium 导航">
+  <a class="backlink" href="/apps/" id="backLink">← Harry App Store</a>
+  <button type="button" class="gbtn" id="lang" aria-haspopup="menu" aria-expanded="false" aria-label="Language">简体</button>
+</nav>
+<div class="mnu" id="mnuLang" role="menu"></div>
+
+<main class="page">
+  <section class="left">
+    <img class="wm" src="/apps/assets/premium/aria_premium_wordmark.png" alt="Premium">
+    <div class="sub" data-i18n="sub">Aria输入法高端私人定制</div>
+    <div class="lead" data-i18n="lead">比腕表更贴身，<br>比常规礼赠更难被复制</div>
+    <div class="sublead" data-i18n="sublead">一份每天都会被亲手开启的<br>全球唯一艺术藏品</div>
+    <ul>
+      <li><span data-i18n="p1">专属美学定制</span></li>
+      <li><span data-i18n="p2">极致日常手感</span></li>
+      <li><span data-i18n="p3">绝对隐私守护</span></li>
+      <li><span data-i18n="p4">专属秘钥启封</span></li>
+    </ul>
+  </section>
+
+  <section class="right" aria-label="定制价目">
+    <div class="blk">
+      <h2><span data-i18n="mTitle">移动端输入法高端定制</span><small data-i18n="mSub">iOS · Android · 鸿蒙</small></h2>
+      <div class="tiers">
+        <div class="tier">
+          <div><span data-i18n="single">单人定制</span><em data-i18n="singleSub">尊荣单礼 · 1 席</em></div>
+          <div class="p price">$5,000<span>USD</span></div>
+        </div>
+        <div class="tier">
+          <div><span data-i18n="dual">双人定制</span><em data-i18n="dualSub">挚爱对礼 · 2 席</em></div>
+          <div class="p price">$10,000<span>USD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2><span data-i18n="wTitle">Windows 输入法高端定制</span></h2>
+      <div class="tiers">
+        <div class="tier">
+          <div><span data-i18n="single">单人定制</span><em data-i18n="singleSub">尊荣单礼 · 1 席</em></div>
+          <div class="p price">$5,000<span>USD</span></div>
+        </div>
+        <div class="tier">
+          <div><span data-i18n="dual">双人定制</span><em data-i18n="dualSub">挚爱对礼 · 2 席</em></div>
+          <div class="p price">$10,000<span>USD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2><span data-i18n="macTitle">Mac 输入法高端定制</span></h2>
+      <div class="tiers">
+        <div class="tier">
+          <div><span data-i18n="single">单人定制</span><em data-i18n="singleSub">尊荣单礼 · 1 席</em></div>
+          <div class="p price">$5,000<span>USD</span></div>
+        </div>
+        <div class="tier">
+          <div><span data-i18n="dual">双人定制</span><em data-i18n="dualSub">挚爱对礼 · 2 席</em></div>
+          <div class="p price">$10,000<span>USD</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <div class="t" data-i18n="footT">家族礼赠 · 名人致敬 · 企业高定 · 多端组合</div>
+      <div class="n" data-i18n="footN">邮件垂询 · 为保障每一件作品的专注打磨，仅向认可上述标准的贵宾开放预约，信息绝不外传</div>
+    </div>
+    <a class="cta" id="ctaBtn" href="mailto:magicvoice.team@outlook.com?subject=Aria%20Premium%20%E9%AB%98%E7%AB%AF%E7%A7%81%E4%BA%BA%E5%AE%9A%E5%88%B6%E5%92%A8%E8%AF%A2" data-i18n="cta">咨询定制</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const COPY={
+    'zh-CN':{
+      sub:'Aria输入法高端私人定制',
+      lead:'比腕表更贴身，<br>比常规礼赠更难被复制',
+      sublead:'一份每天都会被亲手开启的<br>全球唯一艺术藏品',
+      p1:'专属美学定制',p2:'极致日常手感',p3:'绝对隐私守护',p4:'专属秘钥启封',
+      mTitle:'移动端输入法高端定制',mSub:'iOS · Android · 鸿蒙',
+      wTitle:'Windows 输入法高端定制',macTitle:'Mac 输入法高端定制',
+      single:'单人定制',singleSub:'尊荣单礼 · 1 席',
+      dual:'双人定制',dualSub:'挚爱对礼 · 2 席',
+      footT:'家族礼赠 · 名人致敬 · 企业高定 · 多端组合',
+      footN:'邮件垂询 · 为保障每一件作品的专注打磨，仅向认可上述标准的贵宾开放预约，信息绝不外传',
+      cta:'咨询定制',
+      mailSub:'Aria Premium 高端私人定制咨询',
+      copied:'已唤起邮件客户端，并复制贵宾垂询邮箱：magicvoice.team@outlook.com'
+    },
+    'zh-TW':{
+      sub:'Aria輸入法高端私人訂製',
+      lead:'比腕錶更貼身，<br>比常規禮贈更難被複製',
+      sublead:'一份每天都會被親手開啟的<br>全球唯一藝術藏品',
+      p1:'專屬美學訂製',p2:'極致日常手感',p3:'絕對隱私守護',p4:'專屬秘鑰啟封',
+      mTitle:'行動端輸入法高端訂製',mSub:'iOS · Android · 鴻蒙',
+      wTitle:'Windows 輸入法高端訂製',macTitle:'Mac 輸入法高端訂製',
+      single:'單人訂製',singleSub:'尊榮單禮 · 1 席',
+      dual:'雙人訂製',dualSub:'摯愛對禮 · 2 席',
+      footT:'家族禮贈 · 名人致敬 · 企業高定 · 多端組合',
+      footN:'郵件垂詢 · 為保障每一件作品的專注打磨，僅向認可上述標準的貴賓開放預約，資訊絕不外傳',
+      cta:'諮詢訂製',
+      mailSub:'Aria Premium 高端私人訂製諮詢',
+      copied:'已喚起郵件用戶端，並複製貴賓垂詢信箱：magicvoice.team@outlook.com'
+    },
+    'en':{
+      sub:'Aria Magic Voice · Private Bespoke',
+      lead:'More intimate than a timepiece,<br>far harder to replicate than any gift',
+      sublead:'A one-of-one daily art piece,<br>opened by hand every single day',
+      p1:'Bespoke Visual Craft',p2:'Refined Daily Tactility',p3:'Absolute Offline Privacy',p4:'Private Key Unveiling',
+      mTitle:'Mobile Bespoke Edition',mSub:'iOS · Android · HarmonyOS',
+      wTitle:'Windows Bespoke Edition',macTitle:'Mac Bespoke Edition',
+      single:'Single Commission',singleSub:'Private Edition · 1 Seat',
+      dual:'Duo Commission',dualSub:'Paired Edition · 2 Seats',
+      footT:'Family Gifting · Tribute Editions · Corporate Bespoke · Multi-Platform',
+      footN:'By email enquiry only — to protect dedicated craftsmanship on every piece, reservations are open exclusively to patrons who share these standards. Strictly confidential.',
+      cta:'ENQUIRE',
+      mailSub:'Aria Premium Bespoke Commission Enquiry',
+      copied:'Mail client opened & concierge address copied: magicvoice.team@outlook.com'
+    },
+    'ja':{"sub": "Aria Magic Voice · プライベート・ビスポーク", "lead": "腕時計よりも身近で、<br>どんな贈り物よりも複製の難しい一品", "sublead": "毎日、自らの手で開く<br>世界にひとつだけのアートピース", "p1": "専属の美意識", "p2": "極上の日常の手触り", "p3": "完全なるプライバシー", "p4": "専用キーによる開封", "mTitle": "モバイル版ビスポーク", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windows版ビスポーク", "macTitle": "Mac版ビスポーク", "single": "シングル・コミッション", "singleSub": "プライベート・エディション · 1席", "dual": "デュオ・コミッション", "dualSub": "ペア・エディション · 2席", "footT": "ファミリーギフト · トリビュート · 法人特注 · マルチプラットフォーム", "footN": "ご相談はメールのみ。一点一点に専念するため、これらの基準にご賛同いただける方に限りご予約を承ります。情報は厳守いたします。", "cta": "お問い合わせ", "mailSub": "Aria Premium ビスポーク・コミッションのご相談", "copied": "メールアプリを起動し、専用アドレスをコピーしました：magicvoice.team@outlook.com"},
+    'ko':{"sub": "Aria Magic Voice · 프라이빗 비스포크", "lead": "시계보다 더 가까이,<br>어떤 선물보다 복제하기 어려운", "sublead": "매일 손수 열어 보는<br>세상에 단 하나뿐인 아트 피스", "p1": "전용 미학 맞춤 제작", "p2": "완성된 일상의 감촉", "p3": "완벽한 프라이버시", "p4": "전용 키로 여는 개봉", "mTitle": "모바일 비스포크 에디션", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windows 비스포크 에디션", "macTitle": "Mac 비스포크 에디션", "single": "싱글 커미션", "singleSub": "프라이빗 에디션 · 1석", "dual": "듀오 커미션", "dualSub": "페어 에디션 · 2석", "footT": "가족 선물 · 헌정 에디션 · 기업 맞춤 · 멀티 플랫폼", "footN": "이메일 문의 전용 · 모든 작품에 온전히 몰두하기 위해, 이러한 기준에 공감하시는 분께만 예약을 받습니다. 정보는 철저히 비밀로 유지됩니다.", "cta": "문의하기", "mailSub": "Aria Premium 비스포크 커미션 문의", "copied": "메일 앱을 열고 전용 문의 주소를 복사했습니다: magicvoice.team@outlook.com"},
+    'de':{"sub": "Aria Magic Voice · Private Maßanfertigung", "lead": "Persönlicher als eine Uhr,<br>schwerer zu kopieren als jedes Geschenk", "sublead": "Ein Unikat, das Sie jeden Tag<br>aufs Neue mit eigener Hand öffnen", "p1": "Individuelle Ästhetik", "p2": "Verfeinerte Haptik", "p3": "Absolute Privatsphäre", "p4": "Enthüllung per Privatschlüssel", "mTitle": "Maßanfertigung für Mobilgeräte", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Maßanfertigung für Windows", "macTitle": "Maßanfertigung für Mac", "single": "Einzelauftrag", "singleSub": "Private Edition · 1 Platz", "dual": "Doppelauftrag", "dualSub": "Paar-Edition · 2 Plätze", "footT": "Familiengeschenk · Hommage-Editionen · Unternehmen · Plattformübergreifend", "footN": "Nur auf Anfrage per E-Mail. Um jedem Stück volle Hingabe zu widmen, nehmen wir Reservierungen ausschließlich von Kunden an, die diesen Anspruch teilen. Streng vertraulich.", "cta": "ANFRAGEN", "mailSub": "Aria Premium – Anfrage zur Maßanfertigung", "copied": "Mail-App geöffnet und Adresse kopiert: magicvoice.team@outlook.com"},
+    'fr':{"sub": "Aria Magic Voice · Création sur mesure", "lead": "Plus intime qu'une montre,<br>plus difficile à égaler que tout cadeau", "sublead": "Une pièce unique, que l'on ouvre<br>de sa propre main chaque jour", "p1": "Esthétique sur mesure", "p2": "Toucher raffiné au quotidien", "p3": "Confidentialité absolue", "p4": "Dévoilement par clé privée", "mTitle": "Édition sur mesure mobile", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Édition sur mesure Windows", "macTitle": "Édition sur mesure Mac", "single": "Commande individuelle", "singleSub": "Édition privée · 1 place", "dual": "Commande en duo", "dualSub": "Édition en paire · 2 places", "footT": "Cadeau de famille · Hommages · Entreprises · Multi-plateformes", "footN": "Sur demande par e-mail uniquement. Pour consacrer toute notre attention à chaque pièce, les réservations sont réservées aux clients partageant ces exigences. Strictement confidentiel.", "cta": "NOUS ÉCRIRE", "mailSub": "Aria Premium – Demande de création sur mesure", "copied": "Messagerie ouverte et adresse copiée : magicvoice.team@outlook.com"},
+    'es':{"sub": "Aria Magic Voice · Encargo a medida", "lead": "Más cercano que un reloj,<br>más difícil de igualar que cualquier regalo", "sublead": "Una pieza única que se abre<br>con las propias manos cada día", "p1": "Estética a medida", "p2": "Tacto refinado cada día", "p3": "Privacidad absoluta", "p4": "Revelación con llave privada", "mTitle": "Edición a medida para móvil", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Edición a medida para Windows", "macTitle": "Edición a medida para Mac", "single": "Encargo individual", "singleSub": "Edición privada · 1 plaza", "dual": "Encargo doble", "dualSub": "Edición en pareja · 2 plazas", "footT": "Regalo familiar · Ediciones homenaje · Corporativo · Multiplataforma", "footN": "Solo por consulta por correo. Para dedicar plena atención a cada pieza, las reservas se abren únicamente a clientes que comparten estos criterios. Estricta confidencialidad.", "cta": "CONSULTAR", "mailSub": "Aria Premium – Consulta de encargo a medida", "copied": "Correo abierto y dirección copiada: magicvoice.team@outlook.com"},
+    'it':{"sub": "Aria Magic Voice · Su misura", "lead": "Più intimo di un orologio,<br>più difficile da replicare di ogni regalo", "sublead": "Un pezzo unico che si apre<br>con le proprie mani ogni giorno", "p1": "Estetica su misura", "p2": "Tatto raffinato ogni giorno", "p3": "Privacy assoluta", "p4": "Svelato con chiave privata", "mTitle": "Edizione su misura per mobile", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Edizione su misura per Windows", "macTitle": "Edizione su misura per Mac", "single": "Commissione singola", "singleSub": "Edizione privata · 1 posto", "dual": "Commissione doppia", "dualSub": "Edizione in coppia · 2 posti", "footT": "Regalo di famiglia · Edizioni tributo · Aziende · Multipiattaforma", "footN": "Solo su richiesta via e-mail. Per dedicare piena cura a ogni pezzo, le prenotazioni sono riservate a chi condivide questi standard. Strettamente riservato.", "cta": "RICHIEDI", "mailSub": "Aria Premium – Richiesta di commissione su misura", "copied": "App di posta aperta e indirizzo copiato: magicvoice.team@outlook.com"},
+    'pt':{"sub": "Aria Magic Voice · Criação Privada", "lead": "Mais pessoal do que um relógio,<br>mais difícil de replicar do que qualquer presente", "sublead": "Uma peça de arte única,<br>aberta à mão todos os dias", "p1": "Estética por encomenda", "p2": "Toque diário refinado", "p3": "Privacidade absoluta", "p4": "Abertura com chave privada", "mTitle": "Edição Mobile por Encomenda", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Edição Windows por Encomenda", "macTitle": "Edição Mac por Encomenda", "single": "Encomenda Individual", "singleSub": "Edição Privada · 1 Lugar", "dual": "Encomenda a Dois", "dualSub": "Edição Par · 2 Lugares", "footT": "Presentes de família · Tributos · Corporate à medida · Multiplataforma", "footN": "Apenas por pedido de contacto por e-mail — para garantir dedicação total a cada peça, as reservas estão abertas somente a clientes que partilham estes padrões. Estritamente confidencial.", "cta": "CONTACTAR", "mailSub": "Aria Premium · Pedido de Encomenda Personalizada", "copied": "Cliente de e-mail aberto e endereço copiado: magicvoice.team@outlook.com"},
+    'nl':{"sub": "Aria Magic Voice · Privé Maatwerk", "lead": "Persoonlijker dan een horloge,<br>moeilijker te evenaren dan welk cadeau ook", "sublead": "Een uniek kunstwerk,<br>elke dag met de hand geopend", "p1": "Maatwerk in esthetiek", "p2": "Verfijnd dagelijks gevoel", "p3": "Absolute privacy", "p4": "Onthulling met privésleutel", "mTitle": "Mobiele Maatwerkeditie", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windows Maatwerkeditie", "macTitle": "Mac Maatwerkeditie", "single": "Individuele Opdracht", "singleSub": "Privé-editie · 1 Plaats", "dual": "Duo-opdracht", "dualSub": "Paar-editie · 2 Plaatsen", "footT": "Familiegeschenken · Eerbetoon · Zakelijk maatwerk · Multiplatform", "footN": "Uitsluitend op aanvraag per e-mail — om elk stuk de volle aandacht te geven, staan reserveringen alleen open voor gasten die deze maatstaven delen. Strikt vertrouwelijk.", "cta": "INFORMEREN", "mailSub": "Aria Premium · Aanvraag maatwerkopdracht", "copied": "E-mailprogramma geopend en adres gekopieerd: magicvoice.team@outlook.com"},
+    'sv':{"sub": "Aria Magic Voice · Privat beställningsverk", "lead": "Mer personligt än ett armbandsur,<br>svårare att efterlikna än någon gåva", "sublead": "Ett unikt konstverk,<br>som öppnas för hand varje dag", "p1": "Skräddarsydd estetik", "p2": "Förfinad daglig känsla", "p3": "Absolut integritet", "p4": "Öppnas med privat nyckel", "mTitle": "Mobil specialutgåva", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windows specialutgåva", "macTitle": "Mac specialutgåva", "single": "Enskilt uppdrag", "singleSub": "Privatutgåva · 1 plats", "dual": "Dubbeluppdrag", "dualSub": "Parutgåva · 2 platser", "footT": "Familjegåvor · Hyllningsutgåvor · Företagsbeställning · Flera plattformar", "footN": "Endast via e-postförfrågan — för att ge varje verk full uppmärksamhet är bokning öppen endast för gäster som delar dessa ideal. Strikt konfidentiellt.", "cta": "FÖRFRÅGAN", "mailSub": "Aria Premium · Förfrågan om privat beställning", "copied": "E-postprogrammet har öppnats och adressen kopierats: magicvoice.team@outlook.com"},
+    'fi':{"sub": "Aria Magic Voice · Yksityinen mittatilaus", "lead": "Henkilökohtaisempi kuin kello,<br>vaikeampi jäljitellä kuin mikään lahja", "sublead": "Ainutkertainen taideteos,<br>joka avataan käsin joka päivä", "p1": "Räätälöity estetiikka", "p2": "Hiottu päivittäinen tuntuma", "p3": "Ehdoton yksityisyys", "p4": "Avaus yksityisellä avaimella", "mTitle": "Mobiilin mittatilausmalli", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windowsin mittatilausmalli", "macTitle": "Macin mittatilausmalli", "single": "Yksittäistilaus", "singleSub": "Yksityismalli · 1 paikka", "dual": "Kaksoistilaus", "dualSub": "Parimalli · 2 paikkaa", "footT": "Perhelahjat · Kunnianosoitukset · Yritystilaukset · Useat alustat", "footN": "Vain sähköpostitiedustelulla — jotta jokaiseen teokseen voidaan paneutua täysin, varaukset ovat avoinna vain näitä periaatteita jakaville asiakkaille. Ehdottoman luottamuksellista.", "cta": "TIEDUSTELE", "mailSub": "Aria Premium · Mittatilaustiedustelu", "copied": "Sähköpostiohjelma avattu ja osoite kopioitu: magicvoice.team@outlook.com"},
+    'no':{"sub": "Aria Magic Voice · Privat skreddersøm", "lead": "Mer personlig enn et armbåndsur,<br>vanskeligere å gjenskape enn noen gave", "sublead": "Et unikt kunstverk,<br>åpnet for hånd hver eneste dag", "p1": "Skreddersydd estetikk", "p2": "Forfinet daglig følelse", "p3": "Absolutt personvern", "p4": "Åpnes med privat nøkkel", "mTitle": "Mobil spesialutgave", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windows spesialutgave", "macTitle": "Mac spesialutgave", "single": "Enkeltoppdrag", "singleSub": "Privatutgave · 1 plass", "dual": "Dobbeltoppdrag", "dualSub": "Parutgave · 2 plasser", "footT": "Familiegaver · Hyllestutgaver · Bedriftsbestilling · Flere plattformer", "footN": "Kun via e-postforespørsel — for å gi hvert verk full oppmerksomhet er bestilling åpen bare for gjester som deler disse standardene. Strengt konfidensielt.", "cta": "FORESPØRSEL", "mailSub": "Aria Premium · Forespørsel om privat bestilling", "copied": "E-postprogrammet er åpnet og adressen kopiert: magicvoice.team@outlook.com"},
+    'da':{"sub": "Aria Magic Voice · Privat skræddersyning", "lead": "Mere personligt end et armbåndsur,<br>sværere at efterligne end enhver gave", "sublead": "Et unikt kunstværk,<br>åbnet i hånden hver eneste dag", "p1": "Skræddersyet æstetik", "p2": "Forfinet daglig følelse", "p3": "Absolut privatliv", "p4": "Åbnes med privat nøgle", "mTitle": "Mobil specialudgave", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Windows specialudgave", "macTitle": "Mac specialudgave", "single": "Enkeltopgave", "singleSub": "Privatudgave · 1 plads", "dual": "Dobbeltopgave", "dualSub": "Parudgave · 2 pladser", "footT": "Familiegaver · Hyldestudgaver · Firmabestilling · Flere platforme", "footN": "Kun via e-mailforespørgsel — for at give hvert værk fuld opmærksomhed er bestilling kun åben for gæster, der deler disse standarder. Strengt fortroligt.", "cta": "FORESPØRG", "mailSub": "Aria Premium · Forespørgsel om privat bestilling", "copied": "E-mailprogrammet er åbnet, og adressen er kopieret: magicvoice.team@outlook.com"},
+    'is':{"sub": "Aria Magic Voice · Sérsmíði", "lead": "Persónulegra en úr,<br>ómögulegra að líkja eftir en nokkur gjöf", "sublead": "Einstakur listgripur sem er<br>opnaður með eigin hendi á hverjum degi", "p1": "Sérsniðin fagurfræði", "p2": "Fáguð áferð í daglegri notkun", "p3": "Algjört næði án nettengingar", "p4": "Opnun með einkalykli", "mTitle": "Sérsmíði fyrir farsíma", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Sérsmíði fyrir Windows", "macTitle": "Sérsmíði fyrir Mac", "single": "Einstaklingspöntun", "singleSub": "Einkaútgáfa · 1 sæti", "dual": "Tvenndarpöntun", "dualSub": "Parútgáfa · 2 sæti", "footT": "Fjölskyldugjafir · Heiðursútgáfur · Sérsmíði fyrir fyrirtæki · Fleiri kerfi", "footN": "Aðeins gegnum tölvupóst — til að tryggja einbeitta vinnu við hvern grip eru pantanir einungis opnar völdum viðskiptavinum sem deila þessum kröfum. Trúnaður tryggður.", "cta": "FYRIRSPURN", "mailSub": "Aria Premium – fyrirspurn um sérsmíði", "copied": "Tölvupóstforrit opnað og netfang þjónustu afritað: magicvoice.team@outlook.com"},
+    'pl':{"sub": "Aria Magic Voice · Realizacje na zamówienie", "lead": "Bliższa niż zegarek,<br>trudniejsza do powtórzenia niż jakikolwiek prezent", "sublead": "Jedyny w swoim rodzaju przedmiot artystyczny,<br>otwierany własnoręcznie każdego dnia", "p1": "Estetyka szyta na miarę", "p2": "Dopracowane wrażenia na co dzień", "p3": "Absolutna prywatność offline", "p4": "Odblokowanie prywatnym kluczem", "mTitle": "Edycja mobilna na zamówienie", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Edycja Windows na zamówienie", "macTitle": "Edycja Mac na zamówienie", "single": "Zamówienie indywidualne", "singleSub": "Edycja prywatna · 1 miejsce", "dual": "Zamówienie dla dwojga", "dualSub": "Edycja parzysta · 2 miejsca", "footT": "Prezenty rodzinne · Edycje hołdowe · Realizacje dla firm · Wiele platform", "footN": "Wyłącznie zapytania e-mail — aby zapewnić pełne skupienie nad każdym dziełem, rezerwacje przyjmujemy tylko od klientów podzielających te standardy. Ścisła poufność.", "cta": "ZAPYTAJ", "mailSub": "Aria Premium – zapytanie o realizację na zamówienie", "copied": "Otwarto program pocztowy i skopiowano adres: magicvoice.team@outlook.com"},
+    'cs':{"sub": "Aria Magic Voice · Zakázková tvorba", "lead": "Osobnější než hodinky,<br>obtížněji napodobitelné než jakýkoli dar", "sublead": "Jedinečný umělecký předmět,<br>který každý den otevíráte vlastní rukou", "p1": "Estetika na míru", "p2": "Rafinovaný každodenní dotek", "p3": "Absolutní soukromí offline", "p4": "Odemčení soukromým klíčem", "mTitle": "Mobilní edice na zakázku", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Edice pro Windows na zakázku", "macTitle": "Edice pro Mac na zakázku", "single": "Individuální zakázka", "singleSub": "Soukromá edice · 1 místo", "dual": "Zakázka pro dva", "dualSub": "Párová edice · 2 místa", "footT": "Rodinné dary · Pocty osobnostem · Firemní zakázky · Více platforem", "footN": "Pouze na základě e-mailové poptávky — aby každé dílo dostalo plnou pozornost, přijímáme rezervace jen od klientů, kteří sdílejí tyto nároky. Přísně důvěrné.", "cta": "POPTAT", "mailSub": "Aria Premium – poptávka zakázkové tvorby", "copied": "E-mailový klient otevřen a adresa zkopírována: magicvoice.team@outlook.com"},
+    'el':{"sub": "Aria Magic Voice · Δημιουργία κατά παραγγελία", "lead": "Πιο προσωπικό από ένα ρολόι,<br>πιο δυσεπανάληπτο από κάθε δώρο", "sublead": "Ένα μοναδικό έργο τέχνης,<br>που ανοίγει με τα χέρια σας κάθε μέρα", "p1": "Αισθητική φτιαγμένη για εσάς", "p2": "Εκλεπτυσμένη καθημερινή αίσθηση", "p3": "Απόλυτο απόρρητο εκτός σύνδεσης", "p4": "Ενεργοποίηση με ιδιωτικό κλειδί", "mTitle": "Έκδοση για κινητά κατά παραγγελία", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Έκδοση Windows κατά παραγγελία", "macTitle": "Έκδοση Mac κατά παραγγελία", "single": "Ατομική παραγγελία", "singleSub": "Ιδιωτική έκδοση · 1 θέση", "dual": "Παραγγελία για δύο", "dualSub": "Έκδοση ζεύγους · 2 θέσεις", "footT": "Οικογενειακά δώρα · Αφιερωματικές εκδόσεις · Εταιρικές δημιουργίες · Πολλές πλατφόρμες", "footN": "Μόνο μέσω email — για να αφιερώνουμε απόλυτη προσοχή σε κάθε έργο, οι κρατήσεις ανοίγουν αποκλειστικά για πελάτες που συμμερίζονται αυτά τα πρότυπα. Αυστηρά εμπιστευτικό.", "cta": "ΕΠΙΚΟΙΝΩΝΙΑ", "mailSub": "Aria Premium – Αίτημα δημιουργίας κατά παραγγελία", "copied": "Άνοιξε η εφαρμογή αλληλογραφίας και αντιγράφηκε η διεύθυνση: magicvoice.team@outlook.com"},
+    'ru':{"sub": "Aria Magic Voice · Индивидуальный заказ", "lead": "Ближе, чем часы,<br>неповторимее любого подарка", "sublead": "Единственный в своём роде предмет искусства,<br>который вы открываете своими руками каждый день", "p1": "Эстетика под заказ", "p2": "Утончённые ощущения каждый день", "p3": "Абсолютная приватность офлайн", "p4": "Активация личным ключом", "mTitle": "Мобильное издание на заказ", "mSub": "iOS · Android · HarmonyOS", "wTitle": "Издание для Windows на заказ", "macTitle": "Издание для Mac на заказ", "single": "Индивидуальный заказ", "singleSub": "Личное издание · 1 место", "dual": "Заказ для двоих", "dualSub": "Парное издание · 2 места", "footT": "Семейные подарки · Памятные издания · Корпоративные заказы · Несколько платформ", "footN": "Только по запросу на почту — чтобы уделить каждому изделию полное внимание, запись открыта лишь для гостей, разделяющих эти стандарты. Строго конфиденциально.", "cta": "ЗАПРОСИТЬ", "mailSub": "Aria Premium — запрос на индивидуальный заказ", "copied": "Почтовый клиент открыт, адрес скопирован: magicvoice.team@outlook.com"},
+    'ar':{"sub": "Aria Magic Voice · تصميم خاص حسب الطلب", "lead": "أقرب إليك من ساعة اليد،<br>وأصعب على المحاكاة من أي هدية", "sublead": "قطعة فنية فريدة من نوعها،<br>تفتحها بيدك كل يوم", "p1": "جماليات مصممة خصيصاً لك", "p2": "ملمس يومي رفيع", "p3": "خصوصية مطلقة دون اتصال", "p4": "فتح بمفتاح خاص", "mTitle": "إصدار الهواتف حسب الطلب", "mSub": "iOS · Android · HarmonyOS", "wTitle": "إصدار Windows حسب الطلب", "macTitle": "إصدار Mac حسب الطلب", "single": "طلب فردي", "singleSub": "إصدار خاص · مقعد 1", "dual": "طلب مزدوج", "dualSub": "إصدار الثنائي · مقعدان 2", "footT": "هدايا العائلة · إصدارات تكريمية · تصاميم للشركات · منصات متعددة", "footN": "عبر البريد الإلكتروني فقط — حرصاً على تفرغنا التام لكل قطعة، الحجز متاح حصراً للعملاء الذين يشاركوننا هذه المعايير. سرية تامة.", "cta": "استفسار", "mailSub": "Aria Premium – استفسار عن التصميم الخاص", "copied": "تم فتح تطبيق البريد ونسخ العنوان: magicvoice.team@outlook.com"}
+  };
+  /* PREMIUM_LANG22 · 22 语种文案：zh-Hans / zh-Hant / en（en-US、en-GB 共用）为原稿，其余 18 种为 2026-12-18 新增翻译（待母语审校） */
+  let cur='zh-CN';
+  const mail='magicvoice.team@outlook.com';
+  const toastEl=document.getElementById('toast');
+  let tTimer=null;
+  function showToast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(()=>toastEl.classList.remove('show'),3600);
+  }
+  /* ===== 22 语种下拉：与 site_locale_22.js 同一套语种表 / 同一偏好键，在全站各页之间互通 ===== */
+  const LOCALES=[['zh-Hans','简体中文'],['zh-Hant','繁體中文'],['en-US','English (US)'],['en-GB','English (UK)'],['ja','日本語'],['ko','한국어'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],['sv','Svenska'],['fi','Suomi'],['no','Norsk'],['da','Dansk'],['is','Íslenska'],['pl','Polski'],['cs','Čeština'],['el','Ελληνικά'],['ru','Русский'],['ar','العربية']];
+  const SHORT={'zh-Hans':'简体','zh-Hant':'繁體','en-US':'EN US','en-GB':'EN UK','ja':'日本語','ko':'한국어','de':'DE','fr':'FR','es':'ES','it':'IT','pt':'PT','nl':'NL','sv':'SV','fi':'FI','no':'NO','da':'DA','is':'IS','pl':'PL','cs':'CS','el':'EL','ru':'RU','ar':'AR'};
+  const KEY={'zh-Hans':'zh-CN','zh-Hant':'zh-TW','en-US':'en','en-GB':'en'};
+  const SHARED='aria-site-locale-preference-v1';
+  let curLocale='zh-Hans',curMode='auto';
+  function canon(v){if(typeof v!=='string'||!v.trim())return null;try{return Intl.getCanonicalLocales(v.trim())[0]||null}catch(_){return null}}
+  function supported(tag){
+    const parts=tag.toLowerCase().split('-'),lang=parts[0],script=/^[a-z]{4}$/.test(parts[1]||'')?parts[1]:null,region=parts[script?2:1];
+    if(lang==='zh'){if(script==='hant')return 'zh-Hant';if(script==='hans')return 'zh-Hans';return ['tw','hk','mo'].includes(region)?'zh-Hant':'zh-Hans'}
+    if(lang==='en')return region==='gb'?'en-GB':'en-US';
+    if(lang==='nb'||lang==='nn')return 'no';
+    return ['ja','ko','de','fr','es','it','pt','nl','sv','fi','no','da','is','pl','cs','el','ru','ar'].includes(lang)?lang:null;
+  }
+  function browserLocale(){
+    let v=(Array.isArray(navigator.languages)?navigator.languages:[]).map(canon).filter(Boolean);
+    if(!v.length){const f=canon(navigator.language);if(f)v=[f]}
+    for(const t of v){const x=supported(t);if(x)return x}
+    return 'en-US';
+  }
+  function initial(){
+    let q='';try{q=String(new URLSearchParams(location.search).get('lang')||'').toLowerCase()}catch(_){}
+    const QL={'en':'en-US','en-us':'en-US','en-gb':'en-GB','zh':'zh-Hans','zh-cn':'zh-Hans','zh-hans':'zh-Hans','zh-tw':'zh-Hant','zh-hant':'zh-Hant'};
+    LOCALES.forEach(r=>{QL[r[0].toLowerCase()]=r[0]});
+    if(q&&QL[q])return {locale:QL[q],mode:'manual',persist:false};
+    let sh=null,loc=null,lg=null,md=null;
+    try{sh=localStorage.getItem(SHARED);loc=localStorage.getItem('hasLocale');lg=localStorage.getItem('hasLang');md=localStorage.getItem('hasLocaleMode')}catch(_){}
+    try{const o=JSON.parse(sh);if(o&&o.mode==='manual'&&LOCALES.some(r=>r[0]===o.locale))return {locale:o.locale,mode:'manual'};if(o&&o.mode==='auto')return {locale:browserLocale(),mode:'auto'}}catch(_){}
+    if(md!=='auto'){if(LOCALES.some(r=>r[0]===loc))return {locale:loc,mode:'manual'};if(lg==='zh'||lg==='en')return {locale:lg==='zh'?'zh-Hans':'en-US',mode:'manual'}}
+    return {locale:browserLocale(),mode:'auto'};
+  }
+  function applyLocale(locale){
+    curLocale=locale;
+    const key=KEY[locale]||locale;
+    cur=COPY[key]?key:'zh-CN';
+    const d=COPY[cur];
+    document.documentElement.lang=locale;
+    document.documentElement.dir=(locale==='ar')?'rtl':'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k=el.getAttribute('data-i18n');
+      if(k==='lead'||k==='sublead')el.innerHTML=d[k];
+      else if(d[k])el.textContent=d[k];
+    });
+    const c=document.getElementById('ctaBtn');
+    if(c)c.href='mailto:'+mail+'?subject='+encodeURIComponent(d.mailSub);
+    document.title='Aria Premium · '+d.sub+' — Harry App Store';
+    const lb=document.getElementById('lang');
+    if(lb)lb.textContent=SHORT[locale]||'EN US';
+  }
+  function setLocale(v){
+    if(v!=='auto'&&!LOCALES.some(r=>r[0]===v))return;
+    curMode=v==='auto'?'auto':'manual';
+    const resolved=v==='auto'?browserLocale():v;
+    applyLocale(resolved);
+    try{
+      localStorage.setItem(SHARED,JSON.stringify({mode:curMode,locale:curMode==='manual'?resolved:null}));
+      localStorage.setItem('hasLocaleMode',curMode);
+      if(curMode==='manual'){localStorage.setItem('hasLocale',resolved)}
+      localStorage.setItem('hasLang',resolved.slice(0,2)==='zh'?'zh':'en');
+    }catch(_){}
+  }
+  const menu=document.getElementById('mnuLang'),lbtn=document.getElementById('lang');
+  function closeMenu(){menu.classList.remove('on');lbtn.classList.remove('on');lbtn.setAttribute('aria-expanded','false')}
+  function openMenu(){
+    const was=menu.classList.contains('on');closeMenu();if(was)return;
+    const zh=curLocale==='zh-Hans',hant=curLocale==='zh-Hant';
+    const follow=hant?'跟隨瀏覽器語言':(zh?'跟随浏览器语言':'Follow browser language');
+    const items=[['auto',follow]].concat(LOCALES);
+    const sel=curMode==='auto'?'auto':curLocale;
+    menu.innerHTML=items.map(([v,t],i)=>'<button type="button" role="menuitem" data-v="'+v+'"'+(i===0?' class="sep"':'')+'><i>'+(sel===v?'\u2713':'')+'</i>'+t+'</button>').join('');
+    menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();closeMenu();setLocale(b.dataset.v)});
+    menu.classList.add('on');lbtn.classList.add('on');lbtn.setAttribute('aria-expanded','true');
+    const r=lbtn.getBoundingClientRect();
+    menu.style.top=(r.bottom+8)+'px';
+    let L=r.right-menu.offsetWidth;
+    L=Math.max(8,Math.min(L,innerWidth-menu.offsetWidth-8));
+    menu.style.left=L+'px';
+  }
+  lbtn.addEventListener('click',e=>{e.stopPropagation();openMenu()});
+  document.addEventListener('click',closeMenu);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+  addEventListener('resize',closeMenu);addEventListener('scroll',closeMenu,true);
+  const cta=document.getElementById('ctaBtn');
+  if(cta){
+    cta.addEventListener('click',()=>{
+      try{if(navigator.clipboard)navigator.clipboard.writeText(mail);}catch(_){}
+      showToast(COPY[cur].copied);
+    });
+  }
+  const init=initial();
+  curMode=init.mode;
+  applyLocale(init.locale);
+  window.addEventListener('languagechange',()=>{if(curMode==='auto')applyLocale(browserLocale())});
+})();
+</script>
+</body>
+</html>
