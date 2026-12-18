@@ -314,6 +314,34 @@
     }
   } catch (_) {}
 
+  /* Preserve 22-language translations when #sbToggle / #theme trigger page render(), and allow scrolling inside .mnu */
+  if (typeof window.closeMenus === 'function' && !window.__ariaMnuScrollFixed) {
+    window.__ariaMnuScrollFixed = true;
+    window.removeEventListener('scroll', window.closeMenus, true);
+    window.addEventListener('scroll', function (e) {
+      if (e && e.target && e.target.closest && e.target.closest('.mnu')) return;
+      window.closeMenus();
+    }, true);
+  }
+  if (typeof window.render === 'function' && !window.__ariaRenderWrapped22 && !window.__spV7RenderWrapped) {
+    window.__ariaRenderWrapped22 = true;
+    const _origPageRender = window.render;
+    let _inLocaleRender = false;
+    window.render = function () {
+      if (_inLocaleRender) return _origPageRender.apply(this, arguments);
+      _inLocaleRender = true;
+      try {
+        const res = _origPageRender.apply(this, arguments);
+        const lb = document.getElementById('lang');
+        if (lb) lb.textContent = LOCALE_SHORT[curLocale] || 'EN US';
+        applyLocaleText();
+        return res;
+      } finally {
+        _inLocaleRender = false;
+      }
+    };
+  }
+
   const init = resolveInitialLocale();
   curLocaleMode = init.mode;
   applyResolvedLocale(init.locale);
