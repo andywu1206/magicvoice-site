@@ -2310,7 +2310,7 @@ if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-a
     setBtn('ncDlSite', NC_DMG[k]||NC_DMG.en); setBtn('ncDlGh',NC_DL.github); setBtn('ncStore',NC_DL.store);
     var fs=document.getElementById('ncFreeState'); if(fs) fs.textContent=(NC_DL.site||NC_DL.github)?t.freeStateReady:t.freeState;
     var ps=document.getElementById('ncProState'); if(ps) ps.textContent=NC_DL.store?t.proStateReady:t.proState;
-    document.documentElement.setAttribute('lang',k==='zh'?'zh-CN':'en');
+    if(typeof window.__ariaGetLocale22!=='function') document.documentElement.setAttribute('lang',k==='zh'?'zh-CN':'en');
   }
   var logo=document.querySelector('.nc-scope .p8-logo');
   if(logo) document.querySelectorAll('.nc-pn-hd img').forEach(function(i){ i.src=logo.src; });

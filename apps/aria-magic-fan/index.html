@@ -2396,7 +2396,7 @@ if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-a
       }
       sh.setAttribute('alt', which==='stepped'?t.shotAlt:t.shot2Alt);
     });
-    document.documentElement.setAttribute('lang',k==='zh'?'zh-CN':'en');
+    if(typeof window.__ariaGetLocale22!=='function') document.documentElement.setAttribute('lang',k==='zh'?'zh-CN':'en');
   }
   window.__ariaPagePaint = paint;
   paint();

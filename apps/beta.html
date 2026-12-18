@@ -2001,6 +2001,9 @@ let savedLocale=null,savedLang=null,savedLocaleMode=null,savedSharedLocale=null;
 try{ savedSharedLocale=localStorage.getItem(SHARED_LOCALE_KEY); savedLocale=localStorage.getItem('hasLocale'); savedLang=localStorage.getItem('hasLang'); savedLocaleMode=localStorage.getItem('hasLocaleMode'); }catch(_){}
 const initialLocale=resolveSharedLocalePreference(savedSharedLocale,savedLocale,savedLang,savedLocaleMode,navigator.languages,navigator.language,undefined);
 localeMode=initialLocale.mode; applyResolvedLocale(initialLocale.locale);
+{ let q=''; try{ q=String(new URLSearchParams(location.search).get('lang')||'').toLowerCase(); }catch(_){}
+  const QL={'en':'en-US','en-us':'en-US','en-gb':'en-GB','zh':'zh-Hans','zh-cn':'zh-Hans','zh-hans':'zh-Hans','zh-tw':'zh-Hant','zh-hant':'zh-Hant','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','it':'it','pt':'pt','nl':'nl','sv':'sv','fi':'fi','no':'no','nb':'no','nn':'no','da':'da','is':'is','pl':'pl','cs':'cs','el':'el','ru':'ru','ar':'ar'};
+  if(QL[q]){ localeMode='manual'; applyResolvedLocale(QL[q]); } }
 try{ if(localStorage.getItem('hasTheme')==='dark') document.body.classList.add('dark'); }catch(_){}
 window.addEventListener('languagechange',()=>{if(localeMode==='auto'){applyResolvedLocale(browserLocale());render();}});
 function localeMenuItems(){
