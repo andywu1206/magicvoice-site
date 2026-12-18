@@ -10,15 +10,28 @@
   :root{--bg:#F4F3EF;--card:#FFFFFF;--ink:#1A1D24;--sub:#6E7585;--acc:#1A6DFF;--line:rgba(0,0,0,.08);}
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
-  .card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.08);text-align:center}
+  .card{width:min(456px,100%);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 24px 24px;box-shadow:0 20px 60px rgba(0,0,0,.08);text-align:center}
   .badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#EEF4FF;color:var(--acc);font-size:12px;font-weight:600}
+  .warn-banner{display:none;margin:12px 0 6px;padding:9px 12px;border-radius:12px;background:#FFF7ED;border:1px solid #FED7AA;color:#9A3412;font-size:12.5px;text-align:left;line-height:1.5}
+  .picker{display:none;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 12px;text-align:left}
+  .picker.show{display:grid}
+  .pick-btn{position:relative;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);background:#F8F9FB;color:var(--ink);cursor:pointer;text-align:left;font-family:inherit}
+  .pick-btn:hover{border-color:rgba(26,109,255,.45)}
+  .pick-btn.active{border-color:var(--acc);background:#EEF4FF;box-shadow:0 0 0 2px rgba(26,109,255,.12)}
+  .pick-tag{display:inline-block;font-size:11px;font-weight:600;color:var(--sub);margin-bottom:3px}
+  .pick-btn.active .pick-tag{color:var(--acc)}
+  .pick-name{display:block;font-size:14px;font-weight:700;color:var(--ink);line-height:1.3}
+  .pick-price{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--ink)}
+  .pick-price small{font-weight:500;color:var(--sub)}
+  .switch-link{display:none;margin:6px auto 0;padding:4px 8px;border:0;background:transparent;color:var(--sub);font-size:12.5px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .switch-link:hover{color:var(--acc)}
   h1{margin:10px 0 4px;font-size:22px;font-weight:700;letter-spacing:-.01em}
-  .sub{margin:0 0 18px;color:var(--sub);font-size:13.5px}
+  .sub{margin:0 0 16px;color:var(--sub);font-size:13.5px}
   .price{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin:4px 0 6px}
   .price small{font-size:14px;font-weight:500;color:var(--sub);margin-left:6px}
   .meta{background:#F7F8FA;border-radius:14px;padding:12px 14px;margin:14px 0 18px;text-align:left;font-size:13px;color:var(--sub)}
   .meta b{color:var(--ink)}
-  .btn{width:100%;height:46px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+  .btn{width:100%;min-height:46px;padding:10px 14px;border:0;border-radius:14px;background:var(--acc);color:#fff;font-size:15px;font-weight:700;cursor:pointer;line-height:1.35}
   .btn:hover{filter:brightness(.94)}
   .btn-sub{margin-top:10px;background:#F1F3F8;color:var(--ink)}
   .qr-box{margin:16px auto 8px;width:210px;padding:10px;border-radius:16px;border:1px solid var(--line);background:#fff}
@@ -29,99 +42,241 @@
 </head>
 <body>
 <div class="card">
-  <span class="badge" id="badge">Aria 单套付费皮肤 · 永久拥有</span>
-  <h1 id="skinTitle">瓷白 · #00001007</h1>
+  <span class="badge" id="badge">Aria 拟物旗舰皮肤 · 永久拥有</span>
+  <div class="warn-banner" id="unknownWarn"></div>
+  <div class="picker" id="skinPicker" role="group" aria-label="选择付费皮肤档位">
+    <button type="button" class="pick-btn active" id="pick00001008" data-skin="00001008" aria-pressed="true">
+      <span class="pick-tag">拟物旗舰档 · 主推</span>
+      <span class="pick-name">90年代SONY · #00001008</span>
+      <span class="pick-price">¥30 <small>/ US$6.99</small></span>
+    </button>
+    <button type="button" class="pick-btn" id="pick00001007" data-skin="00001007" aria-pressed="false">
+      <span class="pick-tag">扁平标准档</span>
+      <span class="pick-name">瓷白 · #00001007</span>
+      <span class="pick-price">¥20 <small>/ US$4.99</small></span>
+    </button>
+  </div>
+  <h1 id="skinTitle">90年代SONY · #00001008</h1>
+  <button type="button" class="switch-link" id="togglePickerBtn">切换其他付费皮肤 ▾</button>
   <p class="sub" id="skinSub">含浅色/深色双色盘与皮肤调色台全部微调权限，无订阅</p>
-  <div class="price" id="priceDisplay">¥20 <small>/ US$4.99</small></div>
+  <div class="price" id="priceDisplay">¥30 <small>/ US$6.99</small></div>
   <div class="meta">
-    <div>皮肤编号：<b id="skinId">#00001007</b></div>
+    <div>皮肤编号：<b id="skinId">#00001008</b></div>
     <div>适用平台：<b id="platLabel">Android（官网 / 国内商店版）</b></div>
     <div>交付方式：付款后凭皮肤激活码在 App「皮肤调色台」内一键永久解锁</div>
   </div>
-  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 在线付款（¥20 / US$4.99）</button>
+  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 付款购买「90年代SONY」（¥30 / US$6.99）</button>
   <div id="wechatBox">
     <div class="qr-box"><img src="/apps/img/qr/wechat_personal_ariamagicvoice.png" alt="微信二维码 AriaMagicVoice"></div>
     <button type="button" class="btn btn-sub" id="copyNoteBtn">复制购买备注并添加微信 AriaMagicVoice</button>
-    <p class="note" id="wechatNote">备注皮肤编号后转账 ¥20，确认后发送该皮肤专属永久激活码。</p>
+    <p class="note" id="wechatNote">备注皮肤编号后转账 ¥30，确认后发送该皮肤专属永久激活码。</p>
   </div>
 </div>
 <script>
 (function(){
   var qs = new URLSearchParams(location.search);
-  var skinId = (qs.get("skin") || "00001007").replace(/[^0-9A-Za-z_-]/g, "");
-  var NAMES = { "00001007":"瓷白", "00001008":"90年代SONY" };
-  var FREE_SKINS = { "00001001":"系统经典", "00001002":"Aria秋日暖", "00001003":"Aria玻璃皮肤", "00001004":"曜石", "00001005":"霁蓝", "00001006":"绯石" };
-  // 2026-12-17 Harry 拍板双档付费体系：扁平标准档 ¥20 / US$4.99；拟物旗舰档（#00001008 起）¥30 / US$6.99
-  // 2026-12-18 16:18 CST 已在 Paddle 新建并激活 #00001008 独立 $6.99 / CN ¥30 Price ID: pri_01ma43mp67f0zjbqc69en3s6yf
-  var TIER_PRICES = {
-    "00001008": { cny: 30, usd: "6.99", badge: "Aria 拟物旗舰皮肤 · 永久拥有", paddlePriceId: "pri_01ma43mp67f0zjbqc69en3s6yf" }
-  };
-  var tier = TIER_PRICES[skinId] || { cny: 20, usd: "4.99", badge: "Aria 单套付费皮肤 · 永久拥有", paddlePriceId: "pri_01m95vyr7353e59r942g2yy5yv" };
-  var skinName = qs.get("name") || NAMES[skinId] || FREE_SKINS[skinId] || ("皮肤 #" + skinId);
+  var rawSkinParam = (qs.get("skin") || "").replace(/[^0-9A-Za-z_-]/g, "");
+  var rawNameParam = (qs.get("name") || "").trim();
   var platform = (qs.get("platform") || "android").toLowerCase();
-  document.getElementById("skinTitle").textContent = skinName + " · #" + skinId;
-  document.getElementById("skinId").textContent = "#" + skinId;
-  if (FREE_SKINS[skinId]) {
-    document.title = "Aria 官方免费皮肤 · " + skinName;
-    document.getElementById("badge").textContent = "Aria 官方皮肤 · 现已免费开放";
-    document.getElementById("skinId").textContent = "#" + skinId + "（免费皮肤，无需付费）";
-    var subEl = document.getElementById("skinSub");
-    if (subEl) subEl.textContent = "该皮肤已设为永久免费，直接在 App「皮肤商城」或「皮肤调色台」内免费使用";
-    var priceEl = document.getElementById("priceDisplay");
-    if (priceEl) priceEl.innerHTML = "¥0 <small>/ Free 免费</small>";
-    var wxBox = document.getElementById("wechatBox");
-    if (wxBox) wxBox.style.display = "none";
-  } else {
-    document.title = "Aria 皮肤购买 · " + skinName + " · ¥" + tier.cny + " / US$" + tier.usd;
-    document.getElementById("badge").textContent = tier.badge;
-    var priceElPaid = document.getElementById("priceDisplay");
-    if (priceElPaid) priceElPaid.innerHTML = "¥" + tier.cny + " <small>/ US$" + tier.usd + "</small>";
-    var wxNote = document.getElementById("wechatNote");
-    if (wxNote) wxNote.textContent = "备注皮肤编号后转账 ¥" + tier.cny + "，确认后发送该皮肤专属永久激活码。";
-  }
-  var platMap = { android: "Android（官网 / 国内商店版）", mac: "macOS（官网版）", win: "Windows（官网版）", windows: "Windows（官网版）" };
+
+  var FREE_SKINS = {
+    "00001001": "系统经典",
+    "00001002": "Aria秋日暖",
+    "00001003": "Aria玻璃皮肤",
+    "00001004": "曜石",
+    "00001005": "霁蓝",
+    "00001006": "绯石"
+  };
+
+  // 2026-12-17 Harry 拍板双档付费体系：扁平标准档 ¥20 / US$4.99；拟物旗舰档（#00001008 起）¥30 / US$6.99
+  // 2026-12-18 方案 4A：单表白名单取代隐式 fallback，严禁未知编号静默降级 ¥20
+  var TIER_PRICES = {
+    "00001007": { cny: 20, usd: "4.99", name: "瓷白", badge: "Aria 扁平标准皮肤 · 永久拥有", paddlePriceId: "pri_01m95vyr7353e59r942g2yy5yv" },
+    "00001008": { cny: 30, usd: "6.99", name: "90年代SONY", badge: "Aria 拟物旗舰皮肤 · 永久拥有", paddlePriceId: "pri_01ma43mp67f0zjbqc69en3s6yf" }
+  };
+
+  var platMap = {
+    android: "Android（官网 / 国内商店版）",
+    mac: "macOS（官网版）",
+    win: "Windows（官网版）",
+    windows: "Windows（官网版）"
+  };
   document.getElementById("platLabel").textContent = platMap[platform] || "Android（官网 / 国内商店版）";
 
-  var ARIA_SKIN_SINGLE_PADDLE_PRICE_ID = tier.paddlePriceId;
-  var CHECKOUT_SUCCESS_URL = "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(skinId);
-  var btn = document.getElementById("payPaddleBtn");
-  btn.textContent = "用 Paddle 在线付款（¥" + tier.cny + " / US$" + tier.usd + "）";
+  var elBadge = document.getElementById("badge");
+  var elWarn = document.getElementById("unknownWarn");
+  var elPicker = document.getElementById("skinPicker");
+  var elToggleBtn = document.getElementById("togglePickerBtn");
+  var elTitle = document.getElementById("skinTitle");
+  var elSub = document.getElementById("skinSub");
+  var elPrice = document.getElementById("priceDisplay");
+  var elSkinId = document.getElementById("skinId");
+  var elPayBtn = document.getElementById("payPaddleBtn");
+  var elWechatBox = document.getElementById("wechatBox");
+  var elCopyBtn = document.getElementById("copyNoteBtn");
+  var elWechatNote = document.getElementById("wechatNote");
+  var pickButtons = [
+    document.getElementById("pick00001008"),
+    document.getElementById("pick00001007")
+  ];
+
+  // 动态状态（零闭包残影）
+  var currentSkinId = "00001008";
+  var currentSkinName = TIER_PRICES["00001008"].name;
+  var currentTier = TIER_PRICES["00001008"];
+  var isFreeMode = false;
+
+  function getSuccessUrl() {
+    return "https://ariamagicvoice.com/apps/thank-you.html?skin=" + encodeURIComponent(currentSkinId);
+  }
+
+  function syncUrlParam(id) {
+    if (!window.history || typeof window.history.replaceState !== "function") return;
+    try {
+      var nextQs = new URLSearchParams();
+      nextQs.set("skin", id);
+      if (qs.get("platform")) nextQs.set("platform", platform);
+      window.history.replaceState(null, "", "?" + nextQs.toString());
+    } catch (e) {}
+  }
+
+  function updatePickerActive(id) {
+    for (var i = 0; i < pickButtons.length; i++) {
+      var b = pickButtons[i];
+      if (!b) continue;
+      var active = b.getAttribute("data-skin") === id;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    }
+  }
+
+  function renderPaidSkin(id, overrideName, shouldUpdateUrl) {
+    var spec = TIER_PRICES[id];
+    if (!spec) return;
+    isFreeMode = false;
+    currentSkinId = id;
+    currentTier = spec;
+    currentSkinName = overrideName || spec.name;
+
+    document.title = "Aria 皮肤购买 · " + currentSkinName + " · ¥" + spec.cny + " / US$" + spec.usd;
+    elBadge.textContent = spec.badge;
+    elTitle.textContent = currentSkinName + " · #" + id;
+    elSub.textContent = "含浅色/深色双色盘与皮肤调色台全部微调权限，无订阅";
+    elPrice.innerHTML = "¥" + spec.cny + " <small>/ US$" + spec.usd + "</small>";
+    elSkinId.textContent = "#" + id;
+    elWechatBox.style.display = "block";
+    elWechatNote.textContent = "备注皮肤编号后转账 ¥" + spec.cny + "，确认后发送该皮肤专属永久激活码。";
+    elCopyBtn.textContent = "复制购买备注并添加微信 AriaMagicVoice";
+    elPayBtn.textContent = "用 Paddle 付款购买「" + currentSkinName + "」（¥" + spec.cny + " / US$" + spec.usd + "）";
+    elPayBtn.style.display = spec.paddlePriceId ? "block" : "none";
+
+    updatePickerActive(id);
+    if (shouldUpdateUrl) syncUrlParam(id);
+  }
+
+  function renderFreeSkin(id) {
+    var name = rawNameParam || FREE_SKINS[id];
+    isFreeMode = true;
+    currentSkinId = id;
+    currentSkinName = name;
+    currentTier = null;
+
+    document.title = "Aria 官方免费皮肤 · " + name;
+    elBadge.textContent = "Aria 官方皮肤 · 现已免费开放";
+    elTitle.textContent = name + " · #" + id;
+    elSkinId.textContent = "#" + id + "（免费皮肤，无需付费）";
+    elSub.textContent = "该皮肤已设为永久免费，直接在 App「皮肤商城」或「皮肤调色台」内免费使用";
+    elPrice.innerHTML = "¥0 <small>/ Free 免费</small>";
+    elPicker.classList.remove("show");
+    elToggleBtn.style.display = "none";
+    elWarn.style.display = "none";
+    elPayBtn.style.display = "none";
+    elWechatBox.style.display = "none";
+  }
+
+  // 初始化 Paddle（单次初始化，回调动态读取 getSuccessUrl()，零闭包残影）
   var paddleReady = false;
-  if (!FREE_SKINS[skinId] && ARIA_SKIN_SINGLE_PADDLE_PRICE_ID && window.Paddle && typeof window.Paddle.Initialize === "function") {
+  if (window.Paddle && typeof window.Paddle.Initialize === "function") {
     try {
       window.Paddle.Initialize({
         token: "live_d7beb0bd4a366dacc86dcdc998f",
         eventCallback: function(ev){
-          if (ev && ev.name === "checkout.completed") window.location.assign(CHECKOUT_SUCCESS_URL);
+          if (ev && ev.name === "checkout.completed") {
+            window.location.assign(getSuccessUrl());
+          }
         }
       });
       paddleReady = true;
     } catch (e) { paddleReady = false; }
   }
-  if (!FREE_SKINS[skinId] && ARIA_SKIN_SINGLE_PADDLE_PRICE_ID) {
-    btn.style.display = "block";
-    btn.addEventListener("click", function(){
-      if (!paddleReady || !window.Paddle || !window.Paddle.Checkout) {
-        btn.textContent = "Paddle 结账组件暂不可用，请使用下方微信付款或刷新重试";
-        return;
-      }
-      try {
-        window.Paddle.Checkout.open({
-          items: [{ priceId: ARIA_SKIN_SINGLE_PADDLE_PRICE_ID, quantity: 1 }],
-          customData: { skin_id: skinId, skin_name: skinName, platform: platform, tier_cny: tier.cny, tier_usd: tier.usd },
-          settings: { successUrl: CHECKOUT_SUCCESS_URL, theme: "light" }
-        });
-      } catch (e) {
-        btn.textContent = "Paddle 弹窗打开失败，请刷新或使用下方微信付款";
-      }
-    });
+
+  // 路由初始化：Mode A (有效付费) / Mode B (无参裸开) / Mode C (免费或未知编号)
+  if (rawSkinParam && FREE_SKINS[rawSkinParam]) {
+    renderFreeSkin(rawSkinParam);
+  } else if (rawSkinParam && TIER_PRICES[rawSkinParam]) {
+    // Mode A：带有效 ?skin= 直跳保持单卡直付，零多余步骤
+    elPicker.classList.remove("show");
+    elWarn.style.display = "none";
+    elToggleBtn.style.display = "inline-block";
+    renderPaidSkin(rawSkinParam, rawNameParam, false);
+  } else {
+    // Mode B（无参裸开）或 Mode C（未知编号）：弹出双档选择卡，默认高亮 #00001008，严禁静默降级 ¥20
+    elPicker.classList.add("show");
+    elToggleBtn.style.display = "none";
+    if (rawSkinParam) {
+      elWarn.textContent = "未识别到皮肤编号 #" + rawSkinParam + "，请在下方选择要购买的官方付费皮肤（已默认高亮拟物旗舰档）。";
+      elWarn.style.display = "block";
+    } else {
+      elWarn.style.display = "none";
+    }
+    renderPaidSkin("00001008", "", false);
   }
-  var copyBtn = document.getElementById("copyNoteBtn");
-  copyBtn.addEventListener("click", function(){
-    var txt = "购买 Aria 单套皮肤：" + skinName + " (#" + skinId + ") ¥" + tier.cny + " [微信号: AriaMagicVoice]";
+
+  for (var i = 0; i < pickButtons.length; i++) {
+    (function(btn){
+      if (!btn) return;
+      btn.addEventListener("click", function(){
+        var nextId = btn.getAttribute("data-skin");
+        elWarn.style.display = "none";
+        renderPaidSkin(nextId, "", true);
+      });
+    })(pickButtons[i]);
+  }
+
+  elToggleBtn.addEventListener("click", function(){
+    var open = elPicker.classList.toggle("show");
+    elToggleBtn.textContent = open ? "收起皮肤切换 ▴" : "切换其他付费皮肤 ▾";
+  });
+
+  elPayBtn.addEventListener("click", function(){
+    if (isFreeMode || !currentTier || !currentTier.paddlePriceId) return;
+    if (!paddleReady || !window.Paddle || !window.Paddle.Checkout) {
+      elPayBtn.textContent = "Paddle 结账组件暂不可用，请使用下方微信付款或刷新重试";
+      return;
+    }
+    try {
+      window.Paddle.Checkout.open({
+        items: [{ priceId: currentTier.paddlePriceId, quantity: 1 }],
+        customData: {
+          skin_id: currentSkinId,
+          skin_name: currentSkinName,
+          platform: platform,
+          tier_cny: currentTier.cny,
+          tier_usd: currentTier.usd
+        },
+        settings: { successUrl: getSuccessUrl(), theme: "light" }
+      });
+    } catch (e) {
+      elPayBtn.textContent = "Paddle 弹窗打开失败，请刷新或使用下方微信付款";
+    }
+  });
+
+  elCopyBtn.addEventListener("click", function(){
+    if (isFreeMode || !currentTier) return;
+    var txt = "购买 Aria 单套皮肤：" + currentSkinName + " (#" + currentSkinId + ") ¥" + currentTier.cny + " [微信号: AriaMagicVoice]";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(function(){
-        copyBtn.textContent = "已复制购买备注（¥" + tier.cny + " · 微信号 AriaMagicVoice）";
+        elCopyBtn.textContent = "已复制购买备注（" + currentSkinName + " · ¥" + currentTier.cny + " · 微信号 AriaMagicVoice）";
       });
     }
   });
