@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aria Premium · Aria输入法高端私人定制 — Harry App Store</title>
+<meta name="description" content="Aria输入法高端私人定制（Aria Magic Voice · Private Bespoke）— 专属美学定制、极致日常手感、绝对隐私守护、专属秘钥启封。支持 iOS、Android、鸿蒙、Windows、Mac。">
+<link rel="canonical" href="https://ariamagicvoice.com/apps/premium.html">
+<link rel="icon" href="/apps/assets/premium/aria_premium_icon_p_128.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g1:#f3deaa;
+  --g2:#d4a954;
+  --g3:#9a7230;
+  --ink:#0a0a0b;
+  --dim:#b9a47a;
+  --line1:#3b2f17;
+  --line2:#2a2212;
+  --dot:#4a3b1c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--g1);min-height:100%;overflow-x:hidden}
+body{
+  font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  -webkit-font-smoothing:antialiased;
+  background:radial-gradient(1200px 600px at 50% -10%,#1b160c 0%,#0a0a0b 60%) no-repeat,#0a0a0b;
+}
+.topbar{
+  max-width:1440px;
+  margin:0 auto;
+  padding:28px 96px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.backlink{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  color:var(--dim);
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:.12em;
+  opacity:.78;
+  transition:opacity .18s ease,color .18s ease;
+}
+.backlink:hover{opacity:1;color:var(--g1)}
+.lang-sw{
+  display:inline-flex;
+  gap:6px;
+  align-items:center;
+}
+.lang-sw button{
+  appearance:none;
+  background:transparent;
+  border:1px solid var(--line2);
+  color:var(--dim);
+  font-family:inherit;
+  font-size:12.5px;
+  letter-spacing:.08em;
+  padding:5px 11px;
+  border-radius:3px;
+  cursor:pointer;
+  transition:border-color .16s ease,color .16s ease,background .16s ease;
+}
+.lang-sw button.on{
+  border-color:var(--g2);
+  color:var(--g1);
+  background:rgba(212,169,84,.10);
+}
+.page{
+  max-width:1440px;
+  width:100%;
+  margin:0 auto;
+  padding:64px 96px 120px;
+  display:grid;
+  grid-template-columns:520px 1fr;
+  column-gap:96px;
+}
+.left{
+  position:relative;
+  padding-right:64px;
+  border-right:1px solid var(--line1);
+}
+.wm{
+  display:block;
+  width:440px;
+  max-width:100%;
+  height:auto;
+  margin-left:-6px;
+}
+.left .sub{
+  font-size:21px;
+  letter-spacing:.26em;
+  color:var(--dim);
+  margin-top:30px;
+}
+html[lang="en"] .left .sub{letter-spacing:.08em}
+.left .lead{
+  font-size:34px;
+  line-height:1.75;
+  font-weight:600;
+  letter-spacing:.06em;
+  margin-top:84px;
+}
+.left .sublead{
+  font-size:22px;
+  color:var(--dim);
+  margin-top:22px;
+  letter-spacing:.08em;
+  line-height:1.8;
+}
+.left ul{
+  list-style:none;
+  margin-top:56px;
+}
+.left li{
+  font-size:20px;
+  letter-spacing:.14em;
+  color:var(--dim);
+  padding:18px 0;
+  border-top:1px solid var(--line2);
+  display:flex;
+  gap:18px;
+  align-items:baseline;
+}
+.left li:last-child{border-bottom:1px solid var(--line2)}
+.left li b{
+  color:var(--g2);
+  font-weight:400;
+  font-size:14px;
+  letter-spacing:.1em;
+  min-width:22px;
+}
+.right{padding-top:14px}
+.blk{
+  padding:0 0 44px;
+  margin-bottom:44px;
+  border-bottom:1px solid var(--line2);
+}
+.blk:last-child{
+  margin-bottom:0;
+  padding-bottom:0;
+  border-bottom:0;
+}
+.blk h2{
+  font-size:26px;
+  font-weight:600;
+  letter-spacing:.1em;
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px 16px;
+}
+.blk h2 small{
+  font-size:17px;
+  font-weight:400;
+  color:var(--dim);
+  letter-spacing:.1em;
+}
+.tiers{margin-top:18px}
+.tier{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:baseline;
+  gap:16px;
+  padding:20px 0;
+  border-bottom:1px dotted var(--dot);
+  font-size:22px;
+  letter-spacing:.06em;
+}
+.tier:last-child{border-bottom:0;padding-bottom:0}
+.tier em{
+  font-style:normal;
+  display:block;
+  font-size:17px;
+  color:var(--dim);
+  margin-top:6px;
+  letter-spacing:.1em;
+}
+.tier .p{
+  font-size:34px;
+  font-weight:600;
+  font-feature-settings:"lnum","tnum";
+  white-space:nowrap;
+}
+.tier .p span{
+  font-size:15px;
+  color:var(--dim);
+  margin-left:8px;
+  letter-spacing:.14em;
+}
+.foot{
+  grid-column:1 / -1;
+  margin-top:56px;
+  border-top:1px solid var(--line1);
+  padding-top:56px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:40px;
+}
+.foot .t{
+  font-size:22px;
+  font-weight:600;
+  letter-spacing:.08em;
+}
+.foot .n{
+  max-width:760px;
+  font-size:17px;
+  color:var(--dim);
+  letter-spacing:.06em;
+  margin-top:14px;
+  line-height:1.8;
+}
+.foot .cta{
+  display:inline-block;
+  text-decoration:none;
+  white-space:nowrap;
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:.3em;
+  text-indent:.3em;
+  color:#1b1406;
+  padding:24px 64px;
+  border-radius:4px;
+  background:#d4a954;
+  border:0;
+  box-shadow:none;
+  cursor:pointer;
+  transition:filter .18s ease,scale .08s ease;
+}
+.foot .cta:hover{filter:brightness(1.06)}
+.foot .cta:focus-visible{outline:2px solid #f3deaa;outline-offset:4px}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:32px;
+  transform:translateX(-50%) translateY(16px);
+  background:#1c170d;
+  border:1px solid #c9a45a;
+  color:#f3deaa;
+  padding:12px 22px;
+  border-radius:6px;
+  font-size:14px;
+  letter-spacing:.06em;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+  z-index:99;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:1279px){
+  .topbar{padding:24px 48px 0}
+  .page{padding:48px 48px 96px;grid-template-columns:420px 1fr;column-gap:64px}
+  .left{padding-right:44px}
+  .wm{width:360px}
+  .left .lead{font-size:29px;margin-top:64px}
+  .tier .p{font-size:30px}
+  .foot .cta{padding:20px 48px;font-size:23px}
+}
+@media (max-width:1023px){
+  .topbar{padding:20px 24px 0}
+  .page{padding:40px 24px 80px;grid-template-columns:minmax(0,1fr);row-gap:48px}
+  .left,.right,.foot{min-width:0;max-width:100%}
+  .left{padding-right:0;border-right:0;padding-bottom:36px;border-bottom:1px solid var(--line1)}
+  .wm{width:320px;max-width:100%}
+  .left .lead{margin-top:44px;font-size:28px}
+  .left ul{margin-top:36px}
+  .foot{flex-direction:column;align-items:flex-start;margin-top:12px;padding-top:40px;gap:28px}
+  .foot .cta{width:100%;max-width:420px;text-align:center}
+}
+@media (max-width:640px){
+  .topbar{padding:16px 18px 0;gap:10px}
+  .backlink{font-size:12.5px;letter-spacing:.06em;white-space:nowrap}
+  .lang-sw button{padding:4px 8px;font-size:11.5px}
+  .page{padding:28px 18px 64px;row-gap:32px}
+  .wm{width:220px}
+  .left .sub{font-size:13.5px;letter-spacing:.18em;margin-top:16px}
+  .left .lead{font-size:22px;margin-top:28px}
+  .left .sublead{font-size:16px}
+  .left li{font-size:15.5px;padding:13px 0}
+  .blk{padding-bottom:28px;margin-bottom:28px}
+  .blk h2{font-size:19px;letter-spacing:.06em}
+  .blk h2 small{font-size:13px;letter-spacing:.04em}
+  .tier{font-size:16.5px;padding:15px 0;gap:10px;grid-template-columns:minmax(0,1fr) auto}
+  .tier em{font-size:13px;letter-spacing:.04em}
+  .tier .p{font-size:22px}
+  .tier .p span{font-size:12px;margin-left:4px;letter-spacing:.08em}
+  .foot .t{font-size:17px;letter-spacing:.04em}
+  .foot .n{font-size:14px;letter-spacing:.03em}
+  .foot .cta{padding:16px 20px;font-size:18px;letter-spacing:.22em;text-indent:.22em}
+}
+</style>
+<style id="aria-global-press-state">button:not(:disabled):not([aria-disabled="true"]):active,a:active,[role="button"]:not([aria-disabled="true"]):active,.btn:not(:disabled):not([aria-disabled="true"]):active{scale:0.97;filter:brightness(.86)}button,a,[role="button"],.btn{transition:scale .06s ease,filter .06s ease}</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Aria Premium 导航">
+  <a class="backlink" href="/apps/" id="backLink">← Harry App Store</a>
+  <div class="lang-sw" role="group" aria-label="Language">
+    <button type="button" data-lang="zh-CN" class="on">简中</button>
+    <button type="button" data-lang="zh-TW">繁中</button>
+    <button type="button" data-lang="en">EN</button>
+  </div>
+</nav>
+
+<main class="page">
+  <section class="left">
+    <img class="wm" src="/apps/assets/premium/aria_premium_wordmark.png" alt="Premium">
+    <div class="sub" data-i18n="sub">Aria输入法高端私人定制</div>
+    <div class="lead" data-i18n="lead">比腕表更贴身，<br>比常规礼赠更难被复制</div>
+    <div class="sublead" data-i18n="sublead">一份每天都会被亲手开启的<br>全球唯一艺术藏品</div>
+    <ul>
+      <li><span data-i18n="p1">专属美学定制</span></li>
+      <li><span data-i18n="p2">极致日常手感</span></li>
+      <li><span data-i18n="p3">绝对隐私守护</span></li>
+      <li><span data-i18n="p4">专属秘钥启封</span></li>
+    </ul>
+  </section>
+
+  <section class="right" aria-label="定制价目">
+    <div class="blk">
+      <h2><span data-i18n="mTitle">移动端输入法高端定制</span><small data-i18n="mSub">iOS · Android · 鸿蒙</small></h2>
+      <div class="tiers">
+        <div class="tier">
+          <div><span data-i18n="single">单人定制</span><em data-i18n="singleSub">尊荣单礼 · 1 席</em></div>
+          <div class="p price">$5,000<span>USD</span></div>
+        </div>
+        <div class="tier">
+          <div><span data-i18n="dual">双人定制</span><em data-i18n="dualSub">挚爱对礼 · 2 席</em></div>
+          <div class="p price">$10,000<span>USD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2><span data-i18n="wTitle">Windows 输入法高端定制</span></h2>
+      <div class="tiers">
+        <div class="tier">
+          <div><span data-i18n="single">单人定制</span><em data-i18n="singleSub">尊荣单礼 · 1 席</em></div>
+          <div class="p price">$5,000<span>USD</span></div>
+        </div>
+        <div class="tier">
+          <div><span data-i18n="dual">双人定制</span><em data-i18n="dualSub">挚爱对礼 · 2 席</em></div>
+          <div class="p price">$10,000<span>USD</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <h2><span data-i18n="macTitle">Mac 输入法高端定制</span></h2>
+      <div class="tiers">
+        <div class="tier">
+          <div><span data-i18n="single">单人定制</span><em data-i18n="singleSub">尊荣单礼 · 1 席</em></div>
+          <div class="p price">$5,000<span>USD</span></div>
+        </div>
+        <div class="tier">
+          <div><span data-i18n="dual">双人定制</span><em data-i18n="dualSub">挚爱对礼 · 2 席</em></div>
+          <div class="p price">$10,000<span>USD</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div>
+      <div class="t" data-i18n="footT">家族礼赠 · 名人致敬 · 企业高定 · 多端组合</div>
+      <div class="n" data-i18n="footN">邮件垂询 · 为保障每一件作品的专注打磨，仅向认可上述标准的贵宾开放预约，信息绝不外传</div>
+    </div>
+    <a class="cta" id="ctaBtn" href="mailto:magicvoice.team@outlook.com?subject=Aria%20Premium%20%E9%AB%98%E7%AB%AF%E7%A7%81%E4%BA%BA%E5%AE%9A%E5%88%B6%E5%92%A8%E8%AF%A2" data-i18n="cta">咨询定制</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  const COPY={
+    'zh-CN':{
+      sub:'Aria输入法高端私人定制',
+      lead:'比腕表更贴身，<br>比常规礼赠更难被复制',
+      sublead:'一份每天都会被亲手开启的<br>全球唯一艺术藏品',
+      p1:'专属美学定制',p2:'极致日常手感',p3:'绝对隐私守护',p4:'专属秘钥启封',
+      mTitle:'移动端输入法高端定制',mSub:'iOS · Android · 鸿蒙',
+      wTitle:'Windows 输入法高端定制',macTitle:'Mac 输入法高端定制',
+      single:'单人定制',singleSub:'尊荣单礼 · 1 席',
+      dual:'双人定制',dualSub:'挚爱对礼 · 2 席',
+      footT:'家族礼赠 · 名人致敬 · 企业高定 · 多端组合',
+      footN:'邮件垂询 · 为保障每一件作品的专注打磨，仅向认可上述标准的贵宾开放预约，信息绝不外传',
+      cta:'咨询定制',
+      mailSub:'Aria Premium 高端私人定制咨询',
+      copied:'已唤起邮件客户端，并复制贵宾垂询邮箱：magicvoice.team@outlook.com'
+    },
+    'zh-TW':{
+      sub:'Aria輸入法高端私人訂製',
+      lead:'比腕錶更貼身，<br>比常規禮贈更難被複製',
+      sublead:'一份每天都會被親手開啟的<br>全球唯一藝術藏品',
+      p1:'專屬美學訂製',p2:'極致日常手感',p3:'絕對隱私守護',p4:'專屬秘鑰啟封',
+      mTitle:'行動端輸入法高端訂製',mSub:'iOS · Android · 鴻蒙',
+      wTitle:'Windows 輸入法高端訂製',macTitle:'Mac 輸入法高端訂製',
+      single:'單人訂製',singleSub:'尊榮單禮 · 1 席',
+      dual:'雙人訂製',dualSub:'摯愛對禮 · 2 席',
+      footT:'家族禮贈 · 名人致敬 · 企業高定 · 多端組合',
+      footN:'郵件垂詢 · 為保障每一件作品的專注打磨，僅向認可上述標準的貴賓開放預約，資訊絕不外傳',
+      cta:'諮詢訂製',
+      mailSub:'Aria Premium 高端私人訂製諮詢',
+      copied:'已喚起郵件用戶端，並複製貴賓垂詢信箱：magicvoice.team@outlook.com'
+    },
+    'en':{
+      sub:'Aria Magic Voice · Private Bespoke',
+      lead:'More intimate than a timepiece,<br>far harder to replicate than any gift',
+      sublead:'A one-of-one daily art piece,<br>opened by hand every single day',
+      p1:'Bespoke Visual Craft',p2:'Refined Daily Tactility',p3:'Absolute Offline Privacy',p4:'Private Key Unveiling',
+      mTitle:'Mobile Bespoke Edition',mSub:'iOS · Android · HarmonyOS',
+      wTitle:'Windows Bespoke Edition',macTitle:'Mac Bespoke Edition',
+      single:'Single Commission',singleSub:'Private Edition · 1 Seat',
+      dual:'Duo Commission',dualSub:'Paired Edition · 2 Seats',
+      footT:'Family Gifting · Tribute Editions · Corporate Bespoke · Multi-Platform',
+      footN:'By email enquiry only — to protect dedicated craftsmanship on every piece, reservations are open exclusively to patrons who share these standards. Strictly confidential.',
+      cta:'ENQUIRE',
+      mailSub:'Aria Premium Bespoke Commission Enquiry',
+      copied:'Mail client opened & concierge address copied: magicvoice.team@outlook.com'
+    }
+  };
+  let cur='zh-CN';
+  const mail='magicvoice.team@outlook.com';
+  const toastEl=document.getElementById('toast');
+  let tTimer=null;
+  function showToast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(()=>toastEl.classList.remove('show'),3600);
+  }
+  function applyLang(l){
+    if(!COPY[l])l='zh-CN';
+    cur=l;
+    document.documentElement.lang=l;
+    const d=COPY[l];
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const k=el.getAttribute('data-i18n');
+      if(k==='lead'||k==='sublead')el.innerHTML=d[k];
+      else if(d[k])el.textContent=d[k];
+    });
+    const cta=document.getElementById('ctaBtn');
+    if(cta)cta.href='mailto:'+mail+'?subject='+encodeURIComponent(d.mailSub);
+    document.querySelectorAll('.lang-sw button').forEach(b=>b.classList.toggle('on',b.getAttribute('data-lang')===l));
+  }
+  document.querySelectorAll('.lang-sw button').forEach(b=>{
+    b.addEventListener('click',()=>applyLang(b.getAttribute('data-lang')));
+  });
+  const cta=document.getElementById('ctaBtn');
+  if(cta){
+    cta.addEventListener('click',()=>{
+      try{if(navigator.clipboard)navigator.clipboard.writeText(mail);}catch(_){}
+      showToast(COPY[cur].copied);
+    });
+  }
+  const urlLang=new URLSearchParams(location.search).get('lang');
+  if(urlLang&&COPY[urlLang])applyLang(urlLang);
+})();
+</script>
+</body>
+</html>
