@@ -246,7 +246,8 @@
 
   function localeMenuItems() {
     const l = localeToLang(curLocale);
-    const follow = curLocale === 'zh-Hant' ? '跟隨瀏覽器語言' : (l === 'zh' ? '跟随浏览器语言' : 'Follow browser language');
+    const extra = window.ARIA_I18N_EXTRA && window.ARIA_I18N_EXTRA[curLocale];
+    const follow = curLocale === 'zh-Hant' ? '跟隨瀏覽器語言' : (l === 'zh' ? '跟随浏览器语言' : ((extra && extra['Follow browser language']) || 'Follow browser language'));
     return [['auto', follow]].concat(LOCALES);
   }
 

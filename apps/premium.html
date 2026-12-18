@@ -545,12 +545,12 @@ html:lang(ar) .left .sub,html:lang(ar) .left li,html:lang(ar) .blk h2,html:lang(
       localStorage.setItem('hasLang',resolved.slice(0,2)==='zh'?'zh':'en');
     }catch(_){}
   }
+  const FOLLOW={'zh-Hans':'跟随浏览器语言','zh-Hant':'跟隨瀏覽器語言','en-US':'Follow browser language','en-GB':'Follow browser language','ja':'ブラウザの言語に合わせる','ko':'브라우저 언어 따르기','de':'Browsersprache folgen','fr':'Langue du navigateur','es':'Seguir idioma del navegador','it':'Segui la lingua del browser','pt':'Seguir idioma do navegador','nl':'Volg browsertaal','sv':'Följ webbläsarens språk','fi':'Noudata selaimen kieltä','no':'Følg nettleserens språk','da':'Følg browserens sprog','is':'Fylgja tungumáli vafra','pl':'Zgodnie z językiem przeglądarki','cs':'Podle jazyka prohlížeče','el':'Γλώσσα περιηγητή','ru':'Язык браузера','ar':'اتبع لغة المتصفح'};
   const menu=document.getElementById('mnuLang'),lbtn=document.getElementById('lang');
   function closeMenu(){menu.classList.remove('on');lbtn.classList.remove('on');lbtn.setAttribute('aria-expanded','false')}
   function openMenu(){
     const was=menu.classList.contains('on');closeMenu();if(was)return;
-    const zh=curLocale==='zh-Hans',hant=curLocale==='zh-Hant';
-    const follow=hant?'跟隨瀏覽器語言':(zh?'跟随浏览器语言':'Follow browser language');
+    const follow=FOLLOW[curLocale]||'Follow browser language';
     const items=[['auto',follow]].concat(LOCALES);
     const sel=curMode==='auto'?'auto':curLocale;
     menu.innerHTML=items.map(([v,t],i)=>'<button type="button" role="menuitem" data-v="'+v+'"'+(i===0?' class="sep"':'')+'><i>'+(sel===v?'\u2713':'')+'</i>'+t+'</button>').join('');

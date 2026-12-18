@@ -3255,7 +3255,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Last ned fullversjon",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Betaversjonen er ikke lagt ut ennå. Disse knappene fungerer så snart lenkene er klare.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Kommer snart i Mac App Store. Kjøpslenken vises her når den er klar.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kjøp i Mac App Store. Oppdateringer kommer også via App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kjøp i Mac App Store. Oppdateringer kommer også via App Store.",
+    "Follow browser language": "Følg nettleserens språk"
   },
   "da": {
     "Join Beta": "Deltag i betaen",
@@ -3545,7 +3546,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Hent fuld udgave",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Betaversionen er endnu ikke udgivet. Knapperne virker, så snart links er klar.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Kommer snart i Mac App Store. Købslinket vises her, når den er live.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Køb i Mac App Store. Opdateringer kommer også via App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Køb i Mac App Store. Opdateringer kommer også via App Store.",
+    "Follow browser language": "Følg browserens sprog"
   },
   "is": {
     "Join Beta": "Taka þátt í beta",
@@ -3835,7 +3837,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Sækja fulla útgáfu",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Beta-útgáfan hefur ekki verið birt ennþá. Þessir hnappar virka þegar tenglarnir eru komnir inn.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Væntanlegt í Mac App Store. Kauphlekki verður bætt hér við við útgáfu.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kauptu í Mac App Store. Uppfærslur koma einnig í gegnum App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kauptu í Mac App Store. Uppfærslur koma einnig í gegnum App Store.",
+    "Follow browser language": "Fylgja tungumáli vafra"
   },
   "pl": {
     "Join Beta": "Dołącz do bety",
@@ -4125,7 +4128,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Pobierz pełną wersję",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Wersja beta nie została jeszcze opublikowana. Przyciski zadziałają po dodaniu linków.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Wkrótce w Mac App Store. Link do zakupu pojawi się tutaj po premierze.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kup w Mac App Store. Aktualizacje również trafiają przez App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kup w Mac App Store. Aktualizacje również trafiają przez App Store.",
+    "Follow browser language": "Zgodnie z językiem przeglądarki"
   },
   "cs": {
     "Join Beta": "Připojit se k betě",
@@ -4415,7 +4419,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Stáhnout plnou edici",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Beta verze ještě nebyla zveřejněna. Tlačítka budou fungovat, jakmile budou odkazy aktivní.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Brzy v Mac App Store. Odkaz ke koupi se zde objeví po vydání.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kupte v Mac App Store. Aktualizace také přicházejí přes App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Kupte v Mac App Store. Aktualizace také přicházejí přes App Store.",
+    "Follow browser language": "Podle jazyka prohlížeče"
   },
   "el": {
     "Join Beta": "Συμμετοχή στη beta",
@@ -4705,7 +4710,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Λήψη πλήρους έκδοσης",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Η έκδοση beta δεν έχει δημοσιευτεί ακόμα. Αυτά τα κουμπιά θα λειτουργήσουν μόλις ανέβουν οι σύνδεσμοι.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Σύντομα στο Mac App Store. Ο σύνδεσμος αγοράς θα εμφανιστεί εδώ μόλις κυκλοφορήσει.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Αγοράστε το από το Mac App Store. Οι ενημερώσεις έρχονται επίσης μέσω του App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Αγοράστε το από το Mac App Store. Οι ενημερώσεις έρχονται επίσης μέσω του App Store.",
+    "Follow browser language": "Γλώσσα περιηγητή"
   },
   "ru": {
     "Join Beta": "Присоединиться к бете",
@@ -4997,7 +5003,8 @@ window.ARIA_I18N_EXTRA = {
     "Download Full Edition": "Скачать полную версию",
     "The beta build isn't posted yet. These buttons will work once the links are up.": "Бета-сборка ещё не опубликована. Эти кнопки заработают сразу после публикации ссылок.",
     "Coming soon to the Mac App Store. The purchase link goes here once it's live.": "Скоро в Mac App Store. Ссылка на покупку появится здесь сразу после релиза.",
-    "Buy it on the Mac App Store. Updates come through the App Store too.": "Купить в Mac App Store. Обновления также приходят через App Store."
+    "Buy it on the Mac App Store. Updates come through the App Store too.": "Купить в Mac App Store. Обновления также приходят через App Store.",
+    "Follow browser language": "Язык браузера"
   },
   "ar": {
     "Join Beta": "انضم إلى النسخة التجريبية",
