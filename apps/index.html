@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Official product pages for i人洞府, Remember Me 记住我, and Aria Magic Voice.">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="16" fill="%235B6CFF"/><text x="32" y="44" font-family="Helvetica,Arial,sans-serif" font-size="36" font-weight="700" fill="white" text-anchor="middle">H</text></svg>'>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-<script src="/apps/i18n_extra.js?v=22lang_20261218c"></script>
+<script src="/apps/i18n_extra.js?v=22lang_20261222b"></script>
 <style>
 
 *{margin:0;padding:0;box-sizing:border-box}
@@ -253,6 +253,60 @@ body.dark{--line-soft:rgba(255,255,255,.07)}
   align-items:stretch}
 
 .cgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* ARIA_SCHEME_B_ONE_TABLE_V1_BEGIN */
+#cg.b-mode{display:block;margin-top:10px}
+.B-wrap{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 8px 26px -14px rgba(0,0,0,.16)}
+body.dark .B-wrap{box-shadow:0 8px 26px -14px rgba(0,0,0,.52)}
+.B-row{display:grid;grid-template-columns:1.55fr 1fr 1fr;align-items:center}
+.B-row>div{padding:11px 18px;font-size:13px;line-height:1.5;min-width:0;overflow-wrap:break-word}
+.B-row:nth-child(even){background:var(--sel)}
+.B-row .c{display:flex;justify-content:center;font-size:16px}
+.B-wrap .tick,.B-row .mx{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Inter","Inter Display",sans-serif}
+.B-wrap .tick{color:#16A34A;font-weight:800;flex:0 0 16px}
+.B-row .mx{color:#B7791F;font-weight:700}
+.B-row .no{color:var(--ink3)}
+.B-row .bsub{font-size:12px;color:var(--ink2)}
+.B-row.hd{background:var(--card);border-bottom:1px solid var(--line)}
+.B-row.hd>div{padding:18px}
+.B-row.hd .t{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.B-row.hd .p{font-size:26px;font-weight:700;margin:2px 0 10px;letter-spacing:-.01em}
+.B-row.hd .p u{text-decoration:none;font-size:12px;color:var(--ink2);margin-left:6px;font-weight:600}
+[data-v="9"] .B-wrap .pbtn,.B-wrap .pbtn{height:40px;width:100%;padding:0 12px;border:0;border-radius:12px;background:var(--btn);color:var(--btnink);font-family:inherit;font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;cursor:pointer;transition:opacity .15s ease,transform .06s ease}
+[data-v="9"] .B-wrap .pbtn:hover,.B-wrap .pbtn:hover{opacity:.88}
+[data-v="9"] .B-wrap .pbtn:active,.B-wrap .pbtn:active,.B-wrap .chip:active{transform:scale(0.98)}
+.B-row.hd .max-h{background:linear-gradient(180deg,rgba(232,196,116,.18),rgba(232,196,116,0))}
+[data-v="9"] .B-wrap .B-row.hd .max-h .pbtn,.B-wrap .B-row.hd .max-h .pbtn{background:linear-gradient(180deg,#F0CF86,#D9A94A);color:#2A1C05}
+.B-row.grp{background:var(--card)!important;border-top:1px solid var(--line)}
+.B-row.grp>div{grid-column:1/-1;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink2);padding:9px 18px 5px}
+.B-ft{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:14px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+.B-ft .B-ft-r{margin-left:auto}
+.B-wrap .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.B-wrap .chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:600;background:var(--card);color:var(--ink);text-decoration:none;transition:border-color .15s ease,transform .06s ease}
+.B-wrap .chip svg{width:13px;height:13px;flex:0 0 auto}
+.B-wrap .chip:hover{border-color:var(--ink2)}
+.B-lock-wrap{padding:0 18px 16px}
+.B-wrap .lock{margin-top:12px;font-size:11.5px;line-height:1.6;color:#B45309;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.3);border-radius:9px;padding:8px 11px}
+@media(max-width:860px){
+  .B-row{grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr) minmax(0,.9fr)}
+  .B-row>div{padding:10px 10px;font-size:12px}
+  .B-row.hd>div{padding:14px 10px}
+  .B-row.grp>div{padding:9px 10px 5px}
+  .B-ft{padding:12px 10px;gap:10px}
+  .B-lock-wrap{padding:0 10px 14px}
+}
+@media(max-width:560px){
+  .B-row{grid-template-columns:minmax(0,1.08fr) minmax(0,.96fr) minmax(0,.96fr)}
+  .B-row>div{padding:9px 8px;font-size:11.5px}
+  .B-row.hd>div{padding:11px 6px}
+  .B-row.hd .t{font-size:13px;gap:4px}
+  .B-row.hd .cbadge{height:17px;padding:0 5.5px;font-size:10px}
+  .B-row.hd .p{font-size:15.5px;margin:4px 0 8px}
+  .B-row.hd .p u{display:block;margin-left:0;margin-top:2px;font-size:10px;line-height:1.25}
+  [data-v="9"] .B-wrap .pbtn,.B-wrap .pbtn{height:auto;min-height:34px;padding:6px 4px;font-size:11px;border-radius:9px;overflow-wrap:anywhere;hyphens:auto}
+  .B-row .bsub{font-size:10.5px}
+  .B-ft .B-ft-r{margin-left:0}
+}
+/* ARIA_SCHEME_B_ONE_TABLE_V1_END */
 
 .mq{margin:0 0 22px;border:1px solid var(--line-soft);border-radius:16px;background:var(--card);
   padding:18px 24px 14px;overflow:hidden}
@@ -292,7 +346,7 @@ body.dark{--line-soft:rgba(255,255,255,.07)}
   font:600 11.5px/1 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;background:var(--sel);color:var(--ink2)}
 .csub{font:400 13px/1.3 var(--font);color:var(--ink2);align-self:center}
 .plocki{font-weight:700;color:var(--ink)}
-@media (min-width:900px){.plocki{white-space:nowrap}}
+@media (min-width:1400px){html[lang^="zh"] .plocki{white-space:nowrap}}
 .cprice{font:600 34px/1 var(--font);color:var(--ink);letter-spacing:-.03em;align-self:center;
   display:flex;align-items:baseline;gap:5px}
 .cprice u{font:400 13px/1 var(--font);color:var(--ink2);text-decoration:none}
@@ -1050,7 +1104,7 @@ const PLATS6={
        ],
   rm:[{k:'ios',zh:'iPhone',en:'iPhone',st:'live',dzh:'iOS 16 或更新',den:'iOS 16 or later'}]
 };
-let curPlat='win';
+let curPlat='and';
 const PLATICO={
  mac:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.18 0c.06.79-.25 1.56-.72 2.12-.48.56-1.26 1-2.03.94-.07-.77.3-1.57.75-2.07C9.65.42 10.48.03 11.18 0M13.6 5.6c-.9.55-1.45 1.5-1.45 2.55 0 1.19.7 2.26 1.78 2.72-.21.68-.5 1.33-.87 1.94-.57.92-1.17 1.83-2.12 1.85-.92.02-1.22-.55-2.28-.55s-1.39.53-2.26.57c-.91.03-1.6-.99-2.18-1.9C3.05 10.91 2.15 7.5 3.4 5.2c.62-1.14 1.73-1.86 2.94-1.88.89-.02 1.73.6 2.28.6s1.57-.74 2.64-.63c.45.02 1.71.18 2.52 1.37-.06.04-1.5.88-1.18 2.94"/></svg>',
  and:'<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.1 5.3a.55.55 0 1 1 0-1.1.55.55 0 0 1 0 1.1m-6.2 0a.55.55 0 1 1 0-1.1.55.55 0 0 1 0 1.1m6.4-2.9 1.1-1.9a.23.23 0 0 0-.4-.23l-1.11 1.93A6.9 6.9 0 0 0 8 1.6c-1 0-1.96.19-2.82.53L4.05.24a.23.23 0 1 0-.4.23l1.1 1.93C2.8 3.4 1.55 5.15 1.4 7.2h13.2c-.15-2.05-1.4-3.8-3.3-4.8M1.4 8v4.6c0 .77.63 1.4 1.4 1.4h.6v2.2a1.1 1.1 0 0 0 2.2 0V14h4.8v2.2a1.1 1.1 0 0 0 2.2 0V14h.6c.77 0 1.4-.63 1.4-1.4V8z"/></svg>',
@@ -1268,6 +1322,131 @@ function renderMq(){
 
 }
 
+/* ARIA_SCHEME_B_RENDER_V1_BEGIN */
+function renderAriaSchemeB(){
+  const zh = (lang === 'zh');
+  const hrefOf = u => u && !/^https?:\/\//i.test(u) ? 'https://' + u : (u || '#');
+  const AS_CN = 'https://apps.apple.com/cn/app/aria%E8%BE%93%E5%85%A5%E6%B3%95/id6819769588';
+  const AS_US = 'https://apps.apple.com/us/app/aria%E8%BE%93%E5%85%A5%E6%B3%95/id6819769588';
+  const AG = 'https://appgallery.huawei.com/app/detail?id=com.ariamagicvoice.hm';
+  const isDesk = (curPlat === 'win' || curPlat === 'mac');
+  const ver = ariaCardVer(curPlat, 1, (ARIA_PLAT_VERS[curPlat] && ARIA_PLAT_VERS[curPlat].ver) || '');
+
+  let mainTxt = zh ? '官网高速下载' : 'Fast Official Download';
+  let mainUrl = '';
+  let alts = [];
+  if (curPlat === 'win') {
+    mainUrl = hrefOf(VER_WIN.free);
+    const ms = (VER_WIN.beta || []).find(x => x.i === 'ms');
+    const gh = (VER_WIN.beta || []).find(x => x.i === 'gh');
+    if (ms && ms.u) alts.push({i:'ms', n:'Microsoft Store', u:hrefOf(ms.u)});
+    if (gh && gh.u) alts.push({i:'gh', n:'GitHub', u:hrefOf(gh.u)});
+  } else if (curPlat === 'mac') {
+    mainUrl = hrefOf(VER.aria && VER.aria.free);
+    const gh = ((VER.aria && VER.aria.beta) || []).find(x => x.i === 'gh');
+    if (gh && gh.u) alts.push({i:'gh', n:'GitHub', u:hrefOf(gh.u)});
+  } else if (curPlat === 'and') {
+    mainUrl = hrefOf(VER_AND.free);
+    const gh = (VER_AND.beta || []).find(x => x.i === 'gh');
+    if (gh && gh.u) alts.push({i:'gh', n:'GitHub', u:hrefOf(gh.u)});
+  } else if (curPlat === 'ios') {
+    mainTxt = zh ? '前往 App Store 下载' : 'Get on App Store';
+    mainUrl = zh ? AS_CN : AS_US;
+  } else if (curPlat === 'hm') {
+    mainTxt = zh ? '华为应用市场下载' : 'Get on HUAWEI AppGallery';
+    mainUrl = AG;
+  }
+
+  const freeBtn = `<a class="pbtn" href="${E(mainUrl)}" target="_blank" rel="noopener" data-track="${E('aria:free:' + curPlat)}">${E(mainTxt)}</a>`;
+  const buyModal = (curPlat === 'win' || curPlat === 'mac' || curPlat === 'and');
+  const maxBtnTxt = zh ? '购买 Max' : 'Buy Max';
+  const maxBtn = buyModal
+    ? `<a class="pbtn" href="javascript:void(0)" onclick="openAriaBuy(event,'${E(curPlat)}')" data-track="${E('aria:pro:' + curPlat)}">${E(maxBtnTxt)}</a>`
+    : `<a class="pbtn" href="${E(curPlat === 'hm' ? AG : (zh ? AS_CN : AS_US))}" target="_blank" rel="noopener" data-track="${E('aria:pro:' + curPlat)}">${E(maxBtnTxt)}</a>`;
+
+  const kbdRow = isDesk
+    ? (zh ? '智能简体拼音 · 五笔 86 · 小鹤双拼 · 繁体倉頡 · 繁体注音 · 22 种语言输入'
+          : 'Smart Simplified Pinyin · Wubi 86 · Xiaohe Shuangpin · Traditional Cangjie · Zhuyin · 22 input languages')
+    : (zh ? '智能拼音 9/26 键 · 五笔 86 · 小鹤双拼 · 笔画 · 手写 · 繁体倉頡速成 · 繁体注音 · 22 种语言 29 款离线键盘'
+          : 'Smart Pinyin 9/26-key · Wubi 86 · Xiaohe Shuangpin · Stroke · Handwriting · Cangjie & Quick · Zhuyin · 29 offline keyboards in 22 languages');
+
+  const sharedRows = [
+    zh ? '智能离线输入法 · 所有原始聊天数据不上传 · 保护隐私'
+       : 'Smart offline input method · raw chat data never uploaded · privacy protected',
+    zh ? '智能中文（普通话 / 粤语）· 智能英文及多语种离线语音输入'
+       : 'Smart Chinese (Mandarin / Cantonese) · English & multilingual offline voice input',
+    kbdRow,
+    zh ? '中英混说与多语言混说，不用切输入法'
+       : 'Seamless Chinese-English & multilingual code-switching without switching keyboards'
+  ];
+  if (isDesk) {
+    sharedRows.push(zh ? '全局语音唤起' : 'Global voice hotkey');
+  }
+  sharedRows.push(zh ? '22 种界面语言本地化 · Aria 玻璃皮肤' : '22 UI languages localized · Aria Glass skin');
+
+  const maxRows = [
+    [zh ? '超级学习引擎' : 'Super Learning Engine',
+     zh ? '越用越懂你，常用词与口音自动适应' : 'Adapts automatically to your frequent words and accent'],
+    [zh ? 'AI 自动润色' : 'AI Auto Polish',
+     zh ? '口语一键变书面语，可选开启' : 'Turns spoken words into clean written text in one tap, optional'],
+    [zh ? '更高精度本地语音识别' : 'Higher-Accuracy On-Device Voice Recognition',
+     zh ? '更准的离线转写，嘈杂环境更稳' : 'More accurate offline transcription, steadier in noisy environments'],
+    [zh ? 'AI 秘书' : 'AI Secretary',
+     zh ? 'AI 帮我回复 · AI 帮我吵架 · 多语回复' : 'AI Reply · AI Comeback · Multilingual Replies'],
+    [zh ? '口水词过滤与词表纠错' : 'Filler-Word Cleanup & Lexicon Correction',
+     zh ? '自动过滤口头禅，按词表精准纠错' : 'Strips spoken filler words and auto-corrects custom terms'],
+    [zh ? '简体转繁體输出' : 'Simplified-to-Traditional Chinese Output',
+     zh ? '语音与打字直接输出繁體中文' : 'Outputs Traditional Chinese directly when speaking or typing']
+  ];
+
+  const grp1 = zh ? '基础能力 · 免费版与 Max 版均包含' : 'Core Features · Included in Free & Max';
+  const grp2 = zh ? '进阶能力 · 仅 Max 解锁' : 'Advanced Features · Max Exclusive';
+
+  const rowsHtml =
+    `<div class="B-row grp"><div>${E(grp1)}</div></div>` +
+    sharedRows.map(t => `<div class="B-row"><div>${E(t)}</div><div class="c tick">✓</div><div class="c tick">✓</div></div>`).join('') +
+    `<div class="B-row grp"><div>${E(grp2)}</div></div>` +
+    maxRows.map(m => `<div class="B-row"><div><b>${E(m[0])}</b><div class="bsub">${E(m[1])}</div></div><div class="c no">—</div><div class="c mx">✓</div></div>`).join('');
+
+  let ftLeft = '';
+  if (alts.length) {
+    const chipsHtml = alts.map(a => `<a class="chip" href="${E(a.u)}" target="_blank" rel="noopener" data-track="${E('aria:alt:' + curPlat + ':' + a.i)}">${ICO[a.i] || ''}<span data-noloc="1">${E(a.n)}</span></a>`).join('');
+    ftLeft = `<span>${E(zh ? '免费版备用渠道：' : 'Backup channels for Free:')}</span><div class="chips">${chipsHtml}</div>`;
+  } else if (curPlat === 'ios') {
+    ftLeft = `<span>${E(zh ? '免费版请通过 App Store 获取' : 'Get the Free version on App Store')}</span>`;
+  } else if (curPlat === 'hm') {
+    ftLeft = `<span>${E(zh ? '免费版请通过 华为应用市场 获取' : 'Get the Free version on HUAWEI AppGallery')}</span>`;
+  }
+  const ftRight = `<span class="B-ft-r">${E(zh ? '一次买断 · 永久有效 · 无订阅' : 'Pay once · Yours forever · No subscription')}</span>`;
+  const lockTxt = zh
+    ? '渠道锁定：从哪下载，就一直在那里下载。因为渠道不同注册不同，跨渠道换包，之前的注册码必失效，切记！'
+    : 'Channel-locked: keep downloading from where you started. Registration differs per channel — switching packages across channels will invalidate your existing license code!';
+  const lockBlock = (curPlat === 'and') ? `<div class="B-lock-wrap"><div class="lock">${E(lockTxt)}</div></div>` : '';
+
+  const col1Title = zh ? '选择一个适合你的版本' : 'Choose the version that fits you';
+  const freeTitle = zh ? '免费版' : 'Free Edition';
+  const freePrice = zh ? '免费' : 'Free';
+  const maxTitle  = zh ? 'Max 版' : 'Max';
+  const maxSubPrice = zh ? '¥100 · 一次买断' : '¥100 · One-time';
+
+  const cg = $('#cg');
+  cg.classList.remove('two');
+  cg.classList.add('b-mode');
+  cg.innerHTML =
+    `<div class="B-wrap">` +
+      `<div class="B-row hd">` +
+        `<div><div class="t">${E(col1Title)}</div></div>` +
+        `<div><div class="t"><span>${E(freeTitle)}</span><span class="cbadge" data-noloc="1">${E(ver)}</span></div><div class="p">${E(freePrice)}</div>${freeBtn}</div>` +
+        `<div class="max-h"><div class="t"><span>${E(maxTitle)}</span><span class="cbadge" data-noloc="1">${E(ver)}</span></div><div class="p"><span data-noloc="1">$19.99</span><u>${E(maxSubPrice)}</u></div>${maxBtn}</div>` +
+      `</div>` +
+      rowsHtml +
+      `<div class="B-ft">${ftLeft}${ftRight}</div>` +
+      lockBlock +
+    `</div>`;
+  const cnEl = $('#cn');
+  if (cnEl) cnEl.innerHTML = '';
+}
+/* ARIA_SCHEME_B_RENDER_V1_END */
 function renderCompare(){
   const cmpSection = document.querySelector('.cmp');
   if(cur==='rm'){
@@ -1325,7 +1504,7 @@ function renderCompare(){
   if(_pd){const _b=(_pl.length>1&&_pc)?(lang==='zh'?_pc.dzh:_pc.den):'';
     _pd.innerHTML=E(_b)+((_pc&&_pc.k==='and')?` <span class="plocki">· ${lang==='zh'?'渠道锁定：从哪下载，就一直在那里下载。因为渠道不同注册不同，跨渠道换包，之前的注册码必失效，切记！':'Channel-locked: keep downloading from where you started. Registration differs per channel — switching channels voids your previous license code. Remember this!'}</span>`:'');}
   if(_pl.length>1&&_pc&&_pc.st!=='live'&&_pc.k!=='hm'){
-    $('#cg').classList.remove('two');
+    $('#cg').classList.remove('two','b-mode');
     $('#cg').innerHTML='<div class="pfsoon"><b>'+
       (lang==='zh'?'即将上线':'Coming Soon')+'</b><p>'+
       (lang==='zh'
@@ -1335,6 +1514,8 @@ function renderCompare(){
     $('#cn').textContent='';
     return;
   }
+  if(cur==='aria'){renderAriaSchemeB();return;}
+  $('#cg').classList.remove('b-mode');
 
   if(cur==='aria'&&(curPlat==='ios'||curPlat==='hm')){
     /* 2026-11-29 Harry：iPhone / 鸿蒙 与 Mac/Windows 同款版本卡（免费版 + Max 版，内测暂不放），
@@ -1551,7 +1732,7 @@ function localeMenuItems(){
 }
 /*ARIA_BROWSER_LOCALE_V1_END*/
 
-const HANT={"涵盖中文（简体拼音 9/26 键、笔画、手写、台湾注音、香港速成）、English、日本語、한국어、العربية、Deutsch、Français、Español、Italiano、Português、Svenska、Nederlands、Suomi、Norsk、Dansk、Íslenska、Polski、Čeština、Ελληνικά、Русский。":"涵蓋中文（簡體拼音 9/26 鍵、筆畫、手寫、台灣注音、香港速成）、English、日本語、한국어、العربية、Deutsch、Français、Español、Italiano、Português、Svenska、Nederlands、Suomi、Norsk、Dansk、Íslenska、Polski、Čeština、Ελληνικά、Русский。","全平台支持 Mac / Windows / iOS / Android · 20 种语言 · 26 款离线键盘 · 多语种语音混说 · 断网可用 · 超级学习引擎 · Aria 玻璃皮肤":"全平台支持 Mac / Windows / iOS / Android · 20 種語言 · 26 款離線鍵盤 · 多語種語音混說 · 斷網可用 · 超級學習引擎 · Aria 玻璃皮膚","产品入口：i人洞府（Everything About Me）退休工具、Remember Me 记住我，以及 Aria Magic Voice macOS 语音输入法":"產品入口：i人洞府（Everything About Me）退休工具、Remember Me 記住我，以及 Aria Magic Voice macOS 語音輸入法","内置端侧 AI，断网也能高准确度语音输入，适合飞行途中、户外探险徒步、矿井井下，以及金融、科研、法律、医疗等对数据敏感的场景。":"內置端側 AI，斷網也能高準確度語音輸入，適合飛行途中、戶外探險徒步、礦井井下，以及金融、科研、法律、醫療等對數據敏感的場景。","你的原始聊天记录绝对不上传云端，锁定在你自己的 Mac 中，隐私保障拉满。超级学习引擎让输入法越用越懂你，越用越准确":"你的原始聊天記錄絕對不上傳雲端，鎖定在你自己的 Mac 中，私隱保障拉滿。超級學習引擎讓輸入法越用越懂你，越用越準確","支持 英文语音输入 · 中文语音输入 · 粤语语音输入 · 中英混合语音输入 · 英文键盘输入法 · 拼音输入法":"支持 英文語音輸入 · 中文語音輸入 · 粵語語音輸入 · 中英混合語音輸入 · 英文鍵盤輸入法 · 拼音輸入法","免费下载；Aria Max 月订阅或一次买断，价格以 App Store 为准 · 需要 iOS 17 或更新":"免費下載；Aria Max 月訂閱或一次買斷，價格以 App Store 為準 · 需要 iOS 17 或更新","全平台支持 Mac / Windows / iOS / Android · 20 种语言、26 款离线键盘":"全平台支持 Mac / Windows / iOS / Android · 20 種語言、26 款離線鍵盤","支持多语言语音同时说、混合说，断网高准确度输入；改过一次的词下次自动打对，越用越懂你；浅色深色随心切换。":"支持多語言語音同時說、混合說，斷網高準確度輸入；改過一次的詞下次自動打對，越用越懂你；淺色深色隨心切換。","直接把问题写在下面（越具体越好：什么时候出现、在哪个 App、复现步骤）。内容会直接发到":"直接把問題寫在下面（越具體越好：什麼時候出現、在哪個 App、復現步驟）。內容會直接發到","是 sendBeacon 的默认类型，不触发 CORS 预检；Worker 那边不挑":"是 sendBeacon 的默認類型，不觸發 CORS 預檢；Worker 那邊不挑","超级学习引擎会慢慢摸清你的用词、你常提的名字和你的口音。学到的东西全留在你自己电脑里":"超級學習引擎會慢慢摸清你的用詞、你常提的名字和你的口音。學到的東西全留在你自己電腦裏","请简单说明合作或投资意向（投放、代理、投资、集成等），我们会尽快回复。内容会直接发到":"請簡單説明合作或投資意向（投放、代理、投資、集成等），我們會儘快回復。內容會直接發到","照片、名字，还有名字背后的故事 —— 集中安放在一处，而不是散落在手机各个角落":"照片、名字，還有名字背後的故事 —— 集中安放在一處，而不是散落在手機各個角落","智能拼音 9 键 · 拼音 26 键 · 英文 QWERTY · 手写输入":"智能拼音 9 鍵 · 拼音 26 鍵 · 英文 QWERTY · 手寫輸入","识别全在你自己的电脑内部完成。录音不上传，原文不上传 —— 断了网照样能用":"識別全在你自己的電腦內部完成。錄音不上傳，原文不上傳 —— 斷了網照樣能用","照片 · 故事 · 族谱 · 家族时间线 —— 全部留在你自己的设备里":"照片 · 故事 · 族譜 · 家族時間線 —— 全部留在你自己的設備裏","隐私保护与数据安全：语音和打字只留在你的手机与电脑里，不上传、不外发":"私隱保護與數據安全：語音和打字只留在你的手機與電腦裏，不上傳、不外發","你说的每一句话都绝不上传绝不外发，所有数据锁在你自己的电脑，隐私第一":"你説的每一句話都絕不上傳絕不外發，所有數據鎖在你自己的電腦，私隱第一","语音转文字和拼音打字都在手机本机完成，键盘本身不联网，也不放广告。":"語音轉文字和拼音打字都在手機本機完成，鍵盤本身不連網，也不放廣告。","多语种语音混合说 · 超级学习引擎 · 全新 Aria 玻璃皮肤":"多語種語音混合說 · 超級學習引擎 · 全新 Aria 玻璃皮膚","渐变底边严格对齐「选择版本」上方那根线：不写死高度，按实际位置算":"漸變底邊嚴格對齊「選擇版本」上方那根線：不寫死高度，按實際位置算","中文、英文、粤语混着说也跟得上。还顺带给你英文键盘和拼音输入法":"中文、英文、粵語混着説也跟得上。還順帶給你英文鍵盤和拼音輸入法","方案 4：按钮不再说含糊的「立即下载」，明确说清下的是哪一档":"方案 4：按鈕不再説含糊的「立即下載」，明確説清下的是哪一檔","智能离线输入法 · 所有原始聊天数据不上传 · 保护隐私":"智能離線輸入法 · 所有原始聊天數據不上傳 · 保護私隱","三个版本能力不同 —— 有的打勾，没有的打横线，一眼看完":"三個版本能力不同 —— 有的打勾，沒有的打橫線，一眼看完","Aria输入法的最大的特点是聊天数据不上传,保护隐私.":"Aria輸入法的最大的特點是聊天數據不上傳,保護私隱.","智能拼音 26 键 · 智能英文 QWERTY 键盘":"智能拼音 26 鍵 · 智能英文 QWERTY 鍵盤","只发送你写的这段文字，不会附带录音、原文、日志或截图":"只發送你寫的這段文字，不會附帶錄音、原文、日誌或截圖","退到 keepalive fetch，同样不等结果":"退到 keepalive fetch，同樣不等結果","侧栏文字跟着语言走（之前英文状态下还是中文，是错的":"側欄文字跟着語言走（之前英文狀態下還是中文，是錯的","最新功能优先，可能不稳定。适合愿意帮我们一起试的人":"最新功能優先，可能不穩定。適合願意幫我們一起試的人","例如：在飞书里说完话，文字上屏后光标跳到了行首":"例如：在飛書裏説完話，文字上屏後光標跳到了行首","在本地把声音变成文字，让表达保持在你的控制之下":"在本地把聲音變成文字，讓表達保持在你的控制之下","官网免费下载 · 也可选内测版或 Max 版":"官網免費下載 · 也可選內測版或 Max 版","例如：我们想在某平台做联合推广，预算和排期是":"例如：我們想在某平台做聯合推廣，預算和排期是","中英混说 · 一句话里换语言，不用切输入法":"中英混説 · 一句話裏換語言，不用切輸入法","输入法的 Free 包还没出（内测包正在打":"輸入法的 Free 包還沒出（內測包正在打","照片、故事与族谱，安静地存在你自己的设备里":"照片、故事與族譜，安靜地存在你自己的設備裏","用专属文案（没定义就回落到通用文案）；方案":"用專屬文案（沒定義就回落到通用文案）；方案","世界首款聚焦隐私与数据安全的纯离线输入法":"世界首款聚焦私隱與數據安全的純離線輸入法","三个版本能力不同，勾表示有，横线表示没有":"三個版本能力不同，勾表示有，橫線表示沒有","跟着语言走（之前上面英文下面中文，是错的":"跟着語言走（之前上面英文下面中文，是錯的","输入法的 Pro 包还没出（内测包正在打":"輸入法的 Pro 包還沒出（內測包正在打","智能英文语音输入 · 智能中文语音输入":"智能英文語音輸入 · 智能中文語音輸入","更高精度的本地语音识别（Max 解锁":"更高精度的本地語音識別（Max 解鎖","自动发送还没接通，这条内容没有被送出":"自動發送還沒接通，這條內容沒有被送出","浏览端 —— 在新窗口按该宽度预览":"瀏覽端 —— 在新窗口按該寬度預覽","Aria输入法 iPhone 版":"Aria Magic Voice","Aria Magic Voice":"Aria Magic Voice","先祖在上，保佑血脉后代平安与健康":"先祖在上，保佑血脈後代平安與健康","自动润色（Max 解锁，可选开启":"自動潤色（Max 解鎖，可選開啓","禁止 javascript 链接":"禁止 javascript 連結","三个渠道内容相同，就近选择即可":"三個渠道內容相同，就近選擇即可","自动润色 · 口语直接变书面语":"自動潤色 · 口語直接變書面語","三个版本内容不同，按需要选一个":"三個版本內容不同，按需要選一個","抱歉，这是我们的问题，不是你的":"抱歉，這是我們的問題，不是你的","在 App Store 下载":"在 App Store 下載","发送失败了（网络或服务端问题":"發送失敗了（網絡或服務端問題","让思念的家人有一个安静的港湾":"讓思念的家人有一個安靜的港灣","解锁全部能力，付一次长期使用":"解鎖全部能力，付一次長期使用","让思念的家人静静的留在您身边":"讓思念的家人靜靜的留在您身邊","超级学习引擎 · 越用越懂你":"超級學習引擎 · 越用越懂你","已发送，谢谢！我们会尽快回复":"已發送，謝謝！我們會儘快回復","超级学习引擎（Max 解锁":"超級學習引擎（Max 解鎖","这个浏览器不支持切换浏览端":"這個瀏覽器不支持切換瀏覽端","留在这台手机，绝不上传云端":"留在這台手機，絕不上傳雲端","已发送，谢谢！这个窗口将在":"已發送，謝謝！這個窗口將在","中英混说，商务场景想说就说":"中英混説，商務場景想説就説","官网下载，核心功能免费用":"官網下載，核心功能免費用","超级学习引擎，越说越懂你":"超級學習引擎，越説越懂你","请手动复制文本框里的内容":"請手動複製文本框裏的內容","版正在收尾，很快就能下载":"版正在收尾，很快就能下載","秒后关闭，也可以点「关闭":"秒後關閉，也可以點「關閉","macOS 26 或更新":"macOS 26 或更新","留在本机，绝不上传云端":"留在本機，絕不上傳雲端","语音输入 · 实时上屏":"語音輸入 · 實時上屏","自动润色 · 可选开启":"自動潤色 · 可選開啓","更高精度的本地语音识别":"更高精度的本地語音識別","族谱，承载着家族的记忆":"族譜，承載着家族的記憶","超级学习 · 越用越准":"超級學習 · 越用越準","口水词过滤与词表纠错":"口水詞過濾與詞表糾錯","内容还在框里，没有丢":"內容還在框裏，沒有丟","从未远去 从未忘记":"從未遠去 從未忘記","语音输入，保持私密":"語音輸入，保持私密","内容已复制到剪贴板":"內容已複製到剪貼板","原始语音与聊天原文":"原始語音與聊天原文","打造最准确的输入法":"打造最準確的輸入法","占位 IP，不可用":"佔位 IP，不可用","不限家庭成员数量":"不限家庭成員數量","审核上架的稳定版":"審核上架的穩定版","不能使用相对地址":"不能使用相對地址","优先体验最新功能":"優先體驗最新功能","被拒（少数浏览器":"被拒（少數瀏覽器","Aria输入法":"Aria Magic Voice","永远走通用文案":"永遠走通用文案","家族记忆与族谱":"家族記憶與族譜","把家人留在身边":"把家人留在身邊","抢先体验新功能":"搶先體驗新功能","电子遗嘱资料夹":"電子遺囑資料夾","简体转繁體输出":"簡體轉繁體輸出","记录家人与照片":"記錄家人與照片","不限使用时长":"不限使用時長","表单接线缺失":"表單接線缺失","最新功能优先":"最新功能優先","遇到什么问题":"遇到什麼問題","云同步与备份":"雲同步與備份","全局语音唤起":"全局語音喚起","链接里有空白":"連結裏有空白","审核的稳定版":"審核的穩定版","链接还未配置":"連結還未配置","解锁全部能力":"解鎖全部能力","两段，源记成":"兩段，源記成","切换到深色":"切換到深色","下载内测版":"下載內測版","能力分档为":"能力分檔為","直接选版本":"直接選版本","切换到浅色":"切換到淺色","亲人纪念":"親人紀念","宠物纪念":"寵物紀念","前往官网":"前往官網","哈哈资讯":"哈哈資訊","立即下载":"立即下載","简体中文":"簡體中文","问题反馈":"問題反饋","链接为空":"連結為空","隐私模式":"私隱模式","用户反馈":"用户反饋","收起侧栏":"收起側欄","中国大陆":"中國大陸","麻烦发到":"麻煩發到","界面语言":"界面語言","族谱视图":"族譜視圖","即将开放":"即將開放","家庭族谱":"家庭族譜","下载来源":"下載來源","即将上线":"即將上線","语音输入":"語音輸入","商务合作":"商務合作","百度网盘":"百度網盤","选择版本":"選擇版本","展开侧栏":"展開側欄","一次买断":"一次買斷","官网下载":"官網下載","魔法猫":"魔法貓","稳定版":"穩定版","无订阅":"無訂閱","记住我":"記住我","已上线":"已上線","浏览端":"瀏覽端","关注我":"關注我","免费版":"免費版","电脑端":"電腦端","输入法":"輸入法","手机端":"手機端","内测版":"內測版","关闭":"關閉","复制":"複製","编辑":"編輯","润色":"潤色","赞助":"贊助","购买":"購買","发送":"發送","免费":"免費","下载":"下載","官网":"官網","我们":"我們"};
+const HANT={"涵盖中文（简体拼音 9/26 键、笔画、手写、台湾注音、香港速成）、English、日本語、한국어、العربية、Deutsch、Français、Español、Italiano、Português、Svenska、Nederlands、Suomi、Norsk、Dansk、Íslenska、Polski、Čeština、Ελληνικά、Русский。":"涵蓋中文（簡體拼音 9/26 鍵、筆畫、手寫、台灣注音、香港速成）、English、日本語、한국어、العربية、Deutsch、Français、Español、Italiano、Português、Svenska、Nederlands、Suomi、Norsk、Dansk、Íslenska、Polski、Čeština、Ελληνικά、Русский。","全平台支持 Mac / Windows / iOS / Android · 20 种语言 · 26 款离线键盘 · 多语种语音混说 · 断网可用 · 超级学习引擎 · Aria 玻璃皮肤":"全平台支持 Mac / Windows / iOS / Android · 20 種語言 · 26 款離線鍵盤 · 多語種語音混說 · 斷網可用 · 超級學習引擎 · Aria 玻璃皮膚","产品入口：i人洞府（Everything About Me）退休工具、Remember Me 记住我，以及 Aria Magic Voice macOS 语音输入法":"產品入口：i人洞府（Everything About Me）退休工具、Remember Me 記住我，以及 Aria Magic Voice macOS 語音輸入法","智能拼音 9/26 键 · 五笔 86 · 小鹤双拼 · 笔画 · 手写 · 繁体倉頡速成 · 繁体注音 · 22 种语言 29 款离线键盘":"智能拼音 9/26 鍵 · 五筆 86 · 小鶴雙拼 · 筆畫 · 手寫 · 繁體倉頡速成 · 繁體注音 · 22 種語言 29 款離線鍵盤","内置端侧 AI，断网也能高准确度语音输入，适合飞行途中、户外探险徒步、矿井井下，以及金融、科研、法律、医疗等对数据敏感的场景。":"內置端側 AI，斷網也能高準確度語音輸入，適合飛行途中、戶外探險徒步、礦井井下，以及金融、科研、法律、醫療等對數據敏感的場景。","你的原始聊天记录绝对不上传云端，锁定在你自己的 Mac 中，隐私保障拉满。超级学习引擎让输入法越用越懂你，越用越准确":"你的原始聊天記錄絕對不上傳雲端，鎖定在你自己的 Mac 中，私隱保障拉滿。超級學習引擎讓輸入法越用越懂你，越用越準確","支持 英文语音输入 · 中文语音输入 · 粤语语音输入 · 中英混合语音输入 · 英文键盘输入法 · 拼音输入法":"支持 英文語音輸入 · 中文語音輸入 · 粵語語音輸入 · 中英混合語音輸入 · 英文鍵盤輸入法 · 拼音輸入法","免费下载；Aria Max 月订阅或一次买断，价格以 App Store 为准 · 需要 iOS 17 或更新":"免費下載；Aria Max 月訂閱或一次買斷，價格以 App Store 為準 · 需要 iOS 17 或更新","全平台支持 Mac / Windows / iOS / Android · 20 种语言、26 款离线键盘":"全平台支持 Mac / Windows / iOS / Android · 20 種語言、26 款離線鍵盤","支持多语言语音同时说、混合说，断网高准确度输入；改过一次的词下次自动打对，越用越懂你；浅色深色随心切换。":"支持多語言語音同時說、混合說，斷網高準確度輸入；改過一次的詞下次自動打對，越用越懂你；淺色深色隨心切換。","渠道锁定：从哪下载，就一直在那里下载。因为渠道不同注册不同，跨渠道换包，之前的注册码必失效，切记！":"渠道鎖定：從哪下載，就一直在那裡下載。因為渠道不同註冊不同，跨渠道換包，之前的註冊碼必失效，切記！","智能简体拼音 · 五笔 86 · 小鹤双拼 · 繁体倉頡 · 繁体注音 · 22 种语言输入":"智能簡體拼音 · 五筆 86 · 小鶴雙拼 · 繁體倉頡 · 繁體注音 · 22 種語言輸入","直接把问题写在下面（越具体越好：什么时候出现、在哪个 App、复现步骤）。内容会直接发到":"直接把問題寫在下面（越具體越好：什麼時候出現、在哪個 App、復現步驟）。內容會直接發到","是 sendBeacon 的默认类型，不触发 CORS 预检；Worker 那边不挑":"是 sendBeacon 的默認類型，不觸發 CORS 預檢；Worker 那邊不挑","超级学习引擎会慢慢摸清你的用词、你常提的名字和你的口音。学到的东西全留在你自己电脑里":"超級學習引擎會慢慢摸清你的用詞、你常提的名字和你的口音。學到的東西全留在你自己電腦裏","请简单说明合作或投资意向（投放、代理、投资、集成等），我们会尽快回复。内容会直接发到":"請簡單説明合作或投資意向（投放、代理、投資、集成等），我們會儘快回復。內容會直接發到","照片、名字，还有名字背后的故事 —— 集中安放在一处，而不是散落在手机各个角落":"照片、名字，還有名字背後的故事 —— 集中安放在一處，而不是散落在手機各個角落","智能拼音 9 键 · 拼音 26 键 · 英文 QWERTY · 手写输入":"智能拼音 9 鍵 · 拼音 26 鍵 · 英文 QWERTY · 手寫輸入","识别全在你自己的电脑内部完成。录音不上传，原文不上传 —— 断了网照样能用":"識別全在你自己的電腦內部完成。錄音不上傳，原文不上傳 —— 斷了網照樣能用","照片 · 故事 · 族谱 · 家族时间线 —— 全部留在你自己的设备里":"照片 · 故事 · 族譜 · 家族時間線 —— 全部留在你自己的設備裏","隐私保护与数据安全：语音和打字只留在你的手机与电脑里，不上传、不外发":"私隱保護與數據安全：語音和打字只留在你的手機與電腦裏，不上傳、不外發","你说的每一句话都绝不上传绝不外发，所有数据锁在你自己的电脑，隐私第一":"你説的每一句話都絕不上傳絕不外發，所有數據鎖在你自己的電腦，私隱第一","语音转文字和拼音打字都在手机本机完成，键盘本身不联网，也不放广告。":"語音轉文字和拼音打字都在手機本機完成，鍵盤本身不連網，也不放廣告。","多语种语音混合说 · 超级学习引擎 · 全新 Aria 玻璃皮肤":"多語種語音混合說 · 超級學習引擎 · 全新 Aria 玻璃皮膚","渐变底边严格对齐「选择版本」上方那根线：不写死高度，按实际位置算":"漸變底邊嚴格對齊「選擇版本」上方那根線：不寫死高度，按實際位置算","中文、英文、粤语混着说也跟得上。还顺带给你英文键盘和拼音输入法":"中文、英文、粵語混着説也跟得上。還順帶給你英文鍵盤和拼音輸入法","方案 4：按钮不再说含糊的「立即下载」，明确说清下的是哪一档":"方案 4：按鈕不再説含糊的「立即下載」，明確説清下的是哪一檔","智能中文（普通话 / 粤语）· 智能英文及多语种离线语音输入":"智能中文（普通話 / 粵語）· 智能英文及多語種離線語音輸入","智能离线输入法 · 所有原始聊天数据不上传 · 保护隐私":"智能離線輸入法 · 所有原始聊天數據不上傳 · 保護私隱","三个版本能力不同 —— 有的打勾，没有的打横线，一眼看完":"三個版本能力不同 —— 有的打勾，沒有的打橫線，一眼看完","Aria输入法的最大的特点是聊天数据不上传,保护隐私.":"Aria輸入法的最大的特點是聊天數據不上傳,保護私隱.","智能拼音 26 键 · 智能英文 QWERTY 键盘":"智能拼音 26 鍵 · 智能英文 QWERTY 鍵盤","只发送你写的这段文字，不会附带录音、原文、日志或截图":"只發送你寫的這段文字，不會附帶錄音、原文、日誌或截圖","退到 keepalive fetch，同样不等结果":"退到 keepalive fetch，同樣不等結果","侧栏文字跟着语言走（之前英文状态下还是中文，是错的":"側欄文字跟着語言走（之前英文狀態下還是中文，是錯的","最新功能优先，可能不稳定。适合愿意帮我们一起试的人":"最新功能優先，可能不穩定。適合願意幫我們一起試的人","AI 帮我回复 · AI 帮我吵架 · 多语回复":"AI 幫我回覆 · AI 幫我吵架 · 多語回覆","例如：在飞书里说完话，文字上屏后光标跳到了行首":"例如：在飛書裏説完話，文字上屏後光標跳到了行首","在本地把声音变成文字，让表达保持在你的控制之下":"在本地把聲音變成文字，讓表達保持在你的控制之下","22 种界面语言本地化 · Aria 玻璃皮肤":"22 種界面語言本地化 · Aria 玻璃皮膚","官网免费下载 · 也可选内测版或 Max 版":"官網免費下載 · 也可選內測版或 Max 版","例如：我们想在某平台做联合推广，预算和排期是":"例如：我們想在某平台做聯合推廣，預算和排期是","中英混说 · 一句话里换语言，不用切输入法":"中英混説 · 一句話裏換語言，不用切輸入法","输入法的 Free 包还没出（内测包正在打":"輸入法的 Free 包還沒出（內測包正在打","照片、故事与族谱，安静地存在你自己的设备里":"照片、故事與族譜，安靜地存在你自己的設備裏","用专属文案（没定义就回落到通用文案）；方案":"用專屬文案（沒定義就回落到通用文案）；方案","世界首款聚焦隐私与数据安全的纯离线输入法":"世界首款聚焦私隱與數據安全的純離線輸入法","三个版本能力不同，勾表示有，横线表示没有":"三個版本能力不同，勾表示有，橫線表示沒有","跟着语言走（之前上面英文下面中文，是错的":"跟着語言走（之前上面英文下面中文，是錯的","输入法的 Pro 包还没出（内测包正在打":"輸入法的 Pro 包還沒出（內測包正在打","基础能力 · 免费版与 Max 版均包含":"基礎能力 · 免費版與 Max 版均包含","智能英文语音输入 · 智能中文语音输入":"智能英文語音輸入 · 智能中文語音輸入","免费版请通过 App Store 获取":"免費版請通過 App Store 獲取","更高精度的本地语音识别（Max 解锁":"更高精度的本地語音識別（Max 解鎖","自动发送还没接通，这条内容没有被送出":"自動發送還沒接通，這條內容沒有被送出","浏览端 —— 在新窗口按该宽度预览":"瀏覽端 —— 在新窗口按該寬度預覽","中英混说与多语言混说，不用切输入法":"中英混說與多語言混說，不用切輸入法","一次买断 · 永久有效 · 无订阅":"一次買斷 · 永久有效 · 無訂閱","Aria输入法 iPhone 版":"Aria Magic Voice","Aria Magic Voice":"Aria Magic Voice","先祖在上，保佑血脉后代平安与健康":"先祖在上，保佑血脈後代平安與健康","自动润色（Max 解锁，可选开启":"自動潤色（Max 解鎖，可選開啓","禁止 javascript 链接":"禁止 javascript 連結","越用越懂你，常用词与口音自动适应":"越用越懂你，常用詞與口音自動適應","免费版请通过 华为应用市场 获取":"免費版請通過 華為應用市場 獲取","三个渠道内容相同，就近选择即可":"三個渠道內容相同，就近選擇即可","自动润色 · 口语直接变书面语":"自動潤色 · 口語直接變書面語","三个版本内容不同，按需要选一个":"三個版本內容不同，按需要選一個","抱歉，这是我们的问题，不是你的":"抱歉，這是我們的問題，不是你的","前往 App Store 下载":"前往 App Store 下載","进阶能力 · 仅 Max 解锁":"進階能力 · 僅 Max 解鎖","自动过滤口头禅，按词表精准纠错":"自動過濾口頭禪，按詞表精準糾錯","在 App Store 下载":"在 App Store 下載","发送失败了（网络或服务端问题":"發送失敗了（網絡或服務端問題","让思念的家人有一个安静的港湾":"讓思念的家人有一個安靜的港灣","解锁全部能力，付一次长期使用":"解鎖全部能力，付一次長期使用","让思念的家人静静的留在您身边":"讓思念的家人靜靜的留在您身邊","超级学习引擎 · 越用越懂你":"超級學習引擎 · 越用越懂你","已发送，谢谢！我们会尽快回复":"已發送，謝謝！我們會儘快回復","更准的离线转写，嘈杂环境更稳":"更準的離線轉寫，嘈雜環境更穩","超级学习引擎（Max 解锁":"超級學習引擎（Max 解鎖","这个浏览器不支持切换浏览端":"這個瀏覽器不支持切換瀏覽端","留在这台手机，绝不上传云端":"留在這台手機，絕不上傳雲端","已发送，谢谢！这个窗口将在":"已發送，謝謝！這個窗口將在","中英混说，商务场景想说就说":"中英混説，商務場景想説就説","口语一键变书面语，可选开启":"口語一鍵變書面語，可選開啟","语音与打字直接输出繁體中文":"語音與打字直接輸出繁體中文","官网下载，核心功能免费用":"官網下載，核心功能免費用","超级学习引擎，越说越懂你":"超級學習引擎，越説越懂你","请手动复制文本框里的内容":"請手動複製文本框裏的內容","版正在收尾，很快就能下载":"版正在收尾，很快就能下載","秒后关闭，也可以点「关闭":"秒後關閉，也可以點「關閉","macOS 26 或更新":"macOS 26 或更新","留在本机，绝不上传云端":"留在本機，絕不上傳雲端","语音输入 · 实时上屏":"語音輸入 · 實時上屏","自动润色 · 可选开启":"自動潤色 · 可選開啓","更高精度的本地语音识别":"更高精度的本地語音識別","族谱，承载着家族的记忆":"族譜，承載着家族的記憶","超级学习 · 越用越准":"超級學習 · 越用越準","¥100 · 一次买断":"¥100 · 一次買斷","口水词过滤与词表纠错":"口水詞過濾與詞表糾錯","内容还在框里，没有丢":"內容還在框裏，沒有丟","选择一个适合你的版本":"選擇一個適合你的版本","更高精度本地语音识别":"更高精度本地語音識別","从未远去 从未忘记":"從未遠去 從未忘記","语音输入，保持私密":"語音輸入，保持私密","内容已复制到剪贴板":"內容已複製到剪貼板","原始语音与聊天原文":"原始語音與聊天原文","打造最准确的输入法":"打造最準確的輸入法","占位 IP，不可用":"佔位 IP，不可用","不限家庭成员数量":"不限家庭成員數量","审核上架的稳定版":"審核上架的穩定版","不能使用相对地址":"不能使用相對地址","优先体验最新功能":"優先體驗最新功能","被拒（少数浏览器":"被拒（少數瀏覽器","华为应用市场下载":"華為應用市場下載","免费版备用渠道：":"免費版備用渠道：","Aria输入法":"Aria Magic Voice","永远走通用文案":"永遠走通用文案","家族记忆与族谱":"家族記憶與族譜","把家人留在身边":"把家人留在身邊","抢先体验新功能":"搶先體驗新功能","电子遗嘱资料夹":"電子遺囑資料夾","简体转繁體输出":"簡體轉繁體輸出","记录家人与照片":"記錄家人與照片","AI 自动润色":"AI 自動潤色","不限使用时长":"不限使用時長","表单接线缺失":"表單接線缺失","最新功能优先":"最新功能優先","遇到什么问题":"遇到什麼問題","云同步与备份":"雲同步與備份","全局语音唤起":"全局語音喚起","链接里有空白":"連結裏有空白","审核的稳定版":"審核的穩定版","链接还未配置":"連結還未配置","解锁全部能力":"解鎖全部能力","两段，源记成":"兩段，源記成","购买 Max":"購買 Max","官网高速下载":"官網高速下載","超级学习引擎":"超級學習引擎","切换到深色":"切換到深色","下载内测版":"下載內測版","能力分档为":"能力分檔為","直接选版本":"直接選版本","切换到浅色":"切換到淺色","AI 秘书":"AI 秘書","亲人纪念":"親人紀念","宠物纪念":"寵物紀念","前往官网":"前往官網","哈哈资讯":"哈哈資訊","立即下载":"立即下載","简体中文":"簡體中文","问题反馈":"問題反饋","链接为空":"連結為空","隐私模式":"私隱模式","用户反馈":"用户反饋","收起侧栏":"收起側欄","中国大陆":"中國大陸","麻烦发到":"麻煩發到","界面语言":"界面語言","族谱视图":"族譜視圖","即将开放":"即將開放","家庭族谱":"家庭族譜","下载来源":"下載來源","即将上线":"即將上線","语音输入":"語音輸入","商务合作":"商務合作","百度网盘":"百度網盤","选择版本":"選擇版本","展开侧栏":"展開側欄","一次买断":"一次買斷","官网下载":"官網下載","魔法猫":"魔法貓","稳定版":"穩定版","无订阅":"無訂閱","记住我":"記住我","已上线":"已上線","浏览端":"瀏覽端","关注我":"關注我","免费版":"免費版","电脑端":"電腦端","输入法":"輸入法","手机端":"手機端","内测版":"內測版","关闭":"關閉","复制":"複製","编辑":"編輯","润色":"潤色","赞助":"贊助","购买":"購買","发送":"發送","免费":"免費","下载":"下載","官网":"官網","我们":"我們"};
 Object.assign(HANT,{'智能拼音 9/26 键 · 五笔 86 · 小鹤双拼 · 笔画 · 繁体仓颉 · 繁体注音 · 21 种语言 26 款离线键盘':'智能拼音 9/26 鍵 · 五筆 86 · 小鶴雙拼 · 筆畫 · 繁體倉頡 · 繁體注音 · 21 種語言 26 款離線鍵盤','官网':'官網','用户反馈':'用戶反饋','用户':'用戶','反馈':'反饋','浏览器':'瀏覽器','跟随':'跟隨','支持 普通话 / 粤语 / 英语语音识别 · 中英及多语言混说 · 简体拼音 · 繁体仓颉 · 繁体注音 · 英文输入':'支持 普通話 / 粵語 / 英語語音識別 · 中英及多語言混説 · 簡體拼音 · 繁體倉頡 · 繁體注音 · 英文輸入','智能中文（普通话 / 粤语）· 智能英文语音输入':'智能中文（普通話 / 粵語）· 智能英文語音輸入','智能简体拼音 · 繁体仓颉 · 繁体注音 · 英文 QWERTY 键盘':'智能簡體拼音 · 繁體倉頡 · 繁體注音 · 英文 QWERTY 鍵盤','中英混说与多语言混说 · 一句话里中英粤无缝切换，不用切输入法':'中英混説與多語言混説 · 一句話裏中英粵無縫切換，不用切輸入法','中英粤与多语言混说，商务场景想说就说':'中英粵與多語言混説，商務場景想説就説','普通话、粤语、英语与多语言混着说也跟得上。同时内置简体拼音、繁体仓颉、繁体注音与英文输入法。':'普通話、粵語、英語與多語言混着説也跟得上。同時內置簡體拼音、繁體倉頡、繁體注音與英文輸入法。','跨平台离线语音输入法':'跨平台離線語音輸入法','你的原始聊天记录绝对不上传云端，锁定在你自己的电脑中，隐私保障拉满。超级学习引擎让输入法越用越懂你，越用越准确。':'你的原始聊天記錄絕對不上傳雲端，鎖定在你自己的電腦中，私隱保障拉滿。超級學習引擎讓輸入法越用越懂你，越用越準確。','全平台支持 Mac / Windows / iOS / Android / HarmonyOS · 20 种语言 · 26 款离线键盘 · 多语种语音混说 · 断网可用 · 超级学习引擎 · Aria 玻璃皮肤':'全平台支持 Mac / Windows / iOS / Android / HarmonyOS · 20 種語言 · 26 款離線鍵盤 · 多語種語音混說 · 斷網可用 · 超級學習引擎 · Aria 玻璃皮膚','全平台支持 Mac / Windows / iOS / Android / HarmonyOS · 20 种语言、26 款离线键盘':'全平台支持 Mac / Windows / iOS / Android / HarmonyOS · 20 種語言、26 款離線鍵盤','HarmonyOS 5.0 或更新（鸿蒙手机 · 平板 · 鸿蒙电脑）':'HarmonyOS 5.0 或更新（鴻蒙手機 · 平板 · 鴻蒙電腦）','Aria输入法 HarmonyOS 版':'Aria Magic Voice HarmonyOS 版','语音转文字与五笔 86、小鹤双拼、拼音、笔画打字均在本机完成，适配鸿蒙手机、平板与鸿蒙电脑，键盘本身不上传聊天数据，也不放广告。':'語音轉文字與五筆 86、小鶴雙拼、拼音、筆畫打字均在本機完成，適配鴻蒙手機、平板與鴻蒙電腦，鍵盤本身不上傳聊天數據，也不放廣告。','华为应用市场（AppGallery）· 免费下载，含 7 天全功能免费试用；Aria Max 月订阅或一次买断，价格以华为应用市场为准 · 需要 HarmonyOS 5.0 或更新':'華為應用市場（AppGallery）· 免費下載，含 7 天全功能免費試用；Aria Max 月訂閱或一次買斷，價格以華為應用市場為準 · 需要 HarmonyOS 5.0 或更新','了解更多':'了解更多'});
 const HANT_KEYS=Object.keys(HANT).sort((a,b)=>b.length-a.length);
 function toHant(t){ for(const k of HANT_KEYS){ if(t.indexOf(k)>=0) t=t.split(k).join(HANT[k]); } return t; }
