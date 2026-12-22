@@ -1,0 +1,56 @@
+{
+  "schema": "ARIA_WEBSITE_VERSIONS_V1",
+  "updatedAt": "2026-12-22T21:26:17+08:00",
+  "platforms": {
+    "win": {
+      "version": "v20.131",
+      "cards": [
+        "v20.131",
+        "v20.131",
+        "v20.131"
+      ],
+      "officialUrl": "downloads.ariamagicvoice.com/releases/aria/windows/20.131/Aria.Magic.Voice.v20.131.exe",
+      "githubUrl": "github.com/andywu1206/aria-magic-voice-download/releases/download/aria-windows-v20.131-free/Aria.Magic.Voice.v20.131.exe",
+      "storeUrl": "apps.microsoft.com/detail/9NMW7BL4V6N3"
+    },
+    "mac": {
+      "version": "v90.950",
+      "cards": [
+        "v90.950",
+        "v90.950",
+        "v90.950"
+      ],
+      "officialUrl": "github.com/andywu1206/aria-magic-voice-download/releases/download/aria-magic-voice-mac-v90.950-free/AriaMagicVoice_Free_Website_v90.950.dmg",
+      "githubTagUrl": "github.com/andywu1206/aria-magic-voice-download/releases/tag/aria-magic-voice-mac-v90.950-free"
+    },
+    "and": {
+      "version": "v10.757",
+      "cards": [
+        "v10.757",
+        "v10.757",
+        "v10.757"
+      ],
+      "officialUrl": "downloads.ariamagicvoice.com/releases/aria/android/10.757/AriaInputMethod-Android-v10.757.apk",
+      "githubUrl": "github.com/andywu1206/aria-magic-voice-download/releases/download/aria-android-v10.757-free/AriaInputMethod-Android-v10.757.apk"
+    },
+    "ios": {
+      "version": "v1.0.124",
+      "cards": [
+        "v1.0.124",
+        "v1.0.124",
+        "v1.0.124"
+      ],
+      "appStoreCnUrl": "https://apps.apple.com/cn/app/aria%E8%BE%93%E5%85%A5%E6%B3%95/id6819769588",
+      "appStoreUsUrl": "https://apps.apple.com/us/app/aria%E8%BE%93%E5%85%A5%E6%B3%95/id6819769588"
+    },
+    "hm": {
+      "version": "v5.0.158",
+      "cards": [
+        "v5.0.158",
+        "v5.0.158",
+        "v5.0.158"
+      ],
+      "appGalleryUrl": "https://appgallery.huawei.com/app/detail?id=com.ariamagicvoice.hm"
+    }
+  }
+}

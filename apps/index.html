@@ -278,18 +278,18 @@ body.dark{--line-soft:rgba(255,255,255,.07)}
 @media(max-width:720px){.mqv{min-height:0}}
 
 .ccard{border:1px solid var(--line-soft);border-radius:16px;background:var(--card);padding:24px 22px;
-  display:grid;grid-template-rows:32px 34px 52px 44px 20px auto;transition:.2s}
+  display:grid;grid-template-rows:minmax(32px,auto) minmax(34px,auto) minmax(52px,auto) minmax(44px,auto) minmax(20px,auto) 1fr;transition:.2s}
 
-.ccard.hasbeta{grid-template-rows:32px 34px 52px auto 20px auto}
-[data-v="6"] .ccard.hasbeta{grid-template-rows:32px 34px 52px auto 20px auto}
+.ccard.hasbeta{grid-template-rows:minmax(32px,auto) minmax(34px,auto) minmax(52px,auto) auto minmax(20px,auto) 1fr}
+[data-v="6"] .ccard.hasbeta{grid-template-rows:minmax(32px,auto) minmax(34px,auto) minmax(52px,auto) auto minmax(20px,auto) 1fr}
 .ccard:hover{border-color:var(--line)}
 .ccard.on{border-color:color-mix(in srgb,var(--ink) 62%,transparent);
   box-shadow:0 8px 26px -12px rgba(0,0,0,.22)}
-.cname{font:600 21px/1 var(--font);color:var(--ink);letter-spacing:-.01em;
-  display:flex;align-items:center;gap:8px}
+.cname{font:600 21px/1.18 var(--font);color:var(--ink);letter-spacing:-.01em;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 
-.cbadge{height:20px;padding:0 8px;display:inline-flex;align-items:center;border-radius:999px;
-  font:600 11px/1 var(--font);background:var(--sel);color:var(--ink2)}
+.cbadge{height:20px;padding:0 8.5px;display:inline-flex;align-items:center;border-radius:999px;
+  font:600 11.5px/1 var(--font);font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0;background:var(--sel);color:var(--ink2)}
 .csub{font:400 13px/1.3 var(--font);color:var(--ink2);align-self:center}
 .plocki{font-weight:700;color:var(--ink)}
 @media (min-width:900px){.plocki{white-space:nowrap}}
@@ -337,6 +337,7 @@ body.dark .cbeta .s.unavailable{border-color:rgba(255,255,255,.16);background:rg
 .csrc b{font-weight:500;color:var(--ink);cursor:pointer}
 .csrc b:hover{text-decoration:underline}
 .clist{margin-top:16px;padding-top:16px;border-top:1px solid var(--line-soft);display:grid;gap:11px}
+.ccard>.clist{grid-row:6;align-content:start}
 .clist .li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:9px;align-items:start;
   font:400 13px/1.45 var(--font)}
 .clist .li i{font-style:normal;text-align:center;line-height:1.45}
@@ -407,7 +408,7 @@ body.dark [data-v="6"] .ccard{border-color:rgba(255,255,255,.095)}
 
 [data-v="6"] .cbtn{border-radius:10px}
 
-[data-v="6"] .ccard{grid-template-rows:32px 34px 52px 44px 20px auto}
+[data-v="6"] .ccard{grid-template-rows:minmax(32px,auto) minmax(34px,auto) minmax(52px,auto) minmax(44px,auto) minmax(20px,auto) 1fr}
 
 .sbtoggle{display:none}
 
@@ -650,8 +651,8 @@ body:has(.app[data-v="9"]){padding:0;background:var(--page)}
   [data-v="9"] .cmp{padding:10px 18px 36px 68px}
   [data-v="9"] .cmp h2{font-size:24px}
   [data-v="9"] .cgrid{grid-template-columns:1fr;gap:14px;margin-top:16px}
-  [data-v="9"] .ccard{padding:20px 18px;grid-template-rows:30px 32px 48px 42px 18px auto;border-radius:14px}
-  [data-v="9"] .ccard.hasbeta{grid-template-rows:30px 32px 48px auto 18px auto}
+  [data-v="9"] .ccard{padding:20px 18px;grid-template-rows:minmax(30px,auto) minmax(32px,auto) minmax(48px,auto) minmax(42px,auto) minmax(18px,auto) 1fr;border-radius:14px}
+  [data-v="9"] .ccard.hasbeta{grid-template-rows:minmax(30px,auto) minmax(32px,auto) minmax(48px,auto) auto minmax(18px,auto) 1fr}
   [data-v="9"] .cname{font-size:22px}
   [data-v="9"] .cprice{font-size:38px}
   [data-v="9"] .cbeta .s{grid-template-columns:18px minmax(0,1fr) auto;padding:8px 9px;gap:8px}
@@ -988,6 +989,8 @@ const ICO={
  bd:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 11.9A2.9 2.9 0 0 1 4.2 6.2a4 4 0 0 1 7.7-1 3.1 3.1 0 0 1-.4 6.7"/><path d="M8 8.1v4.6M6.3 11l1.7 1.7L9.7 11"/></svg>',
  tf:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13.6 12a1 1 0 0 1-.9 1.5H3.3a1 1 0 0 1-.9-1.5L8 1.8Z"/><path d="M8 6.2v3.1M8 11.3h.01"/></svg>'};
 
+/*ARIA_VERSIONS_BAKED_START*/const ARIA_PLAT_VERS={"win":{"ver":"v20.131","cards":["v20.131","v20.131","v20.131"]},"mac":{"ver":"v90.950","cards":["v90.950","v90.950","v90.950"]},"and":{"ver":"v10.757","cards":["v10.757","v10.757","v10.757"]},"ios":{"ver":"v1.0.124","cards":["v1.0.124","v1.0.124","v1.0.124"]},"hm":{"ver":"v5.0.158","cards":["v5.0.158","v5.0.158","v5.0.158"]}};/*ARIA_VERSIONS_BAKED_END*/
+function ariaCardVer(plat,idx,fb){if(cur!=='aria')return fb;const p=ARIA_PLAT_VERS[plat];return (p&&((p.cards&&p.cards[idx])||p.ver))||fb;}
 const VER_AND={
   beta:[{n:'官网',u:'downloads.ariamagicvoice.com/releases/aria/android/10.757/AriaInputMethod-Android-v10.757.apk',i:'official'},{n:'GitHub',u:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-android-v10.757-free/AriaInputMethod-Android-v10.757.apk',i:'gh'}],
   free:'downloads.ariamagicvoice.com/releases/aria/android/10.757/AriaInputMethod-Android-v10.757.apk', pro:'ariamagicvoice.com/aria/pay-android.html', price:'$19.99'};
@@ -1282,7 +1285,7 @@ function renderCompare(){
 
   const VX  = WIN ? VER_WIN : (AND ? VER_AND : VER[cur]);
   const directSource={n:lang==='zh'?'官网':'Website',
-    u:({win:'downloads.ariamagicvoice.com/releases/aria/windows/20.131/Aria.Magic.Voice.v20.131.exe',and:'downloads.ariamagicvoice.com/releases/aria/android/10.757/AriaInputMethod-Android-v10.757.apk',mac:'github.com/andywu1206/aria-magic-voice-download/releases/download/aria-magic-voice-mac-v90.950-free/AriaMagicVoice_Free_Website_v90.950.dmg'})[curPlat]||'',
+    u:({win:VER_WIN.free,and:VER_AND.free,mac:VER.aria&&VER.aria.free})[curPlat]||'',
     i:'official',fast:true};
   const hasDirect=cur==='aria'&&!!directSource.u;
   const betaSources=hasDirect?[directSource,...(VX.beta||[]).filter(b=>b.i!=='official'&&b.n!=='官网'&&b.n!=='Website')]:VX.beta;
@@ -1362,10 +1365,11 @@ function renderCompare(){
         ?`<a class="cbtn" href="${E(url)}" target="_blank" rel="noopener" data-track="aria:${curPlat}-${k}">${E(btxt)}</a>`
         :`<span class="cbtn soon" aria-disabled="true" data-future-href="${E(url)}">${E(btxt)}</span>`;
       return `<div class="ccard${k===(HM?0:1)?' on':''}">
-      <div class="cname"><span>${E(d[0])}</span><span class="cbadge">${E(d[1])}</span></div>
+      <div class="cname"><span>${E(d[0])}</span><span class="cbadge" data-noloc="1">${E(ariaCardVer(curPlat,k,d[1]))}</span></div>
       <div class="csub">${E(d[2])}</div>
       <div class="cprice"><span>${zh?'免费':'Free'}</span></div>
       ${btn}
+      <div class="csrc"></div>
       <div class="clist">${RR.map(r=>`<div class="li y"><i>✓</i><span>${E(r[0])}</span></div>`).join('')}</div></div>`;}).join('');
     const pg=HM?'/aria/harmonyos.html':'/aria/ios.html';
     $('#cn').innerHTML=(zh?(HM?'需要 HarmonyOS 5.0 或更新（鸿蒙手机 · 平板 · 鸿蒙电脑）· ':'需要 iOS 17 或更新 · ')+'<a href="'+pg+'">了解更多 →</a>'
@@ -1409,7 +1413,7 @@ function renderCompare(){
       mainBad=!!mainProblem,
       mainOff=mainPh||mainBad;
     return `<div class="ccard${i===1?' on':''}${beta?' hasbeta':''}">
-      <div class="cname"><span>${E(c.n)}</span><span class="cbadge">${E(c.b)}</span></div>
+      <div class="cname"><span>${E(c.n)}</span><span class="cbadge"${cur==='aria'?' data-noloc="1"':''}>${E(ariaCardVer(curPlat,i,c.b))}</span></div>
       <div class="csub">${E(c.s)}</div>
       <div class="cprice"><span>${E(p)}</span>${c.pu?`<u>${E(c.pu)}</u>`:''}</div>
       ${beta||`<${mainOff?'span':'a'} class="cbtn${mainPh?' soon':''}${mainBad?' unavailable':''}"${mainOff?' aria-disabled="true"':''}`+
@@ -2025,6 +2029,47 @@ if(typeof Paddle!=='undefined'){
   }catch(_){}
 }
 render();
+function applyAriaVersionsManifest(m){
+  if(!m||m.schema!=='ARIA_WEBSITE_VERSIONS_V1'||!m.platforms)return false;
+  let changed=false;
+  const P=m.platforms;
+  for(const k of ['win','mac','and','ios','hm']){
+    const s=P[k]; if(!s||!s.version)continue;
+    const cards=Array.isArray(s.cards)&&s.cards.length?s.cards:[s.version,s.version,s.version];
+    const prev=ARIA_PLAT_VERS[k];
+    if(!prev||prev.ver!==s.version||JSON.stringify(prev.cards)!==JSON.stringify(cards)){
+      ARIA_PLAT_VERS[k]={ver:s.version,cards:cards}; changed=true;
+    }
+  }
+  if(P.and){
+    if(P.and.officialUrl&&VER_AND.free!==P.and.officialUrl){VER_AND.free=P.and.officialUrl;changed=true;}
+    if(VER_AND.beta){
+      const b0=VER_AND.beta.find(x=>x.i==='official'); if(b0&&P.and.officialUrl&&b0.u!==P.and.officialUrl){b0.u=P.and.officialUrl;changed=true;}
+      const b1=VER_AND.beta.find(x=>x.i==='gh'); if(b1&&P.and.githubUrl&&b1.u!==P.and.githubUrl){b1.u=P.and.githubUrl;changed=true;}
+    }
+  }
+  if(P.win){
+    if(P.win.officialUrl&&VER_WIN.free!==P.win.officialUrl){VER_WIN.free=P.win.officialUrl;changed=true;}
+    if(VER_WIN.beta){
+      const b0=VER_WIN.beta.find(x=>x.i==='official'); if(b0&&P.win.officialUrl&&b0.u!==P.win.officialUrl){b0.u=P.win.officialUrl;changed=true;}
+      const b1=VER_WIN.beta.find(x=>x.i==='ms'); if(b1&&P.win.storeUrl&&b1.u!==P.win.storeUrl){b1.u=P.win.storeUrl;changed=true;}
+      const b2=VER_WIN.beta.find(x=>x.i==='gh'); if(b2&&P.win.githubUrl&&b2.u!==P.win.githubUrl){b2.u=P.win.githubUrl;changed=true;}
+    }
+  }
+  if(P.mac&&VER.aria){
+    if(P.mac.officialUrl&&VER.aria.free!==P.mac.officialUrl){VER.aria.free=P.mac.officialUrl;changed=true;}
+    if(VER.aria.beta&&VER.aria.beta[0]&&P.mac.githubTagUrl&&VER.aria.beta[0].u!==P.mac.githubTagUrl){VER.aria.beta[0].u=P.mac.githubTagUrl;changed=true;}
+  }
+  return changed;
+}
+function syncAriaVersionsManifest(){
+  if(location.protocol!=='http:'&&location.protocol!=='https:')return;
+  fetch('/apps/versions.json?t='+Math.floor(Date.now()/60000),{cache:'no-store'})
+    .then(r=>r.ok?r.json():null)
+    .then(m=>{if(applyAriaVersionsManifest(m)){renderCompare();applyLocaleText();}})
+    .catch(()=>{});
+}
+syncAriaVersionsManifest();
 
 if(cur==='rm'){$$('.item').forEach(i=>i.classList.remove('on'));$$('.item[data-app="rm"]').forEach(i=>i.classList.add('on'));}
 </script>
