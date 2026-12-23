@@ -2,30 +2,79 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; connect-src 'self' https://*.ariamagicvoice.com https://*.paddle.com https://magicvoice-webhook.andywu1206.workers.dev https://magicvoice-webhook.aria-magic.workers.dev; frame-src 'self' https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.paddle.com">
 <title>Page Not Found — Aria Magic Voice</title>
 <meta name="description" content="Page not found — Aria Magic Voice">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#0071e3',
-            'primary-hover': '#0077ED',
-            bgLight: '#f5f5f7',
-            textMain: '#1d1d1f',
-            textMuted: '#6e6e73',
-          },
-          fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Arial', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<script src="https://unpkg.com/@phosphor-icons/web"></script>
+<style id="aria-tailwind-static">
+/* Self-contained Tailwind v3 static build (zero external CDN / zero supply-chain risk) */
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif}
+body{margin:0;line-height:inherit}
+hr{height:0;color:inherit;border-top-width:1px}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:inherit}
+b,strong{font-weight:bolder}
+code,kbd,samp,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:1em}
+small{font-size:80%}
+button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+button,select{text-transform:none}
+button,[type='button'],[type='reset'],[type='submit']{-webkit-appearance:button;background-color:transparent;background-image:none}
+blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}
+fieldset{margin:0;padding:0}
+legend{padding:0}
+ol,ul,menu{list-style:none;margin:0;padding:0}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+button,[role="button"]{cursor:pointer}
+:disabled{cursor:default}
+img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}
+img,video{max-width:100%;height:auto}
+[hidden]{display:none}
+input{appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0;padding:.5rem .75rem;font-size:1rem;line-height:1.5rem}
+input:focus{outline:2px solid transparent;outline-offset:2px}
+.ph{display:inline-flex;align-items:center;justify-content:center;line-height:1;font-style:normal}
+.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.font-sans{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Noto Sans SC","Helvetica Neue",Arial,sans-serif}
+.font-medium{font-weight:500}
+.font-bold{font-weight:700}
+.no-underline{text-decoration-line:none}
+.tracking-tight{letter-spacing:-0.025em}
+.leading-relaxed{line-height:1.625}
+.text-\[11px\]{font-size:11px}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-8xl{font-size:6rem;line-height:1}
+.text-center{text-align:center}
+.text-white{color:#ffffff}
+.text-textMain{color:#1d1d1f}
+.text-textMuted{color:#6e6e73}
+.text-\[\#6e6e73\]{color:#6e6e73}
+.text-gray-200{color:#e5e7eb}
+.bg-bgLight{background-color:#f5f5f7}
+.bg-primary{background-color:#0071e3}
+.rounded-full{border-radius:9999px}
+.inline-block{display:inline-block}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.items-center{align-items:center}
+.justify-center{justify-content:center}
+.min-h-screen{min-height:100vh}
+.max-w-md{max-width:28rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.px-8{padding-left:2rem;padding-right:2rem}
+.py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+.py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}
+.space-y-6 > :not([hidden]) ~ :not([hidden]){margin-top:1.5rem;margin-bottom:0px}
+.hover\:bg-primary-hover:hover{background-color:#0077ED}
+.active\:scale-\[0\.97\]:active{transform:scale(0.97)}
+.active\:brightness-90:active{filter:brightness(.9)}
+</style>
+<style id="aria-global-press-state">button:not(:disabled):not([aria-disabled="true"]):active,a:active,[role="button"]:not([aria-disabled="true"]):active,.btn:not(:disabled):not([aria-disabled="true"]):active{scale:0.97;filter:brightness(.86)}button,a,[role="button"],.btn{transition:scale .06s ease,filter .06s ease}</style>
 </head>
 <body class="bg-bgLight text-textMain font-sans antialiased min-h-screen flex flex-col">
 

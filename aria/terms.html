@@ -11,13 +11,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; connect-src 'self' https://*.ariamagicvoice.com https://*.paddle.com https://magicvoice-webhook.andywu1206.workers.dev https://magicvoice-webhook.aria-magic.workers.dev; frame-src 'self' https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.paddle.com">
 <title>Terms of Service — Aria Magic Voice</title>
 <meta name="description" content="Aria Magic Voice Terms of Service. Local AI speech-to-text for macOS.">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+SC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
 <style>
+.ph{display:inline-flex;align-items:center;line-height:1;font-style:normal}
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -269,6 +269,7 @@ body {
   .footer-links { flex-direction: column; gap: 12px; }
 }
 </style>
+<style id="aria-global-press-state">button:not(:disabled):not([aria-disabled="true"]):active,a:active,[role="button"]:not([aria-disabled="true"]):active,.btn:not(:disabled):not([aria-disabled="true"]):active{scale:0.97;filter:brightness(.86)}button,a,[role="button"],.btn{transition:scale .06s ease,filter .06s ease}</style>
 </head>
 <body>
 
@@ -277,7 +278,7 @@ body {
 <!-- NAV -->
 <nav class="nav" aria-label="Primary navigation">
   <a href="./index.html" class="nav-brand">
-    <i class="ph ph-sparkle"></i>
+    <i class="ph ph-sparkle"><svg viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg></i>
     Aria <span class="brand-magic">Magic</span> Voice
   </a>
   <div class="lang-toggle">
@@ -502,7 +503,7 @@ body {
 <!-- FOOTER -->
 <footer class="footer">
   <div class="footer-brand">
-    <i class="ph ph-sparkle"></i>
+    <i class="ph ph-sparkle"><svg viewBox="0 0 256 256" fill="currentColor" width="1em" height="1em" aria-hidden="true" style="display:block;flex-shrink:0"><path d="M197.58,129.06,146,110l-19-51.62a15.92,15.92,0,0,0-29.88,0L78,110l-51.62,19a15.92,15.92,0,0,0,0,29.88L78,178l19,51.62a15.92,15.92,0,0,0,29.88,0L146,178l51.62-19a15.92,15.92,0,0,0,0-29.88ZM137,164.22a8,8,0,0,0-4.74,4.74L112,223.85,91.78,169A8,8,0,0,0,87,164.22L32.15,144,87,123.78A8,8,0,0,0,91.78,119L112,64.15,132.22,119a8,8,0,0,0,4.74,4.74L191.85,144ZM144,40a8,8,0,0,1,8-8h16V16a8,8,0,0,1,16,0V32h16a8,8,0,0,1,0,16H184V64a8,8,0,0,1-16,0V48H152A8,8,0,0,1,144,40ZM248,88a8,8,0,0,1-8,8h-8v8a8,8,0,0,1-16,0V96h-8a8,8,0,0,1,0-16h8V72a8,8,0,0,1,16,0v8h8A8,8,0,0,1,248,88Z"/></svg></i>
     Aria <span class="brand-magic">Magic</span> Voice
   </div>
   <div class="footer-copy">© 2026 Aria Magic Voice. All rights reserved.</div>

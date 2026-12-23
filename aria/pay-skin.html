@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; connect-src 'self' https://*.ariamagicvoice.com https://*.paddle.com https://magicvoice-webhook.andywu1206.workers.dev https://magicvoice-webhook.aria-magic.workers.dev; frame-src 'self' https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.paddle.com">
 <title>Aria 皮肤单套购买 · ¥20–¥30 / US$4.99–$6.99</title>
 <meta name="robots" content="noindex">
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <style>
   :root{--bg:#F4F3EF;--card:#FFFFFF;--ink:#1A1D24;--sub:#6E7585;--acc:#1A6DFF;--line:rgba(0,0,0,.08);}
   *{box-sizing:border-box}
@@ -194,20 +195,49 @@
     elWechatBox.style.display = "none";
   }
 
-  // 初始化 Paddle（单次初始化，回调动态读取 getSuccessUrl()，零闭包残影）
+  // 按需异步初始化 Paddle（零首屏 <head> 阻塞，微信二维码秒出；回调动态读取 getSuccessUrl()，零闭包残影）
   var paddleReady = false;
-  if (window.Paddle && typeof window.Paddle.Initialize === "function") {
-    try {
-      window.Paddle.Initialize({
-        token: "live_d7beb0bd4a366dacc86dcdc998f",
-        eventCallback: function(ev){
-          if (ev && ev.name === "checkout.completed") {
-            window.location.assign(getSuccessUrl());
+  var paddleLoadingCallbacks = null;
+  function initSkinPaddleOnce() {
+    if (paddleReady) return true;
+    if (window.Paddle && typeof window.Paddle.Initialize === "function") {
+      try {
+        window.Paddle.Initialize({
+          token: "live_d7beb0bd4a366dacc86dcdc998f",
+          eventCallback: function(ev){
+            if (ev && ev.name === "checkout.completed") {
+              window.location.assign(getSuccessUrl());
+            }
           }
-        }
-      });
-      paddleReady = true;
-    } catch (e) { paddleReady = false; }
+        });
+        paddleReady = true;
+      } catch (e) { paddleReady = false; }
+    }
+    return paddleReady;
+  }
+  function ensureSkinPaddle(cb) {
+    if (initSkinPaddleOnce() && window.Paddle && window.Paddle.Checkout) {
+      if (cb) cb(true);
+      return;
+    }
+    if (paddleLoadingCallbacks) {
+      if (cb) paddleLoadingCallbacks.push(cb);
+      return;
+    }
+    paddleLoadingCallbacks = cb ? [cb] : [];
+    var finish = function(ok) {
+      var list = paddleLoadingCallbacks || [];
+      paddleLoadingCallbacks = null;
+      if (ok) initSkinPaddleOnce();
+      for (var j = 0; j < list.length; j++) list[j](ok && paddleReady);
+    };
+    var timer = setTimeout(function(){ finish(false); }, 12000);
+    var s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.async = true;
+    s.onload = function(){ clearTimeout(timer); finish(true); };
+    s.onerror = function(){ clearTimeout(timer); finish(false); };
+    document.head.appendChild(s);
   }
 
   // 路由初始化：Mode A (有效付费) / Mode B (无参裸开) / Mode C (免费或未知编号)
@@ -248,12 +278,11 @@
     elToggleBtn.textContent = open ? "收起皮肤切换 ▴" : "切换其他付费皮肤 ▾";
   });
 
-  elPayBtn.addEventListener("click", function(){
-    if (isFreeMode || !currentTier || !currentTier.paddlePriceId) return;
-    if (!paddleReady || !window.Paddle || !window.Paddle.Checkout) {
-      elPayBtn.textContent = "Paddle 结账组件暂不可用，请使用下方微信付款或刷新重试";
-      return;
-    }
+  if (!isFreeMode && (qs.has("_ptxn") || qs.has("ptxn"))) {
+    setTimeout(function(){ ensureSkinPaddle(); }, 0);
+  }
+
+  function openSkinCheckoutNow() {
     try {
       window.Paddle.Checkout.open({
         items: [{ priceId: currentTier.paddlePriceId, quantity: 1 }],
@@ -269,6 +298,26 @@
     } catch (e) {
       elPayBtn.textContent = "Paddle 弹窗打开失败，请刷新或使用下方微信付款";
     }
+  }
+
+  elPayBtn.addEventListener("click", function(){
+    if (isFreeMode || !currentTier || !currentTier.paddlePriceId) return;
+    if (paddleReady && window.Paddle && window.Paddle.Checkout) {
+      openSkinCheckoutNow();
+      return;
+    }
+    var prevTxt = elPayBtn.textContent;
+    elPayBtn.disabled = true;
+    elPayBtn.textContent = "正在连接 Paddle 安全结账…";
+    ensureSkinPaddle(function(ok){
+      elPayBtn.disabled = false;
+      if (!ok || !paddleReady || !window.Paddle || !window.Paddle.Checkout) {
+        elPayBtn.textContent = "Paddle 结账组件暂不可用，请使用下方微信付款或刷新重试";
+        return;
+      }
+      elPayBtn.textContent = prevTxt;
+      openSkinCheckoutNow();
+    });
   });
 
   elCopyBtn.addEventListener("click", function(){
