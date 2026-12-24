@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/apps/i18n_extra.js?v=22lang_20261222b"></script>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; connect-src 'self' https://*.ariamagicvoice.com https://*.paddle.com https://magicvoice-webhook.andywu1206.workers.dev https://magicvoice-webhook.aria-magic.workers.dev; frame-src 'self' https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.paddle.com">
 <title>Harry App Store | i人洞府 · Remember Me · Aria Magic Voice</title>
@@ -832,6 +833,15 @@ body.dark #betaNav.item.beta .bm{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12
 }
 </style>
 <style id="aria-global-press-state">button:not(:disabled):not([aria-disabled="true"]):active,a:active,[role="button"]:not([aria-disabled="true"]):active,.btn:not(:disabled):not([aria-disabled="true"]):active{scale:0.97;filter:brightness(.86)}button,a,[role="button"],.btn{transition:scale .06s ease,filter .06s ease}</style>
+<style id="m-fix-390-vp">
+@media (max-width:760px){
+  main{grid-template-columns:minmax(0,1fr)!important}
+  .top,.hero{min-width:0!important;max-width:100%!important}
+  .hero{grid-template-columns:minmax(0,1fr)!important}
+  .copy,.lead,.desc,.hero img{min-width:0!important;max-width:100%!important}
+  .dlcnt{white-space:normal!important}
+}
+</style>
 </head>
 <body>
 
@@ -1940,7 +1950,7 @@ const DEV_ICON={
  pad:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="2.2" width="15.6" height="19.6" rx="2.4"/><path d="M11.1 19h1.8"/></svg>',
  ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.6" y="2.2" width="10.8" height="19.6" rx="2.6"/><path d="M10.7 4.7h2.6M11.1 19.2h1.8"/></svg>'};
 
-function devNative(){ const w=(screen&&screen.width)||innerWidth||0;
+function devNative(){ const w=Math.min((window.visualViewport&&window.visualViewport.width)||innerWidth||0, innerWidth||0)||0;
   return w<=760?'ph':(w<=1100?'pad':'pc'); }
 const DEV_VP_DEFAULT='width=device-width, initial-scale=1, viewport-fit=cover';
 let devSel=devNative(), devBroken=false;
@@ -1948,7 +1958,7 @@ try{ const _d=localStorage.getItem(DEV_KEY); if(DEVW[_d]) devSel=_d; }catch(_){}
 function devApplyMeta(){
   const m=document.querySelector('meta[name="viewport"]'); if(!m) return;
   const nat=devNative();
-  const want=(nat==='pc'||devSel===nat)?DEV_VP_DEFAULT:('width='+DEVW[devSel]);
+  const want=(innerWidth<=760)?DEV_VP_DEFAULT:((nat==='pc'||devSel===nat)?DEV_VP_DEFAULT:('width='+DEVW[devSel]));
   if(m.getAttribute('content')===want) return;
   const before=document.documentElement.clientWidth;
   m.setAttribute('content',want);
