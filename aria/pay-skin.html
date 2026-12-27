@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.paddle.com https://*.paddle.com; style-src 'self' 'unsafe-inline' https://*.paddle.com; img-src 'self' data: blob: https://*.paddle.com; font-src 'self' data: https://*.paddle.com; connect-src 'self' https://*.ariamagicvoice.com https://*.paddle.com https://magicvoice-webhook.andywu1206.workers.dev https://magicvoice-webhook.aria-magic.workers.dev; frame-src 'self' https://*.paddle.com; object-src 'none'; base-uri 'self'; form-action 'self' https://*.paddle.com">
-<title>Aria 皮肤单套购买 · ¥20–¥30 / US$4.99–$6.99</title>
+<title>Aria 皮肤单套购买 · ¥30–¥60 / US$5.99–$9.99</title>
 <meta name="robots" content="noindex">
 <style>
   :root{--bg:#F4F3EF;--card:#FFFFFF;--ink:#1A1D24;--sub:#6E7585;--acc:#1A6DFF;--line:rgba(0,0,0,.08);}
@@ -49,28 +49,28 @@
     <button type="button" class="pick-btn active" id="pick00001008" data-skin="00001008" aria-pressed="true">
       <span class="pick-tag">拟物旗舰档 · 主推</span>
       <span class="pick-name">90年代SONY · #00001008</span>
-      <span class="pick-price">¥30 <small>/ US$6.99</small></span>
+      <span class="pick-price">¥60 <small>/ US$9.99</small></span>
     </button>
     <button type="button" class="pick-btn" id="pick00001007" data-skin="00001007" aria-pressed="false">
       <span class="pick-tag">扁平标准档</span>
       <span class="pick-name">瓷白 · #00001007</span>
-      <span class="pick-price">¥20 <small>/ US$4.99</small></span>
+      <span class="pick-price">¥30 <small>/ US$5.99</small></span>
     </button>
   </div>
   <h1 id="skinTitle">90年代SONY · #00001008</h1>
   <button type="button" class="switch-link" id="togglePickerBtn">切换其他付费皮肤 ▾</button>
   <p class="sub" id="skinSub">含浅色/深色双色盘与皮肤调色台全部微调权限，无订阅</p>
-  <div class="price" id="priceDisplay">¥30 <small>/ US$6.99</small></div>
+  <div class="price" id="priceDisplay">¥60 <small>/ US$9.99</small></div>
   <div class="meta">
     <div>皮肤编号：<b id="skinId">#00001008</b></div>
     <div>适用平台：<b id="platLabel">Android（官网 / 国内商店版）</b></div>
     <div>交付方式：付款后凭皮肤激活码在 App「皮肤调色台」内一键永久解锁</div>
   </div>
-  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 付款购买「90年代SONY」（¥30 / US$6.99）</button>
+  <button type="button" class="btn" id="payPaddleBtn" style="display:none">用 Paddle 付款购买「90年代SONY」（¥60 / US$9.99）</button>
   <div id="wechatBox">
     <div class="qr-box"><img src="/apps/img/qr/wechat_personal_ariamagicvoice.png" alt="微信二维码 AriaMagicVoice"></div>
     <button type="button" class="btn btn-sub" id="copyNoteBtn">复制购买备注并添加微信 AriaMagicVoice</button>
-    <p class="note" id="wechatNote">备注皮肤编号后转账 ¥30，确认后发送该皮肤专属永久激活码。</p>
+    <p class="note" id="wechatNote">备注皮肤编号后转账 ¥60，确认后发送该皮肤专属永久激活码。</p>
   </div>
 </div>
 <script>
@@ -89,11 +89,11 @@
     "00001006": "绯石"
   };
 
-  // 2026-12-17 Harry 拍板双档付费体系：扁平标准档 ¥20 / US$4.99；拟物旗舰档（#00001008 起）¥30 / US$6.99
-  // 2026-12-18 方案 4A：单表白名单取代隐式 fallback，严禁未知编号静默降级 ¥20
+  // 2026-12-27 Harry 拍板三档付费体系：扁平标准档 ¥30 / US$5.99；拟物旗舰档（#00001008 起）¥60 / US$9.99；宠萌动效档预留 ¥100 / US$19.99
+  // 2026-12-18 方案 4A：单表白名单取代隐式 fallback，严禁未知编号静默降级
   var TIER_PRICES = {
-    "00001007": { cny: 20, usd: "4.99", name: "瓷白", badge: "Aria 扁平标准皮肤 · 永久拥有", paddlePriceId: "pri_01m95vyr7353e59r942g2yy5yv" },
-    "00001008": { cny: 30, usd: "6.99", name: "90年代SONY", badge: "Aria 拟物旗舰皮肤 · 永久拥有", paddlePriceId: "pri_01ma43mp67f0zjbqc69en3s6yf" }
+    "00001007": { cny: 30, usd: "5.99", name: "瓷白", badge: "Aria 扁平标准皮肤 · 永久拥有", paddlePriceId: "pri_01m95vyr7353e59r942g2yy5yv" },
+    "00001008": { cny: 60, usd: "9.99", name: "90年代SONY", badge: "Aria 拟物旗舰皮肤 · 永久拥有", paddlePriceId: "pri_01ma43mp67f0zjbqc69en3s6yf" }
   };
 
   var platMap = {
