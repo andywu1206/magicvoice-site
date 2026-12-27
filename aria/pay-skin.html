@@ -46,6 +46,11 @@
   <span class="badge" id="badge">Aria 拟物旗舰皮肤 · 永久拥有</span>
   <div class="warn-banner" id="unknownWarn"></div>
   <div class="picker" id="skinPicker" role="group" aria-label="选择付费皮肤档位">
+    <button type="button" class="pick-btn" id="pick00001009" data-skin="00001009" aria-pressed="false">
+      <span class="pick-tag">萌宠动效档 · 新品</span>
+      <span class="pick-name">萌宠-小黑猫 · #00001009</span>
+      <span class="pick-price">¥100 <small>/ US$19.99</small></span>
+    </button>
     <button type="button" class="pick-btn active" id="pick00001008" data-skin="00001008" aria-pressed="true">
       <span class="pick-tag">拟物旗舰档 · 主推</span>
       <span class="pick-name">90年代SONY · #00001008</span>
@@ -93,7 +98,8 @@
   // 2026-12-18 方案 4A：单表白名单取代隐式 fallback，严禁未知编号静默降级
   var TIER_PRICES = {
     "00001007": { cny: 30, usd: "5.99", name: "瓷白", badge: "Aria 扁平标准皮肤 · 永久拥有", paddlePriceId: "pri_01m95vyr7353e59r942g2yy5yv" },
-    "00001008": { cny: 60, usd: "9.99", name: "90年代SONY", badge: "Aria 拟物旗舰皮肤 · 永久拥有", paddlePriceId: "pri_01ma43mp67f0zjbqc69en3s6yf" }
+    "00001008": { cny: 60, usd: "9.99", name: "90年代SONY", badge: "Aria 拟物旗舰皮肤 · 永久拥有", paddlePriceId: "pri_01ma43mp67f0zjbqc69en3s6yf" },
+    "00001009": { cny: 100, usd: "19.99", name: "萌宠-小黑猫", badge: "Aria 萌宠动效皮肤 · 永久拥有", paddlePriceId: "" }
   };
 
   var platMap = {
@@ -117,6 +123,7 @@
   var elCopyBtn = document.getElementById("copyNoteBtn");
   var elWechatNote = document.getElementById("wechatNote");
   var pickButtons = [
+    document.getElementById("pick00001009"),
     document.getElementById("pick00001008"),
     document.getElementById("pick00001007")
   ];
