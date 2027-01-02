@@ -24,14 +24,14 @@
       "githubTagUrl": "github.com/andywu1206/aria-magic-voice-download/releases/tag/aria-magic-voice-mac-v90.950-free"
     },
     "and": {
-      "version": "v10.798",
+      "version": "v10.800",
       "cards": [
-        "v10.798",
-        "v10.798",
-        "v10.798"
+        "v10.800",
+        "v10.800",
+        "v10.800"
       ],
-      "officialUrl": "downloads.ariamagicvoice.com/releases/aria/android/10.798/AriaInputMethod-Android-v10.798.apk",
-      "githubUrl": "github.com/andywu1206/aria-magic-voice-download/releases/download/aria-android-v10.798-free/AriaInputMethod-Android-v10.798.apk"
+      "officialUrl": "downloads.ariamagicvoice.com/releases/aria/android/10.800/AriaInputMethod-Android-v10.800.apk",
+      "githubUrl": "github.com/andywu1206/aria-magic-voice-download/releases/download/aria-android-v10.800-free/AriaInputMethod-Android-v10.800.apk"
     },
     "ios": {
       "version": "v1.0.124",
